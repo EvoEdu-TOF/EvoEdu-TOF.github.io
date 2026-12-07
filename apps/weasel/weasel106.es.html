@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Simulación de la comadreja con diagrama de caja</title>
+<!-- Include Plotly from a CDN (no separate download needed) -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 2em;
+    }
+
+    .controls,
+    .results {
+      margin: 1em 0;
+    }
+    
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* A bit of spacing for the plot */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<!-- Navigation Bar -->
+<nav>
+<ul>
+<li><a href="#home">Inicio</a></li>
+<li><a href="#help">Ayuda</a></li>
+<li><a href="#about">Acerca de</a></li>
+</ul>
+</nav>
+<!-- Main Container -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Simulación de la comadreja con gráfico de distribución</h1>
+<p>
+      Esta simulación interactiva demuestra el principio evolutivo popularizado por Richard Dawkins en su programa "La Comadreja". En cada generación, mutamos una población de cadenas candidatas y seleccionamos la mejor coincidencia con la frase objetivo. Debajo de los controles, verás un diagrama de caja en vivo de la distribución de la población de caracteres correctos por generación.
+    </p>
+<div class="controls">
+<label class="label" for="targetInput">Frase Objetivo:</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Tamaño de la Población:</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Tasa de Mutación (%):</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Iniciar Simulación</button>
+<button id="stopBtn">Detener Simulación</button>
+</div>
+<div class="results">
+<p id="currentGeneration">Generación Actual: 0</p>
+<p id="bestMatch">Mejor Coincidencia hasta Ahora: (ninguna)</p>
+</div>
+<!-- Plotly Boxplot container -->
+<div id="plotDiv"></div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Ayuda</h2>
+<p>
+<strong>Frase Objetivo</strong>: Ingresa cualquier frase (letras A-Z, con espacios o puntuación si se desea). La simulación intentará evolucionar una población de cadenas aleatorias hacia este objetivo.
+    </p>
+<p>
+<strong>Tamaño de la Población</strong>: Cuántas cadenas candidatas existen por generación. Una población más grande suele converger más rápido, pero requiere más cómputo por generación.
+    </p>
+<p>
+<strong>Tasa de Mutación</strong>: El porcentaje de probabilidad de que cada carácter en un descendiente mutará (cambie a un carácter aleatorio). Tasas más altas pueden introducir más variación, pero pueden ralentizar la convergencia si son demasiado elevadas.
+    </p>
+<p>
+<strong>Iniciar Simulación</strong>: Comienza la evolución de la población. Puedes observar cómo se actualiza la "Mejor Coincidencia hasta Ahora" en cada generación.
+    </p>
+<p>
+<strong>Detener Simulación</strong>: Detiene la ejecución en curso. Luego puedes ajustar los parámetros e iniciar de nuevo.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>Acerca de</h2>
+<p>
+      Esta herramienta se proporciona como un recurso para autodidactas, estudiantes y educadores interesados en explorar conceptos fundamentales en biología evolutiva. Al ejecutar esta simulación y experimentar con los parámetros, puedes observar el poder de la selección incremental.
+    </p>
+<p>
+      Para más recursos y explicaciones de conceptos evolutivos, por favor visita 
+      <a href="https://evo-edu.org/" target="_blank">Evo-Edu.org</a>.
+    </p>
+</section>
+</div>
+<!-- JavaScript Simulation Code -->
+<script>
+(function() {
+  // Utility function: generate a random string of the same length as target
+  function generateRandomString(length) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
+  // Utility function: calculate "fitness" = how many characters match the target
+  function calculateFitness(candidate, target) {
+    let score = 0;
+    for (let i = 0; i < target.length; i++) {
+      if (candidate[i] === target[i]) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  // Generate offspring from a parent string, with the given mutation rate
+  function mutate(parent, mutationRate, possibleChars) {
+    let child = "";
+    for (let i = 0; i < parent.length; i++) {
+      if (Math.random() * 100 < mutationRate) {
+        child += possibleChars.charAt(
+          Math.floor(Math.random() * possibleChars.length)
+        );
+      } else {
+        child += parent[i];
+      }
+    }
+    return child;
+  }
+
+  let simulationInterval = null;
+  let generationCount = 0;
+  let bestCandidate = "";
+  let bestFitness = 0;
+  const possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+
+  // DOM elements
+  const targetInput = document.getElementById("targetInput");
+  const popSizeInput = document.getElementById("popSizeInput");
+  const mutationRateInput = document.getElementById("mutationRateInput");
+  const startBtn = document.getElementById("startBtn");
+  const stopBtn = document.getElementById("stopBtn");
+  const currentGeneration = document.getElementById("currentGeneration");
+  const bestMatch = document.getElementById("bestMatch");
+  const plotDiv = document.getElementById("plotDiv");
+
+  // Initialize an empty Plotly plot
+  Plotly.newPlot(plotDiv, [], {
+    title: "Distribution of Correct Characters"
+  });
+
+  // Start the simulation
+  startBtn.addEventListener("click", function() {
+    if (simulationInterval !== null) return; // Prevent multiple intervals
+
+    const target = targetInput.value.toUpperCase();
+    const popSize = parseInt(popSizeInput.value, 10) || 100;
+    const mutationRate = parseFloat(mutationRateInput.value) || 5;
+
+    // Initialize population
+    let population = [];
+    for (let i = 0; i < popSize; i++) {
+      population.push(generateRandomString(target.length));
+    }
+
+    // Initialize tracking
+    generationCount = 0;
+    bestCandidate = "";
+    bestFitness = 0;
+
+    simulationInterval = setInterval(function() {
+      generationCount++;
+
+      // Create the new generation by mutating best individual
+      let newPopulation = [];
+      for (let i = 0; i < popSize; i++) {
+        const child = mutate(population[0], mutationRate, possibleChars);
+        newPopulation.push(child);
+      }
+
+      // Identify the single best individual in newPopulation
+      let bestIndex = 0;
+      let generationBestFitness = calculateFitness(newPopulation[0], target);
+
+      for (let i = 1; i < newPopulation.length; i++) {
+        let f = calculateFitness(newPopulation[i], target);
+        if (f > generationBestFitness) {
+          generationBestFitness = f;
+          bestIndex = i;
+        }
+      }
+
+      // Swap that best individual into the 0th position
+      [newPopulation[0], newPopulation[bestIndex]] = [
+        newPopulation[bestIndex],
+        newPopulation[0]
+      ];
+
+      // Update overall best if needed
+      if (generationBestFitness > bestFitness) {
+        bestFitness = generationBestFitness;
+        bestCandidate = newPopulation[0];
+      }
+
+      // Update the DOM
+      currentGeneration.innerText = "Current Generation: " + generationCount;
+      console.log("Current Generation: ", generationCount);			
+			bestMatch.innerText = "Best Match So Far: " + bestCandidate;
+			console.log("Current Generation: ", generationCount);
+
+      // Prepare to show the distribution in a boxplot
+      let fitnessArray = newPopulation.map(ind => calculateFitness(ind, target));
+
+      // Add a new box trace for this generation's distribution
+      // Each generation becomes a new box in the plot
+      let newTrace = {
+        y: fitnessArray,
+        type: "box",
+        name: "Gen " + generationCount
+      };
+
+      Plotly.addTraces(plotDiv, [newTrace]);
+
+      // Replace old population with new generation
+      population = newPopulation;
+
+      // Stop if we've reached the target
+      if (bestCandidate === target) {
+        clearInterval(simulationInterval);
+        simulationInterval = null;
+      }
+    }, 100); // Adjust interval speed as desired
+  });
+
+  // Stop the simulation
+  stopBtn.addEventListener("click", function() {
+    if (simulationInterval !== null) {
+      clearInterval(simulationInterval);
+      simulationInterval = null;
+    }
+  });
+})();
+</script>
+</body>
+</html>

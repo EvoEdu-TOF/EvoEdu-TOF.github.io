@@ -1,0 +1,369 @@
+<html lang="es">
+<head>
+<title>Información sobre el Gato Montés</title>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body bgcolor="ffffff"><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<h1>Información sobre el Gato Montés</h1>
+<p>En 1986, Richard Dawkins publicó su libro, "El Relojero Ciego". En el libro, él 
+utilizó programas para ordenadores para ilustrar algunos problemas en biología evolutiva. Uno
+de estos programas ha llegado a ser llamado "gato montés" debido al uso en él de un breve 
+fragmento de Shakespeare, "METHINKS IT IS LIKE A WEASEL".</p>
+<p>El programa "gato montés" está dirigido a ilustrar la diferencia entre lo que Dawkins
+calló "selección de un solo paso", o búsqueda aleatoria, con un proceso de "selección
+cumulativa", que emplea algo con varios componentes de <i>selección natural</i>.</p>
+<p>La demostración muestra que la selección cumulativa, basada en la selección natural, 
+está mucho más lejos de ser eficiente que la búsqueda aleatoria en el problema planteado, que el de encontrar 
+un string particular, ese fragmento de Shakespeare. Ha sido un 
+objetivo favorito de la retórica antievolucionista religiosa desde entonces.</p>
+<form name="dawkins_weasel">
+<center>
+<table border="1" width="80%">
+<tr>
+<td colspan="2">
+<center><h2>Gato Montés como lo describe Richard Dawkins</h2></center>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>String objetivo: <input name="dwtarget" size="28" type="text" value="METHINKS IT IS LIKE A WEASEL"/></p>
+<p>Población: <input max="1000" min="1" name="dwpopsize" size="4" type="text" value="100"/></p>
+<p>Tasa de mutación (% por letra): <input max="100.0" min="0.001" name="dwmutrate" size="4" type="text" value="4.0"/>%</p>
+<p><input name="dwrun" onclick="dwrunfun()" type="button" value="Run!"/></p>
+</td>
+<td>
+<p>La descripción de Dawkins del programa "gato montés" puede resumirse brevemente:<p>
+<ol>
+<li>Utilice un conjunto de caracteres que incluya el alfabeto mayúsculo y un espacio.
+<li>Inicialice una población de n strings de 28 caracteres con asignaciones aleatorias de caracteres de nuestro conjunto de caracteres.
+<li>Identifique el string o strings más cercanos al string objetivo en la población.
+<li>Si un string coincide con el objetivo, termine.
+<li>Base una nueva población de generación de tamaño n sobre copias del string o strings que mejor coinciden, donde cada posición tiene una probabilidad de mutar aleatoriamente, basada en una tasa de mutación establecida.
+<li>Volver al paso 3.
+</li></ol>
+<p></p><p></p></td>
+</tr>
+<tr>
+<td colspan="2">
+<p>Generación: <input name="dwgen" optional="true" size="5" type="text" value="0"> Tasa Mut. Real: <input name="dwactmutrate" optional="true" size="10" type="text" value="0"/></p>
+<p>Mejor coincidencia: <input name="dwmatchnum" optional="true" size="4" type="text" value="0"/> <input name="dwclosest" optional="true" size="40" type="text" value="0"/></p>
+<p>Generaciones que retroceden: <input name="dwstepback" optional="true" size="4" type="text" value="0"/> Copias exactas: <input name="dwexactcopies" optional="true" size="4" type="text" value="0"/></p>
+Consola<br/>
+<textarea cols="60" name="dwconsole" rows="25"></textarea>
+</td>
+</tr>
+</table>
+</center>
+</form>
+<!-- Dawkins' "weasel" scripting -->
+<script language="JavaScript1.1">
+var initialized = 0;
+
+function dwrunfun(element,event)
+{
+
+  if (!initialized) {
+    initialized = 1;
+
+    // Clear the text area
+    cleartextarea(document.dawkins_weasel.dwconsole);
+
+    // Add some text
+    var ta = document.dawkins_weasel.dwconsole;
+    ta.value = ta.value + "Beginning run\n";
+
+    // Verify the inputs
+    if (!verify(document.dawkins_weasel)) {
+      return false;
+    }
+
+
+    // Need the letter pool
+    pool = new Array(" ","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z");
+
+    // Initialize population with random strings
+    var pop = new Array();
+    var popsize = document.dawkins_weasel.dwpopsize.value;
+    var target = document.dawkins_weasel.dwtarget.value;
+    var mutrate = document.dawkins_weasel.dwmutrate.value;
+    var genview = document.dawkins_weasel.dwgen;
+    var mnumview = document.dawkins_weasel.dwmatchnum;
+    var closestview = document.dawkins_weasel.dwclosest;
+    var pnt = 0;
+    var lettercnt = 0;
+    var mutlettercnt = 0;
+    var actmutrate = 0;
+    var lastgenmatch = 0;
+    var stepbacks = 0;
+    var exactcopycnt = 0;
+    var exactcopy = 1;
+
+    document.dawkins_weasel.dwactmutrate.value = "0";
+    document.dawkins_weasel.dwstepback.value = "0";
+    document.dawkins_weasel.dwexactcopies.value = "0";
+    document.dawkins_weasel.dwgen.value = "0";
+    document.dawkins_weasel.dwmatchnum.value = "0";
+    document.dawkins_weasel.dwclosest.value = "";
+
+    for (ii = 0; ii < popsize; ii++) {
+      pop[ii] = new Array();
+      for (jj = 0; jj < target.length; jj++) {
+        // Random
+        pnt = Math.floor(Math.random()*pool.length);
+        pop[ii][jj] = pool[pnt].toLowerCase();
+      } 
+      // ta.value += makestr(pop[ii]) + "\n";
+    } 
+
+    var unmatched = 1;
+    var closest = new Array();
+    var thismatch = 0;
+    var maxmatch = 0;
+    var maxndx = -1;
+    var gen = 0;
+    var mutate = 0;
+    var maxgen = 1000;
+  } // end if !initialized
+  else {
+   ta.value += "Previously initialized, continuing\n";
+  }
+
+  while (unmatched) {
+    // ta.value = "";
+    //cleartextarea(document.dawkins_weasel.dwconsole);
+    ta.value += "Initialized = " + initialized + "\n";
+    gen++;  // Increment generation counter
+    document.dawkins_weasel.dwgen.value = gen;
+    maxmatch = 0;
+
+    // Check strings for matches
+    for (ii = 0; ii < popsize; ii++) {
+      thismatch = 0;
+      for (jj = 0; jj < target.length; jj++) {
+        if (pop[ii][jj].toUpperCase() == target.substr(jj,1).toUpperCase()) {
+          // ta.value += "Matching " + pop[ii][jj] + " to " + target.substr(jj,1) + ", thismatch=" + thismatch + "\n";
+          thismatch++;
+        }
+      }  
+      if (thismatch > maxmatch) {
+        maxmatch = Math.max(thismatch,maxmatch);
+        maxndx = ii;
+        document.dawkins_weasel.dwmatchnum.value = maxmatch;
+        document.dawkins_weasel.dwclosest.value = makestr(pop[maxndx]);
+      } else if (thismatch == maxmatch) {
+        //ta.value += "Gen. " + gen + ", " + maxmatch + " letters, "  + makestr(pop[maxndx]) + "\n";    
+      }
+      // ta.value += gen + " " + ii + " " + thismatch + " " + makestr(pop[ii]) + "\n";
+    }
+
+    // Stepped back?
+    if (lastgenmatch > maxmatch) { // We have a stepback
+      stepbacks++;
+    }
+    document.dawkins_weasel.dwstepback.value = stepbacks;
+    lastgenmatch = maxmatch;
+
+    // Pick closest match
+    // it is at maxndx
+    arycopy(pop[maxndx],closest);
+
+    // Display closest match
+    ta.value += "Gen. " + gen + ", " + maxmatch + " letters, "  + makestr(pop[maxndx]) + "\n";
+
+    // If complete match, we're done
+    if (maxmatch == target.length) {
+      ta.value += maxmatch + " " + target.length + " Matched! in " + gen + "generations.\n";
+      unmatched = 0;
+      initialized = 0;
+      return true;
+    } else if (gen >= maxgen) {
+      // All's well that ends
+      ta.value += "No match in " + gen + " generations, sorry.\n"; 
+      unmatched = 0;
+      initialized = 0;
+      return false;
+    }
+
+    // Generate new population
+
+    for (ii = 0; ii < popsize; ii++) {
+      exactcopy = 1; // Assume true and then disprove it
+      for (jj = 0; jj < target.length; jj++) {
+        lettercnt++;
+        mutate = Math.random()*100.0;
+        // ta.value += "Mutate: " + mutate + ", Mutrate: " + mutrate + "\n";
+        if (mutate <= mutrate) {
+          // Pick a random letter from the pool
+          pnt = Math.floor(Math.random()*pool.length);
+          pop[ii][jj] = pool[pnt];
+          mutlettercnt++;
+          exactcopy = 0;
+        } else {
+          pop[ii][jj] = closest[jj];
+        }
+        if (pop[ii][jj].toUpperCase() == target.substr(jj,1).toUpperCase()) { // Character match
+          pop[ii][jj] = pop[ii][jj].toUpperCase();
+        } else {
+          pop[ii][jj] = pop[ii][jj].toLowerCase();
+        }
+      }
+      if (1 == exactcopy) {
+        exactcopycnt++;
+      }
+    }
+    actmutrate = 100.0 * mutlettercnt / lettercnt;
+    document.dawkins_weasel.dwactmutrate.value = actmutrate;
+    document.dawkins_weasel.dwexactcopies.value = exactcopycnt;
+    setTimeout("dwrunfun()",50);
+    return true;
+    // ta.value += "------- End Gen. " + gen + "-------\n";
+  }
+
+}
+
+function cleartextarea(id){
+id.value="";
+} 
+
+function arycopy(inary,outary) {
+  // outary = (); // Clear the outary
+  for (mm = 0; mm < inary.length; mm++) {
+    outary[mm] = inary[mm];
+  }
+}
+
+function makestr(inary) {
+  var mystr = "";
+  for (mm = 0; mm < inary.length; mm++) {
+    mystr += inary[mm];
+  }
+  return mystr;
+}
+
+</script>
+<script language="JavaScript1.1">
+// A utility function that returns true if a string contains only 
+// whitespace characters
+function isblank(s) {
+    for(var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+		       if ((c != ' ') && (c != '\n') && (c != '')) return false;
+    }
+    return true;
+}
+
+// This is the function that performs form verification. It is invoked
+// from the onsubmit event handler. The handler should return whatever
+// value this function returns.
+function verify(f) {
+    var msg;
+    var empty_fields = "";
+    var errors = "";
+
+    // Loop through the elements of the form, looking for all Text and 
+    // Textarea elements that don't have an "optional" property defined. 
+    // Then check for fields that are empty and make a list of them. Also, if
+    // any of these elements have a "min" or a "max" property defined, verify
+    // that they are numbers and are in the right range. If the element has a
+    // "numeric" property defined, verify that it is a number, but don't check
+    // its range. Put together error messages for fields that are wrong.
+    for(var i = 0; i < f.length; i++) {
+        var e = f.elements[i];
+        if (((e.type == "text") || (e.type == "textarea")) && !e.optional) {
+            // First check if the field is empty
+            if ((e.value == null) || (e.value == "") || isblank(e.value)) {
+                empty_fields += "\n          " + e.name;
+                continue;
+            }
+
+            // Now check for fields that are supposed to be numeric
+            if (e.numeric || (e.min != null) || (e.max != null)) { 
+                var v = parseFloat(e.value);
+                if (isNaN(v) || 
+                    ((e.min != null) && (v < e.min)) || 
+                    ((e.max != null) && (v > e.max))) {
+                    errors += "- The field " + e.name + " must be a number";
+                    if (e.min != null) 
+                        errors += " that is greater than " + e.min;
+                    if (e.max != null && e.min != null) 
+                        errors += " and less than " + e.max;
+                    else if (e.max != null)
+                        errors += " that is less than " + e.max;
+                    errors += ".\n";
+                }
+            }
+        }
+    }
+
+    // Now, if there were any errors, display the messages, and
+    // return false to prevent the form from being submitted. 
+    // Otherwise, return true.
+    if (!empty_fields && !errors) return true;
+
+    msg  = "_____________________________________________________  _\n\n"
+    msg += "The form was not submitted because of the following error(s).\n";
+    msg += "Please correct these error(s) and re-submit.\n";
+    msg += "_____________________________________________________  _\n\n"
+
+    if (empty_fields) {
+        msg += "- The following required field(s) are empty:" 
+                + empty_fields + "\n";
+        if (errors) msg += "\n";
+    }
+    msg += errors;
+    alert(msg);
+    return false;
+}
+</script>
+<h2>Sin Bloqueo de Caracteres</h2>
+<!--
+<h3>Try 1</h3>
+
+<p>A common antievolutionist misconception (which, when repeated after due notice becomes a <i>lie</i>) is that Dawkins stated or
+implied that letters, once matched, were "locked" or "frozen" somehow, and could not be subject to mutation in further generations.
+This is simply poppycock. This implementation of "weasel" not only does not "lock" correct letters, it even provides feedback to
+the user on the issue of a later generation having a <i>fewer</i> letters matched by its closest candidate string to the
+target phrase.</p>
+
+<p>I have seen it argued that since Dawkins' short listing of some example strings during a run did not <i>show</i> such an 
+instance of fewer letters matching, that it must be a rule used in the program. This is just sloppy thinking, a case where 
+someone is overeager to infer a general principle from a particular observation. As such, it may be useful as a warning about
+the problem of induction.</p>
+
+<p>One can work out analytically the conditions needed in order to observe a subsequent generation in a "weasel" run that has
+a best candidate string with fewer matches to the target string. I'll try to work up some equations that express the probabilities
+in that way, but in the meantime I can just describe the circumstances that apply and you can use the simulation above to 
+explore things.</p>
+
+<p>In making a new generation, every character of every new string is tested to see if it gets mutated from what the closest-matching
+string in the previous generation had. So the mutation rate combined with the length of the target string gives us an expectation
+for the average number of characters that will be altered in each new string in the new generation. For the standard phrase, there
+are 28 characters, so a mutation rate of about 3.57% yields an expectation of one changed character per new string. There will be
+a characteristic expectation of how often a completely unchanged string will be seen in the new generation. If such a string that
+is the same as the parent string from the previous generation exists, the new generation will have at least as good a match to the
+target as the previous generation.</p>
+
+<p>So, for a new generation to perform worse than a previous generation, we expect that to happen when the odds of having at least
+one string in the new population that is the same as the parent in the previous generation is low, <i>and</i> when the odds of 
+changing an already-matched character in each of the strings in the new generation is relatively high. This set of conjoint 
+conditions applies when there is a relatively high mutation rate coupled with a small population size. For example, if one sets
+a mutation rate of 7.3%, one expects about two characters in each new string to be altered. If population size is set to 10,
+then one will see the step-back counter start rising, usually once over 12 characters match to the target.</p> 
+
+<p>What about the printed set of outputs in Dawkins' "The Blind Watchmaker"? If Dawkins used a reasonable population size of
+between 100 and 1000 strings, it is difficult to come up with a mutation rate that simultaneously permits occasional convergence on the
+target string and shows the stepping-back behavior. With reasonable mutation rates and population sizes, the odds of observing
+the stepping-back of performance between successive generations becomes very small. This property shows that all the bloviation
+about "locking" of characters is simply a persistent creationist myth.</p>
+-->
+<h3>Intentar 2</h3>
+<p>El programa "zorrillo", tal como lo describió Richard Dawkins, obviamente funciona. Si se utilizara una búsqueda aleatoria, no esperaríamos encontrar la cadena objetivo en nuestras vidas, ni en la vida de nuestra especie. Los antievolutionistas han hecho una acusación falsa de que el programa "zorrillo" solo puede obtener un mejor rendimiento mediante el "contrabando" de información en el resultado. Esto se ha expresado recientemente (2007) en un ensayo de William Dembski y Robert Marks, donde erróneamente afirman que Dawkins estaba utilizando un procedimiento de "búsqueda particionada". Esto difiere de lo que Dawkins describió e implementó realmente, protegiendo los caracteres individuales en las cadenas de la mutación durante la copia basándose en la coincidencia del carácter correspondiente en la cadena objetivo. En esta versión alternativa descrita por Dembski y Marks, los caracteres individuales se "bloquean" una vez que coinciden con la cadena objetivo, y afirman que es esta restricción adicional la que permite que cualquier programa "zorrillo" -- e incluso cualquier cálculo evolutivo -- supere el rendimiento de la búsqueda aleatoria.</p>
+<p>Lo que debe entenderse sobre esto es que la "búsqueda particionada" analizada por Dembski y Marks no tiene nada que ver con el programa descrito por Richard Dawkins. Dawkins no declaró que las letras individuales pudieran protegerse, y de hecho ha declarado que hacerlo sería pedagógicamente malo, ya que eso iría en contra de cómo funciona la selección natural en biología (2000, comunicación personal). Como muestra el programa implementado aquí, un "zorrillo" que funciona sin el beneficio de la "búsqueda particionada" de Dembski y Marks, no obstante, realiza un rendimiento mucho mejor que la búsqueda aleatoria, contrario a las afirmaciones que Dembski y Marks han hecho.</p>
+<h2>Notas sobre esta implementación</h2>
+<p>De alguna manera logré pasar sin escribir ningún código JavaScript hasta este punto. Esta es mi primera página que depende de un programa JavaScript. Por lo tanto, no espero que sea perfecta y agradecería comentarios constructivos. Esto también significa que el código fuente está disponible para su inspección si simplemente usa "Ver código fuente de la página" en Firefox o algo similar en otros navegadores. Si he dependido de algo que no funciona en su navegador, por favor hágamelo saber qué sistema operativo, navegador y versión está utilizando.
+
+<p>Página creada por Wesley R. Elsberry 2008/10/23</p>
+<p>Página última actualización 2008/10/23</p>
+</p></body>
+
+</html>

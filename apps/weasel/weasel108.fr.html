@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>Simulation de l'Alouette avec Boîte à Moustaches</title>
+<!-- Include Plotly from a CDN -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    /* Basic Page Styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Container */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 2em;
+    }
+
+    .controls,
+    .results {
+      margin: 1em 0;
+    }
+    
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* Plot Container */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<!-- Navigation Bar -->
+<nav>
+<ul>
+<li><a href="#home">Accueil</a></li>
+<li><a href="#help">Aide</a></li>
+<li><a href="#about">À propos</a></li>
+</ul>
+</nav>
+<!-- Main Container -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Simulation de l'Alouette avec Graphique de Distribution</h1>
+<p>
+      Cette simulation interactive démontre le principe évolutif popularisé par Richard Dawkins dans son programme « Alouette ». À chaque génération, une population de chaînes candidates subit des mutations et la meilleure correspondance est identifiée. Ci-dessous, vous verrez un boxplot en direct de la distribution des caractères corrects de chaque génération, ainsi qu'un compteur pour tout « recul » dans l'aptitude.
+    </p>
+<div class="controls">
+<label class="label" for="targetInput">Phrase cible :</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Taille de la population :</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Taux de mutation (%) :</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Démarrer la simulation</button>
+<button id="stopBtn">Arrêter la simulation</button>
+</div>
+<div class="results">
+<p id="currentGeneration">Génération actuelle : 0</p>
+<p id="bestMatch">Meilleure correspondance à ce jour : (aucune)</p>
+<p id="stepbacksCount">Reculs : 0</p>
+</div>
+<!-- Plotly Boxplot container -->
+<div id="plotDiv"></div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Aide</h2>
+<p>
+<strong>Phrase cible</strong>: Entrez n'importe quelle phrase (lettres A-Z, avec des espaces ou de la ponctuation si désiré). 
+      La simulation tentera d'évoluer une population de chaînes aléatoires vers cette cible.
+    </p>
+<p>
+<strong>Taille de la population</strong>: Détermine le nombre de chaînes candidates existant à chaque génération. 
+      Une population plus grande converge souvent plus rapidement, mais nécessite plus de calculs par génération.
+    </p>
+<p>
+<strong>Taux de mutation</strong>: La probabilité en pourcentage que chaque caractère d'un descendant 
+      subisse une mutation (change en un caractère aléatoire). Des taux plus élevés peuvent introduire plus de variation, mais 
+      peuvent ralentir la convergence s'ils sont trop élevés.
+    </p>
+<p>
+<strong>Démarrer la simulation</strong>: Lance l'évolution de la population. 
+      Vous pouvez observer la mise à jour de la « Meilleure correspondance à ce jour » à chaque génération, ainsi que la distribution des 
+      caractères corrects et tout recul dans l'aptitude maximale.
+    </p>
+<p>
+<strong>Arrêter la simulation</strong>: Met fin à l'exécution en cours. Vous pouvez ensuite ajuster les paramètres 
+      et recommencer.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>À propos</h2>
+<p>
+      Cet outil est conçu pour les apprenants autodidactes, les étudiants et les éducateurs 
+      explorant les concepts fondamentaux de la biologie de l'évolution. 
+      En exécutant cette simulation et en expérimentant avec les paramètres, vous pouvez voir la puissance 
+      de la sélection incrémentale, ainsi que l'interaction entre la variation aléatoire et la rétention sélective.
+    </p>
+<p>
+      Pour plus de ressources et d'explications sur les concepts évolutifs, veuillez visiter 
+      <a href="https://evo-edu.org/" target="_blank">Evo-Edu.org</a>.
+    </p>
+</section>
+</div>
+<!-- JavaScript Simulation Code -->
+<script>
+(function() {
+  /***************
+   *  Utilities  *
+   ***************/
+  function generateRandomString(length) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
+  function calculateFitness(candidate, target) {
+    let score = 0;
+    for (let i = 0; i < target.length; i++) {
+      if (candidate[i] === target[i]) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function mutate(parent, mutationRate, possibleChars) {
+    let child = "";
+    for (let i = 0; i < parent.length; i++) {
+      if (Math.random() * 100 < mutationRate) {
+        child += possibleChars.charAt(
+          Math.floor(Math.random() * possibleChars.length)
+        );
+      } else {
+        child += parent[i];
+      }
+    }
+    return child;
+  }
+
+  /*********************
+   *  Global Variables *
+   *********************/
+  let simulationInterval = null;
+  let generationCount = 0;
+  let bestCandidate = "";
+  let bestFitness = 0;
+
+  // Track stepbacks: whenever a generation's best is less than the previous generation's best
+  let previousGenerationBest = 0;
+  let stepbacks = 0;
+
+  const possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+
+  /********************
+   *  DOM References  *
+   ********************/
+  const targetInput = document.getElementById("targetInput");
+  const popSizeInput = document.getElementById("popSizeInput");
+  const mutationRateInput = document.getElementById("mutationRateInput");
+  const startBtn = document.getElementById("startBtn");
+  const stopBtn = document.getElementById("stopBtn");
+  const currentGeneration = document.getElementById("currentGeneration");
+  const bestMatch = document.getElementById("bestMatch");
+  const stepbacksCount = document.getElementById("stepbacksCount");
+  const plotDiv = document.getElementById("plotDiv");
+
+
+  /**********************
+   *  Start Simulation  *
+   **********************/
+  startBtn.addEventListener("click", function() {
+    // Prevent multiple intervals
+    if (simulationInterval !== null) return;
+
+      // Initialize an empty Plotly plot
+      Plotly.newPlot(plotDiv, [], {
+	  title: "Distribution of Correct Characters"
+      });
+    // Reset counters, retrieve user inputs
+    generationCount = 0;
+    bestCandidate = "";
+    bestFitness = 0;
+    previousGenerationBest = 0;
+    stepbacks = 0;
+    stepbacksCount.innerText = "Stepbacks: 0";
+
+    const target = targetInput.value.toUpperCase();
+    const popSize = parseInt(popSizeInput.value, 10) || 100;
+    const mutationRate = parseFloat(mutationRateInput.value) || 5;
+
+    // Initialize population
+    let population = [];
+    for (let i = 0; i < popSize; i++) {
+      population.push(generateRandomString(target.length));
+    }
+
+    // Begin interval-based updates
+    simulationInterval = setInterval(function() {
+      generationCount++;
+
+      // Create the new generation by mutating best individual
+      let newPopulation = [];
+      for (let i = 0; i < popSize; i++) {
+        const child = mutate(population[0], mutationRate, possibleChars);
+        newPopulation.push(child);
+      }
+
+      // Identify the single best individual in newPopulation
+      let bestIndex = 0;
+      let generationBestFitness = calculateFitness(newPopulation[0], target);
+
+      for (let i = 1; i < newPopulation.length; i++) {
+        let f = calculateFitness(newPopulation[i], target);
+        if (f > generationBestFitness) {
+          generationBestFitness = f;
+          bestIndex = i;
+        }
+      }
+
+      // Swap that best individual into the 0th position
+      [newPopulation[0], newPopulation[bestIndex]] = [
+        newPopulation[bestIndex],
+        newPopulation[0]
+      ];
+
+      // If this generation's best is lower than the previous generation's best, increment stepbacks
+      if (generationCount > 1 && generationBestFitness < previousGenerationBest) {
+        stepbacks++;
+        stepbacksCount.innerText = "Stepbacks: " + stepbacks;
+      }
+      previousGenerationBest = generationBestFitness;
+
+      // Update overall best if needed
+      if (generationBestFitness > bestFitness) {
+        bestFitness = generationBestFitness;
+        bestCandidate = newPopulation[0];
+      }
+
+      // Update the DOM
+      currentGeneration.innerText = "Current Generation: " + generationCount;
+      bestMatch.innerText = "Best Match So Far: " + bestCandidate;
+
+      // Prepare data for the boxplot
+      let fitnessArray = newPopulation.map(ind => calculateFitness(ind, target));
+
+      // Add a new box trace for this generation's distribution
+      let newTrace = {
+        y: fitnessArray,
+        type: "box",
+        name: "Gen " + generationCount
+      };
+      Plotly.addTraces(plotDiv, [newTrace]);
+
+      // Replace old population
+      population = newPopulation;
+
+      // Stop if we've reached the target
+      if (bestCandidate === target) {
+        clearInterval(simulationInterval);
+        simulationInterval = null;
+      }
+    }, 100); // Adjust interval speed as desired
+  });
+
+  /*********************
+   *  Stop Simulation  *
+   *********************/
+  stopBtn.addEventListener("click", function() {
+    if (simulationInterval !== null) {
+      clearInterval(simulationInterval);
+      simulationInterval = null;
+    }
+  });
+})();
+</script>
+</body>
+</html>

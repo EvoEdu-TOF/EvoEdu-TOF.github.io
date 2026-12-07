@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Artificial Life API - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script defer="" src="/apps/api/artificial-life/artificial-life.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">App API</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Geteilte programmierbare Schnittstellen für die künstlich-lebende Remediation-Familie.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<section class="hero-card">
+<p class="eyebrow">Artificial Life API</p>
+<h1>Geteilte Simulations- und Evaluierungsfunktionen für sich entwickelnde Formen, Selektionsdemos, Gitterwelten und Suchwerkzeuge.</h1>
+<p class="lede lede-strong">Diese Familien-API bietet eine erste überprüfbare, testbare Schicht hinter den künstlich-lebenden Apps, während die Legacy-Browser-Schnittstellen bestehen bleiben.</p>
+</section>
+<section class="content-card">
+<p class="section-kicker">Verfügbare Schnittstellen</p>
+<div class="api-reference">
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Formen-Entwickler</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Mutation- und Genom-Evaluierungshelfer hinter der öffentlichen Route des Formen-Entwicklers.</p>
+<div class="api-signature"><code>window.evoEduApis.artificialLife.shapeEvolver.mutateGenome(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Künstliches Leben</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/shape-evolver/">Formen-Entwickler</a></span></div>
+<div><strong>Eingabeform</strong><span>Genom- oder Mutationsparameterobjekt</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul im Prototypenstatus.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Kumulative Selektions-Explorer</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Simulationshilfen für kumulative Selektion und Punktwert-Entwicklung.</p>
+<div class="api-signature"><code>window.evoEduApis.artificialLife.cumulativeSelectionExplorer.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Künstliches Leben</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/cumulative-selection-explorer/">Kumulative Selektions-Explorer</a></span></div>
+<div><strong>Eingabeform</strong><span>Simulationsparameterobjekt</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul im Prototypenstatus.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Gitterwelt-Überleben</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Gitterwelt-Überlebenshilfen, die in der Familien-API beibehalten wurden, während die öffentliche Route noch unveröffentlicht ist.</p>
+<div class="api-signature"><code>window.evoEduApis.artificialLife.gridWorldSurvival.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Künstliches Leben</span></div>
+<div><strong>Verwendet von</strong><span>Während der Remediation zurückgehaltenes öffentliche Route</span></div>
+<div><strong>Eingabeform</strong><span>Simulationsparameterobjekt</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul im Prototypenstatus.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Routen-Optimierer</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Routen-Evaluierungshelfer für die TSP-artige Suche und Optimierungsoberfläche.</p>
+<div class="api-signature"><code>window.evoEduApis.artificialLife.routeOptimizer.evaluateRoute(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Künstliches Leben und Optimierung</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/route-optimizer/">Routen-Optimierer</a></span></div>
+<div><strong>Eingabeform</strong><span>Routen- oder Evaluierungsparameterobjekt</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul im Prototypenstatus.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Netzwerkerbauer</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Netzwerk-Konstruktionshilfen für Steiner-artige Suche und Optimierungsarbeit.</p>
+<div class="api-signature"><code>window.evoEduApis.artificialLife.networkBuilder.buildNetwork(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Künstliches Leben und Optimierung</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/network-builder/">Netzwerkerbauer</a></span></div>
+<div><strong>Eingabeform</strong><span>Netzwerk-Konstruktionsparameterobjekt</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul im Prototypenstatus.</span></div>
+</div>
+</article>
+</div>
+</section>
+<footer class="footer-card">
+<div>
+<h3>Artificial Life API</h3>
+<p>Der nächste Schritt besteht darin, die Steuerelemente der Legacy-Anwendung mit dieser gemeinsamen Familienschicht zu verbinden und die Tests rund um jeden darunterliegenden Engine zu vertiefen.</p>
+</div>
+<small>Aktualisiert am 28. März 2026</small>
+</footer>
+</div>
+</body>
+</html>

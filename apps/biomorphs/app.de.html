@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Biomorphen | Evo-Edu.org</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="site-title-row">
+<div class="site-brand"><a href="/">Evo-Edu.org</a></div>
+<nav class="top-nav">
+<a href="/">Startseite</a>
+<a href="index.html">Übersicht</a>
+<a aria-current="page" href="app.html">Web-App</a>
+<a href="guide.html">Leitfaden</a>
+<a href="standards.html">Standards</a>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<div class="layout">
+<aside class="sidebar">
+<div class="sidebar-card">
+<h3>Gene</h3>
+<p class="lede">Bearbeiten Sie die vererbten Werte direkt oder wählen Sie ein Jungtier aus dem 3x3-Wurf fort, um die künstliche Selektion fortzusetzen.</p>
+<div id="gene-controls"></div>
+<div class="control-group">
+<label for="stroke-width">Linienstärke</label>
+<div class="control-line">
+<input id="stroke-width" max="5" min="1" step="0.5" type="range" value="2"/>
+<output id="stroke-width-value">2</output>
+</div>
+</div>
+<div class="control-group">
+<label><input id="show-axes" type="checkbox"/> Symmetrieachse anzeigen</label>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Voreinstellungen</h3>
+<div class="button-row">
+<button class="secondary" data-preset="dawkinsTree">Grundbaum</button>
+<button class="secondary" data-preset="primevalDot">Punkt</button>
+<button class="secondary" data-preset="insect">Insektenartig</button>
+<button class="secondary" data-preset="willow">Weide</button>
+<button class="secondary" data-preset="temple">Tempel</button>
+<button class="ghost" id="randomize">Zufällig</button>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Speichern und Importieren</h3>
+<p>Das Importieren einer Konfiguration ersetzt den aktuellen Elternorganismus und erzeugt sofort einen neuen Wurf.</p>
+<textarea id="config-text" spellcheck="false"></textarea>
+<input accept="application/json,.json" class="hidden-file" id="config-file" type="file"/>
+<div class="button-row">
+<button id="save-config">Konfiguration speichern</button>
+<button class="secondary" id="import-config">Text importieren</button>
+<button class="secondary" id="load-file">Datei importieren</button>
+<button class="ghost" id="copy-config">Kopieren</button>
+</div>
+</div>
+<div class="sidebar-card">
+<details open="">
+<summary>Wie Gene die Form beeinflussen</summary>
+<div class="gene-list" id="gene-explanations"></div>
+</details>
+<details>
+<summary>Unterrichtshinweise</summary>
+<p>Das Modell verwendet künstliche Selektion. Der Lernende wählt, welcher Phänotyp fortgesetzt wird; es wird kein Überlebensumfeld simuliert, es sei denn, die Klasse weist dies als Selektionsziel zu.</p>
+</details>
+</div>
+</aside>
+<main class="content app-shell">
+<section class="hero">
+<h1>Biomorphen</h1>
+<p>Züchten Sie rekursive, symmetrische Formen aus vererbten numerischen Genen. Der Elternteil erzeugt einen 3x3-Wurf: ein Jungtier für jedes Gen, mit einer realisierten +1- oder -1-Mutation.</p>
+</section>
+<section aria-label="Aktueller Biomorph-Zusammenfassung" class="summary-grid">
+<div class="summary-card"><strong id="generationMetric">0</strong><span>Generation</span></div>
+<div class="summary-card"><strong id="segmentMetric">0</strong><span>gezeichnete Segmente</span></div>
+<div class="summary-card"><strong id="depthMetric">0</strong><span>Zweigtiefe (Gen 9)</span></div>
+<div class="summary-card"><strong id="spanMetric">0 x 0</strong><span>Phänotyp-Spanne</span></div>
+<div class="summary-card"><strong id="compactMetric">0</strong><span>Breite / Höhe</span></div>
+</section>
+<section class="workspace">
+<div class="panel stage">
+<div class="stage-header">
+<div class="stage-title">
+<h2>Eltern-Phänotyp</h2>
+<p id="last-change">Noch keine ausgewählte Mutation. Wählen Sie eines der neun Jungtiere, um es zum nächsten Elternteil zu machen.</p>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-development">Entwicklung anzeigen</button>
+<button id="save-png">PNG speichern</button>
+<button class="secondary" id="save-svg">SVG speichern</button>
+</div>
+</div>
+<div class="canvas-wrap">
+<canvas aria-label="Aktueller Biomorph-Phänotyp" id="parent-canvas"></canvas>
+<div class="canvas-overlay">
+<span class="pill" id="scale-pill">Maßstab anpassen</span>
+<span class="pill">vollständiger Phänotyp sichtbar</span>
+</div>
+</div>
+<div class="notice" id="phenotype-note"></div>
+<details class="evaluator-panel">
+<summary>Automatischer Selektor</summary>
+<div class="panel-header">
+<div>
+<p id="evaluator-description">Wählen Sie einen Auswerter, um zu sehen, was dieser auswählt.</p>
+</div>
+</div>
+<div class="evaluator-controls">
+<div class="control-group">
+<label for="fitness-evaluator">Auswerter</label>
+<select id="fitness-evaluator"></select>
+</div>
+<div class="control-group">
+<label for="fitness-steps">Schritte</label>
+<input id="fitness-steps" max="100" min="1" step="1" type="number" value="10"/>
+</div>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-evaluator">Auswerter anzeigen</button>
+<button id="run-evaluator">Auswerter ausführen</button>
+<button class="ghost" id="stop-evaluator">Stopp</button>
+</div>
+<p class="status-line" id="evaluator-status">Keine automatisierte Selektion läuft.</p>
+<table class="score-table">
+<thead><tr><th>Jungtier</th><th>Mutation</th><th>Punktzahl</th></tr></thead>
+<tbody id="score-table-body"></tbody>
+</table>
+</details>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h2>Nächsten Elternteil wählen</h2>
+<p>Das menschliche Auge ist hier das auswahlende Agens. Wählen Sie das Jungtier, das am besten zu Ihrem Selektionsziel passt, oder rollen Sie die neun Mutationsrichtungen neu.</p>
+</div>
+<button class="secondary" id="reroll-litter">Wurf neu rollen</button>
+</div>
+<div class="grid-variants" id="variant-grid"></div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Mutationslegende</h2>
+<p>Jede Gitterposition identifiziert das mutierte Gen und die realisierte Richtung.</p>
+</div>
+</div>
+<table class="legend-table" id="mutation-legend">
+<thead><tr><th>Position</th><th>Verändertes Gen</th><th>Vorher</th><th>Aktuell</th><th>Delta</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Selektionsverlauf</h2>
+<p>Zuletzt ausgewählte Mutationen zeigen die kumulative Veränderung von kleinen vererbten Schritten.</p>
+</div>
+</div>
+<table class="history-table" id="history-table">
+<thead><tr><th>Generation</th><th>Ausgewählte Veränderung</th><th>Segmente</th><th>Spanne</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<p>Evo-Edu.org: interaktive Werkzeuge zum Lernen von Evolution, Ökologie und wissenschaftlichem Denken.</p>
+</footer>
+</body>
+</html>

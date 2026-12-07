@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>Exemple de capture d'écran</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<div id="captureArea" style="border: 1px solid #ccc; padding: 10px; width: 200px;">
+<h2>Zone d'échantillon</h2>
+<p>Ce texte sera capturé dans la capture d'écran.</p>
+</div>
+<button onclick="captureScreenshot('captureArea')">Capturer une capture d'écran</button>
+<script>
+function captureScreenshot(elementId) {
+  const element = document.getElementById(elementId);
+
+  // Check if the element exists
+  if (!element) {
+    console.warn("Element with ID '" + elementId + "' not found.");
+    return;
+  }
+
+  // Use html2canvas to capture the element
+  html2canvas(element).then(canvas => {
+    // Convert canvas to a data URL (PNG)
+    const dataURL = canvas.toDataURL("image/png");
+
+    // Create a temporary link to trigger download
+    const link = document.createElement('a');
+    link.download = "screenshot.png";
+    link.href = dataURL;
+    link.click();
+  });
+}
+</script>
+</body>
+</html>

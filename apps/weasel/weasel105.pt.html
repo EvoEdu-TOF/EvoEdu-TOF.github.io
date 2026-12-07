@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<title>Simulação do Guizo</title>
+<style>
+    /* Basic page and navbar styling – customize to suit your needs */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    /* Container for main content */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+    /* Sections for demonstration and instructions */
+    section {
+      margin-bottom: 2em;
+    }
+    .controls,
+    .results {
+      margin: 1em 0;
+    }
+    .label {
+      margin-right: 0.5em;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<!-- Navigation Bar -->
+<nav>
+<ul>
+<li><a href="#home">Início</a></li>
+<li><a href="#help">Ajuda</a></li>
+<li><a href="#about">Sobre</a></li>
+</ul>
+</nav>
+<!-- Main Container -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Simulação do Guizo</h1>
+<p>
+      Esta simulação interativa demonstra um princípio evolutivo primeiro popularizado por Richard Dawkins. A ideia é que a mutação aleatória repetida, acoplada com seleção não aleatória, converge para uma frase-alvo muito mais rapidamente do que a mera chance sozinha. Frequentemente chamada de programa "Guizo", referindo-se à frase de exemplo de Dawkins: 
+      <em>METHINKS IT IS LIKE A WEASEL</em>.
+    </p>
+<p>
+      Use esta página para explorar como os processos evolutivos podem focar em uma sequência específica "alvo". Embora as mudanças de uma geração para outra possam ser aleatórias, a "sobrevivência" e a replicação das melhores correspondências impulsionam a população em direção a esse alvo. 
+    </p>
+<div class="controls">
+<label class="label" for="targetInput">Frase-Alvo:</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Tamanho da População:</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Taxa de Mutação (%):</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Iniciar Simulação</button>
+<button id="stopBtn">Parar Simulação</button>
+</div>
+<div class="results">
+<p id="currentGeneration">Geração Atual: 0</p>
+<p id="bestMatch">Melhor Correspondência Até Agora: (nenhuma)</p>
+</div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Ajuda</h2>
+<p>
+<strong>Frase-Alvo</strong>: Digite qualquer frase (letras A-Z, com espaços ou pontuação, se desejar). A simulação tentará evoluir uma população de strings aleatórias para este alvo.
+    </p>
+<p>
+<strong>Tamanho da População</strong>: Quantas strings candidatas existem a cada geração. Uma população maior frequentemente converge mais rápido, mas requer mais computação por geração.
+    </p>
+<p>
+<strong>Taxa de Mutação</strong>: A porcentagem de chance de que cada caractere em um descendente sofrerá mutação (mudará para um caractere aleatório). Taxas mais altas podem introduzir mais variação, mas podem retardar a convergência se forem muito elevadas.
+    </p>
+<p>
+<strong>Iniciar Simulação</strong>: Inicia a evolução da população. Você pode observar a atualização do "Melhor Correspondência Até Agora" a cada geração.
+    </p>
+<p>
+<strong>Parar Simulação</strong>: Interrompe a execução em andamento. Em seguida, você pode ajustar os parâmetros e iniciar novamente.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>Sobre</h2>
+<p>
+      Esta ferramenta é fornecida como um recurso para autodidatas, estudantes e educadores 
+      interessados em explorar conceitos fundamentais em biologia evolutiva. 
+      Ao executar esta simulação e experimentar com parâmetros, você pode ver o poder 
+      da seleção incremental ao subir paisagens de aptidão acidentadas.
+    </p>
+<p>
+      Para mais recursos e explicações de conceitos evolutivos, visite 
+      <a href="https://evo-edu.org/" target="_blank">Evo-Edu.org</a>.
+    </p>
+</section>
+</div>
+<!-- JavaScript Simulation Code -->
+<script>
+(function() {
+  // Utility function: generate a random string of the same length as target
+  function generateRandomString(length) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
+  // Utility function: calculate "fitness" = how many characters match the target
+  function calculateFitness(candidate, target) {
+    let score = 0;
+    for (let i = 0; i < target.length; i++) {
+      if (candidate[i] === target[i]) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  // Generate offspring from a parent string, with the given mutation rate
+  function mutate(parent, mutationRate, possibleChars) {
+    let child = "";
+    for (let i = 0; i < parent.length; i++) {
+      if (Math.random() * 100 < mutationRate) {
+        child += possibleChars.charAt(
+          Math.floor(Math.random() * possibleChars.length)
+        );
+      } else {
+        child += parent[i];
+      }
+    }
+    return child;
+  }
+
+  let simulationInterval = null;
+  let generationCount = 0;
+  let bestCandidate = "";
+  let bestFitness = 0;
+  const possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+
+  // DOM elements
+  const targetInput = document.getElementById("targetInput");
+  const popSizeInput = document.getElementById("popSizeInput");
+  const mutationRateInput = document.getElementById("mutationRateInput");
+  const startBtn = document.getElementById("startBtn");
+  const stopBtn = document.getElementById("stopBtn");
+  const currentGeneration = document.getElementById("currentGeneration");
+  const bestMatch = document.getElementById("bestMatch");
+
+  // Start the simulation
+  startBtn.addEventListener("click", function() {
+    if (simulationInterval !== null) return; // Prevent multiple intervals
+
+    const target = targetInput.value.toUpperCase();
+    const popSize = parseInt(popSizeInput.value, 10) || 100;
+    const mutationRate = parseFloat(mutationRateInput.value) || 5;
+
+    // Initialize population
+    let population = [];
+    for (let i = 0; i < popSize; i++) {
+      population.push(generateRandomString(target.length));
+    }
+
+    // Initialize tracking
+    generationCount = 0;
+    bestCandidate = "";
+    bestFitness = 0;
+
+simulationInterval = setInterval(function() {
+  generationCount++;
+  let newPopulation = [];
+
+  // 1. Create the new generation by mutating each individual
+  population.forEach((individual) => {
+    const child = mutate(individual, mutationRate, possibleChars);
+    newPopulation.push(child);
+  });
+
+  // 2. Identify the single best individual in newPopulation
+  let bestIndex = 0;
+  let generationBestFitness = calculateFitness(newPopulation[0], target);
+
+  for (let i = 1; i < newPopulation.length; i++) {
+    let f = calculateFitness(newPopulation[i], target);
+    if (f > generationBestFitness) {
+      generationBestFitness = f;
+      bestIndex = i;
+    }
+  }
+
+  // 3. Swap that best individual into the 0th position
+  [newPopulation[0], newPopulation[bestIndex]] = [
+    newPopulation[bestIndex],
+    newPopulation[0]
+  ];
+
+  // 4. Update overall best (if needed) and generation tracking
+  if (generationBestFitness > bestFitness) {
+    bestFitness = generationBestFitness;
+    bestCandidate = newPopulation[0]; // now that we know 0 is the best
+  }
+
+  currentGeneration.innerText = "Current Generation: " + generationCount;
+  bestMatch.innerText = "Best Match So Far: " + bestCandidate;
+
+  // 5. Move on with the new population
+  population = newPopulation;
+
+  // Stop if we've reached the target
+  if (bestCandidate === target) {
+    clearInterval(simulationInterval);
+    simulationInterval = null;
+  }
+}, 100);
+
+  // Stop the simulation
+  stopBtn.addEventListener("click", function() {
+    if (simulationInterval !== null) {
+      clearInterval(simulationInterval);
+      simulationInterval = null;
+    }
+  });
+})();
+</script>
+</body>
+</html>

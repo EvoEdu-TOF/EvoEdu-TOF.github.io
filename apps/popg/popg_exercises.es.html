@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Ayuda de PopG</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 16px;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.5em;
+    }
+    p {
+      margin-bottom: 1em;
+      line-height: 1.4;
+    }
+    .screenshot {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .screenshot img {
+      max-width: 90%;
+      border: 1px solid #ccc;
+      padding: 4px;
+      background: #f9f9f9;
+    }
+    .notes {
+      font-style: italic;
+      color: #555;
+      font-size: 0.9rem;
+      margin-bottom: 1em;
+    }
+    code {
+      background: #f2f2f2;
+      padding: 0 4px;
+      font-size: 0.95rem;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<h1>PopG: Simulador de genética de poblaciones de un locus y dos alelos</h1>
+<p>
+<strong>PopG</strong> es una aplicación clásica de genética de poblaciones que explora 
+  cómo cambian las frecuencias alélicas bajo la influencia de la mutación, 
+  la migración (flujo génico), la deriva genética y la selección en una o 
+  múltiples poblaciones. Esta guía proporciona una visión general de las 
+  funciones clave y cómo utilizarlas.
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="Pantalla principal de PopG (marcador de posición)" src="popg_screenshot_overview.png"/>
+<p class="notes">Captura 1. La interfaz principal de PopG (placeholder).</p>
+</div>
+<hr/>
+<h2>1. Introducción</h2>
+<p>
+  Al iniciar PopG, verás controles para especificar:
+</p>
+<ul>
+<li><strong>Tamaño de la Población (N)</strong></li>
+<li><strong>Número de Poblaciones</strong> (subpoblaciones) para simulaciones de múltiples demes</li>
+<li><strong>Tasas de Mutación</strong> (por ejemplo, <em>A → a</em>, <em>a → A</em>)</li>
+<li><strong>Tasas de Migración</strong> entre poblaciones</li>
+<li><strong>Otros parámetros</strong> como la frecuencia alélica inicial, coeficientes de selección, etc.</li>
+</ul>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="Pantalla de entrada de parámetros de PopG (marcador de posición)" src="popg_screenshot_params.png"/>
+<p class="notes">Captura 2. Ejemplo de la pantalla de entrada de parámetros (placeholder).</p>
+</div>
+<p>
+  Después de establecer estos valores, haz clic en el botón apropiado (por ejemplo, 
+  "Ejecutar" o "Iniciar Simulación") para comenzar. El programa avanzará 
+  generación por generación, actualizando las frecuencias alélicas en cada población.
+</p>
+<hr/>
+<h2>2. Conceptos Clave Ilustrados</h2>
+<h3>2.1. Mutación</h3>
+<p>
+  Especifica las tasas de mutación μ<sub>A→a</sub> y μ<sub>a→A</sub> para ver cómo 
+  aparecen nuevos alelos con el tiempo. Las tasas de mutación bajas suelen 
+  mantener las frecuencias alélicas cerca de su equilibrio actual, pero 
+  las tasas más altas pueden introducir rápidamente nuevos variantes.
+</p>
+<h3>2.2. Migración (Flujo Génico)</h3>
+<p>
+  Las múltiples poblaciones pueden intercambiar alelos en cada generación. 
+  Una tasa de migración más alta significa que las poblaciones se vuelven más 
+  homogéneas, mientras que una migración muy baja puede permitirles divergir.
+</p>
+<h3>2.3. Deriva Genética</h3>
+<p>
+  Si el tamaño de la población es pequeño, el muestreo aleatorio puede causar 
+  <em>deriva</em> en las frecuencias alélicas. Las poblaciones grandes 
+  muestran menos fluctuación debido a la varianza de muestreo.
+</p>
+<h3>2.4. Selección</h3>
+<p>
+  Si un alelo confiere una ventaja de aptitud, puede aumentar en 
+  frecuencia con el tiempo. PopG puede permitir especificar valores relativos 
+  de aptitud (por ejemplo, W<sub>AA</sub>, W<sub>Aa</sub>, W<sub>aa</sub>) 
+  para ver cómo opera la selección.
+</p>
+<hr/>
+<h2>3. Visualización de Resultados</h2>
+<p>
+  A medida que se ejecuta la simulación, PopG grafica la <strong>frecuencia alélica del alelo A</strong> 
+  en cada población a lo largo del tiempo. Además, una línea punteada o secundaria 
+  puede mostrar la <strong>respuesta esperada "ideal"</strong> proveniente de 
+  ecuaciones teóricas (por ejemplo, un modelo determinista) para comparar 
+  con los resultados reales (estocásticos).
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="Gráfico de resultados de PopG (marcador de posición)" src="popg_screenshot_plots.png"/>
+<p class="notes">Captura 3. Ejemplo de gráficos de frecuencia alélica a lo largo de las generaciones (placeholder).</p>
+</div>
+<p>
+  Observe cómo <em>la aleatoriedad</em> (deriva) puede causar que las trayectorias reales 
+  se desvíen de la curva ideal, especialmente en poblaciones pequeñas.
+</p>
+<hr/>
+<h2>4. Configuración Avanzada y Salida</h2>
+<p>
+  Algunas versiones de PopG pueden incluir controles avanzados para sesgos de mutación 
+  funciones de aptitud definidas por el usuario, o matrices de migración 
+  variables. Busque un enlace o botón etiquetado como "Avanzado" o 
+  "Mostrar Opciones" para revelarlos.
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="Configuración avanzada de PopG (marcador de posición)" src="popg_screenshot_advanced.png"/>
+<p class="notes">Captura 4. Configuraciones avanzadas u opcionales de PopG (placeholder).</p>
+</div>
+<p>
+  Típicamente puede <strong>exportar datos</strong> (por ejemplo, 
+  frecuencias alélicas generación por generación) a un archivo CSV o de texto, 
+  para que los estudiantes puedan realizar análisis adicionales. 
+</p>
+<hr/>
+<h2>5. Ideas para el Aula y el Estudio Autónomo</h2>
+<ul>
+<li><strong>Comparar Poblaciones Pequeñas vs. Grandes</strong>:
+    Ejecute el mismo escenario con N=50 vs. N=1,000 para ver cómo cambia la amplitud del 
+    flujo génico.</li>
+<li><strong>Equilibrio Mutación-Selección</strong>:
+    Observe cómo un alelo deletéreo permanece en una frecuencia de equilibrio baja 
+    si se reintroduce continuamente mediante mutación.</li>
+<li><strong>Dinámica de Poblaciones Múltiples</strong>:
+    Demuestre cómo el flujo génico puede homogeneizar poblaciones distintas, 
+    o cómo el aislamiento fomenta la diferenciación.</li>
+<li><strong>Enfoque de Cambio Climático</strong>:
+    Con controles avanzados, podría representar un entorno cambiante 
+  que altera la aptitud relativa de ciertos genotipos, simulando 
+  la adaptación real a climas más cálidos o variables.</li>
+</ul>
+<hr/>
+<h2>6. Mejoras Sugeridas</h2>
+<ul>
+<li><strong>Variable Climática</strong>: 
+    Enlace "fitness" o "presión de selección" a un parámetro de temperatura 
+    que desplaza cada generación.</li>
+<li><strong>Extensión Depredador-Presa o Huésped-Patógeno</strong>: 
+    Añade una segunda especie y rastrea cómo las interacciones moldean las 
+    frecuencias de los alelos (enfoque más avanzado).</li>
+<li><strong>Opciones de Visualización de Datos</strong>: 
+    Permite a los usuarios alternar entre gráficos de líneas, gráficos de barras 
+    o tablas numéricas de frecuencias.</li>
+</ul>
+<hr/>
+<h2>7. Solución de Problemas y Consejos</h2>
+<ul>
+<li>Si ves <em>líneas planas</em> para todas las poblaciones, verifica tus tasas de 
+      mutación y migración (si todo es cero, el sistema puede permanecer 
+      en el estado inicial).</li>
+<li>Asegúrate de que tu <strong>JavaScript esté habilitado</strong> y de que cualquier 
+      biblioteca requerida (Plotly, D3, etc.) esté correctamente cargada.</li>
+<li>Experimenta con el <strong>semilla</strong> o el generador de números aleatorios 
+      (si está disponible) para ver cómo diferentes ejecuciones pueden producir 
+      resultados variados.</li>
+</ul>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="Mensajes de error de PopG (marcador de posición)" src="popg_screenshot_errors.png"/>
+<p class="notes">Captura de pantalla 5. Ejemplo de error o mensajes de advertencia del usuario (marcador de posición).</p>
+</div>
+<hr/>
+<h2>8. Más Recursos</h2>
+<ul>
+<li><a href="https://www.evo-ed.org/" target="_blank">Evo-Ed</a> – Módulos adicionales de enseñanza de biología evolutiva.</li>
+<li><a href="https://avida-ed.msu.edu/" target="_blank">Avida-ED</a> – Experimentos de evolución digital para el aula.</li>
+<li><a href="https://pandasthumb.org/" target="_blank">El Dedo del Panda</a> – Blog con discusiones sobre biología evolutiva.</li>
+</ul>
+<hr/>
+<h2>9. Contacto y Agradecimientos</h2>
+<p>
+  PopG fue originalmente desarrollado por &lt;Prof. Joe Felsenstein&gt; y fue portado a Javascript 
+  por &lt;Wesley R. Elsberry&gt;. 
+  Para más información, informes de errores o solicitudes de características, 
+  envía un correo a &lt;welseber at gmail&gt; o visita 
+  <a href="https://evo-edu.org" target="_blank">evo-edu.org</a>.
+</p>
+<hr/>
+<h2>Aviso Legal</h2>
+<p>
+  Esta página fue producida principalmente mediante la solicitud al modelo OpenAI
+  GPT o1. Por favor, informa al administrador del sitio si
+  encuentras errores o inexactitudes, o deseas sugerir
+  características y contenido adicional.
+</p>
+<hr/>
+<h2>Problemas conocidos</h2>
+<dl>
+<dt>Capturas de pantalla</dt>
+<dd>O la falta de ellas. Un trabajo en progreso</dd>
+</dl>
+</body>
+</html>

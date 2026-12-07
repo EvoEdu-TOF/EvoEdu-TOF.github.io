@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ökologie-API - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script defer="" src="/apps/api/ecology/ecology.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">App-API</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Geteilte programmierbare Schnittstellen für die Ökologie-Remediation-Familie.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<section class="hero-card">
+<p class="eyebrow">Ökologie-API</p>
+<h1>Programmierschnittstellen für Simulationen von EcoBalance und Climate Range Shifter.</h1>
+<p class="lede lede-strong">
+        Diese Familien-API ist das ökologische Pendant zum Populationsgenetik-Modul. Sie
+        stellt wiederverwendbare Simulationsfunktionen für den Browser und automatisierte Tests bereit, während die
+        veralteten Schnittstellen weiterhin bestehen bleiben.
+      </p>
+</section>
+<section class="content-card">
+<p class="section-kicker">Verfügbare Schnittstellen</p>
+<div class="api-reference">
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>EcoBalance</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Führen Sie Räuber-Beute- und ökologische Rückkopplungssimulationen mit wiederverwendbaren Parametereingaben durch.</p>
+<div class="api-signature"><code>window.evoEduApis.ecology.ecobalance.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Ökologie</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/ecobalance/">EcoBalance</a></span></div>
+<div><strong>Eingabegestalt</strong><span>Objekt mit Simulationsparametern</span></div>
+<div><strong>Status</strong><span>Geteilter Familien-API-Modul, das sowohl im Browser als auch in Node konsumiert werden kann.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Climate Range Shifter</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Führen Sie Simulationen für klimabedingte Verbreitungsänderungen hinsichtlich Eignung, Fehlanpassung und Bewegung durch.</p>
+<div class="api-signature"><code>window.evoEduApis.ecology.climateRangeShifter.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Ökologie</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/climate-range-shifter/">Climate Range Shifter</a></span></div>
+<div><strong>Eingabegestalt</strong><span>Objekt mit Simulationsparametern</span></div>
+<div><strong>Status</strong><span>Geteilter Familien-API-Modul, das sowohl im Browser als auch in Node konsumiert werden kann.</span></div>
+</div>
+</article>
+</div>
+</section>
+<footer class="footer-card">
+<div>
+<h3>Ökologie-API</h3>
+<p>Der nächste Schritt besteht darin, die veralteten App-Schnittstellen mit dieser gemeinsamen Familienschicht zu verbinden und Tests zu erweitern, um Randfälle und Parametervalidierung abzudecken.</p>
+</div>
+<small>Aktualisiert am 28. März 2026</small>
+</footer>
+</div>
+</body>
+</html>

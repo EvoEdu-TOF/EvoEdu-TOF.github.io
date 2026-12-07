@@ -1,0 +1,1392 @@
+{
+  "schema": "evo-edu.public-localizations.v1",
+  "glossary_sha256": "78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815",
+  "pages": {
+    "/2017/03/30/announcing-2017-active-lens-workshops/index.html": {
+      "es": "/2017/03/30/announcing-2017-active-lens-workshops/index.es.html",
+      "fr": "/2017/03/30/announcing-2017-active-lens-workshops/index.fr.html",
+      "de": "/2017/03/30/announcing-2017-active-lens-workshops/index.de.html",
+      "pt": "/2017/03/30/announcing-2017-active-lens-workshops/index.pt.html"
+    },
+    "/2017/03/avida-ed-application.html": {
+      "es": "/2017/03/avida-ed-application.es.html",
+      "fr": "/2017/03/avida-ed-application.fr.html",
+      "de": "/2017/03/avida-ed-application.de.html",
+      "pt": "/2017/03/avida-ed-application.pt.html"
+    },
+    "/about-us/index.html": {
+      "es": "/about-us/index.es.html",
+      "fr": "/about-us/index.fr.html",
+      "de": "/about-us/index.de.html",
+      "pt": "/about-us/index.pt.html"
+    },
+    "/active-lens-train-the-trainers-workshop-2020-edition/index.html": {
+      "es": "/active-lens-train-the-trainers-workshop-2020-edition/index.es.html",
+      "fr": "/active-lens-train-the-trainers-workshop-2020-edition/index.fr.html",
+      "de": "/active-lens-train-the-trainers-workshop-2020-edition/index.de.html",
+      "pt": "/active-lens-train-the-trainers-workshop-2020-edition/index.pt.html"
+    },
+    "/apps/aed/aed-exercises.html": {
+      "es": "/apps/aed/aed-exercises.es.html",
+      "fr": "/apps/aed/aed-exercises.fr.html",
+      "de": "/apps/aed/aed-exercises.de.html",
+      "pt": "/apps/aed/aed-exercises.pt.html"
+    },
+    "/apps/aed/aed-experiments.html": {
+      "es": "/apps/aed/aed-experiments.es.html",
+      "fr": "/apps/aed/aed-experiments.fr.html",
+      "de": "/apps/aed/aed-experiments.de.html",
+      "pt": "/apps/aed/aed-experiments.pt.html"
+    },
+    "/apps/aed/aed-landing.html": {
+      "es": "/apps/aed/aed-landing.es.html",
+      "fr": "/apps/aed/aed-landing.fr.html",
+      "de": "/apps/aed/aed-landing.de.html",
+      "pt": "/apps/aed/aed-landing.pt.html"
+    },
+    "/apps/aed/aed-research.html": {
+      "es": "/apps/aed/aed-research.es.html",
+      "fr": "/apps/aed/aed-research.fr.html",
+      "de": "/apps/aed/aed-research.de.html",
+      "pt": "/apps/aed/aed-research.pt.html"
+    },
+    "/apps/aed/aedss.html": {
+      "es": "/apps/aed/aedss.es.html",
+      "fr": "/apps/aed/aedss.fr.html",
+      "de": "/apps/aed/aedss.de.html",
+      "pt": "/apps/aed/aedss.pt.html"
+    },
+    "/apps/aed/index.html": {
+      "es": "/apps/aed/index.es.html",
+      "fr": "/apps/aed/index.fr.html",
+      "de": "/apps/aed/index.de.html",
+      "pt": "/apps/aed/index.pt.html"
+    },
+    "/apps/allele-tracker/about.html": {
+      "es": "/apps/allele-tracker/about.es.html",
+      "fr": "/apps/allele-tracker/about.fr.html",
+      "de": "/apps/allele-tracker/about.de.html",
+      "pt": "/apps/allele-tracker/about.pt.html"
+    },
+    "/apps/allele-tracker/app/index.html": {
+      "es": "/apps/allele-tracker/app/index.es.html",
+      "fr": "/apps/allele-tracker/app/index.fr.html",
+      "de": "/apps/allele-tracker/app/index.de.html",
+      "pt": "/apps/allele-tracker/app/index.pt.html"
+    },
+    "/apps/allele-tracker/curriculum-alignment.html": {
+      "es": "/apps/allele-tracker/curriculum-alignment.es.html",
+      "fr": "/apps/allele-tracker/curriculum-alignment.fr.html",
+      "de": "/apps/allele-tracker/curriculum-alignment.de.html",
+      "pt": "/apps/allele-tracker/curriculum-alignment.pt.html"
+    },
+    "/apps/allele-tracker/index.html": {
+      "es": "/apps/allele-tracker/index.es.html",
+      "fr": "/apps/allele-tracker/index.fr.html",
+      "de": "/apps/allele-tracker/index.de.html",
+      "pt": "/apps/allele-tracker/index.pt.html"
+    },
+    "/apps/allele-tracker/pre-reading.html": {
+      "es": "/apps/allele-tracker/pre-reading.es.html",
+      "fr": "/apps/allele-tracker/pre-reading.fr.html",
+      "de": "/apps/allele-tracker/pre-reading.de.html",
+      "pt": "/apps/allele-tracker/pre-reading.pt.html"
+    },
+    "/apps/allele-tracker/standards.html": {
+      "es": "/apps/allele-tracker/standards.es.html",
+      "fr": "/apps/allele-tracker/standards.fr.html",
+      "de": "/apps/allele-tracker/standards.de.html",
+      "pt": "/apps/allele-tracker/standards.pt.html"
+    },
+    "/apps/allele-tracker/study-guide.html": {
+      "es": "/apps/allele-tracker/study-guide.es.html",
+      "fr": "/apps/allele-tracker/study-guide.fr.html",
+      "de": "/apps/allele-tracker/study-guide.de.html",
+      "pt": "/apps/allele-tracker/study-guide.pt.html"
+    },
+    "/apps/allele-tracker/teacher-guide.html": {
+      "es": "/apps/allele-tracker/teacher-guide.es.html",
+      "fr": "/apps/allele-tracker/teacher-guide.fr.html",
+      "de": "/apps/allele-tracker/teacher-guide.de.html",
+      "pt": "/apps/allele-tracker/teacher-guide.pt.html"
+    },
+    "/apps/api/artificial-life/index.html": {
+      "es": "/apps/api/artificial-life/index.es.html",
+      "fr": "/apps/api/artificial-life/index.fr.html",
+      "de": "/apps/api/artificial-life/index.de.html",
+      "pt": "/apps/api/artificial-life/index.pt.html"
+    },
+    "/apps/api/ecology/index.html": {
+      "es": "/apps/api/ecology/index.es.html",
+      "fr": "/apps/api/ecology/index.fr.html",
+      "de": "/apps/api/ecology/index.de.html",
+      "pt": "/apps/api/ecology/index.pt.html"
+    },
+    "/apps/api/population-genetics/index.html": {
+      "es": "/apps/api/population-genetics/index.es.html",
+      "fr": "/apps/api/population-genetics/index.fr.html",
+      "de": "/apps/api/population-genetics/index.de.html",
+      "pt": "/apps/api/population-genetics/index.pt.html"
+    },
+    "/apps/apps-index-20251014.html": {
+      "es": "/apps/apps-index-20251014.es.html",
+      "fr": "/apps/apps-index-20251014.fr.html",
+      "de": "/apps/apps-index-20251014.de.html",
+      "pt": "/apps/apps-index-20251014.pt.html"
+    },
+    "/apps/avida-ed/index.html": {
+      "es": "/apps/avida-ed/index.es.html",
+      "fr": "/apps/avida-ed/index.fr.html",
+      "de": "/apps/avida-ed/index.de.html",
+      "pt": "/apps/avida-ed/index.pt.html"
+    },
+    "/apps/biomorphs/app.html": {
+      "es": "/apps/biomorphs/app.es.html",
+      "fr": "/apps/biomorphs/app.fr.html",
+      "de": "/apps/biomorphs/app.de.html",
+      "pt": "/apps/biomorphs/app.pt.html"
+    },
+    "/apps/biomorphs/guide.html": {
+      "es": "/apps/biomorphs/guide.es.html",
+      "fr": "/apps/biomorphs/guide.fr.html",
+      "de": "/apps/biomorphs/guide.de.html",
+      "pt": "/apps/biomorphs/guide.pt.html"
+    },
+    "/apps/biomorphs/index.html": {
+      "es": "/apps/biomorphs/index.es.html",
+      "fr": "/apps/biomorphs/index.fr.html",
+      "de": "/apps/biomorphs/index.de.html",
+      "pt": "/apps/biomorphs/index.pt.html"
+    },
+    "/apps/biomorphs/standards.html": {
+      "es": "/apps/biomorphs/standards.es.html",
+      "fr": "/apps/biomorphs/standards.fr.html",
+      "de": "/apps/biomorphs/standards.de.html",
+      "pt": "/apps/biomorphs/standards.pt.html"
+    },
+    "/apps/climate-range-shifter/about.html": {
+      "es": "/apps/climate-range-shifter/about.es.html",
+      "fr": "/apps/climate-range-shifter/about.fr.html",
+      "de": "/apps/climate-range-shifter/about.de.html",
+      "pt": "/apps/climate-range-shifter/about.pt.html"
+    },
+    "/apps/climate-range-shifter/alignment.html": {
+      "es": "/apps/climate-range-shifter/alignment.es.html",
+      "fr": "/apps/climate-range-shifter/alignment.fr.html",
+      "de": "/apps/climate-range-shifter/alignment.de.html",
+      "pt": "/apps/climate-range-shifter/alignment.pt.html"
+    },
+    "/apps/climate-range-shifter/app/index.html": {
+      "es": "/apps/climate-range-shifter/app/index.es.html",
+      "fr": "/apps/climate-range-shifter/app/index.fr.html",
+      "de": "/apps/climate-range-shifter/app/index.de.html",
+      "pt": "/apps/climate-range-shifter/app/index.pt.html"
+    },
+    "/apps/climate-range-shifter/curriculum-alignment.html": {
+      "es": "/apps/climate-range-shifter/curriculum-alignment.es.html",
+      "fr": "/apps/climate-range-shifter/curriculum-alignment.fr.html",
+      "de": "/apps/climate-range-shifter/curriculum-alignment.de.html",
+      "pt": "/apps/climate-range-shifter/curriculum-alignment.pt.html"
+    },
+    "/apps/climate-range-shifter/index.html": {
+      "es": "/apps/climate-range-shifter/index.es.html",
+      "fr": "/apps/climate-range-shifter/index.fr.html",
+      "de": "/apps/climate-range-shifter/index.de.html",
+      "pt": "/apps/climate-range-shifter/index.pt.html"
+    },
+    "/apps/climate-range-shifter/instructions.html": {
+      "es": "/apps/climate-range-shifter/instructions.es.html",
+      "fr": "/apps/climate-range-shifter/instructions.fr.html",
+      "de": "/apps/climate-range-shifter/instructions.de.html",
+      "pt": "/apps/climate-range-shifter/instructions.pt.html"
+    },
+    "/apps/climate-range-shifter/launch.html": {
+      "es": "/apps/climate-range-shifter/launch.es.html",
+      "fr": "/apps/climate-range-shifter/launch.fr.html",
+      "de": "/apps/climate-range-shifter/launch.de.html",
+      "pt": "/apps/climate-range-shifter/launch.pt.html"
+    },
+    "/apps/climate-range-shifter/standards.html": {
+      "es": "/apps/climate-range-shifter/standards.es.html",
+      "fr": "/apps/climate-range-shifter/standards.fr.html",
+      "de": "/apps/climate-range-shifter/standards.de.html",
+      "pt": "/apps/climate-range-shifter/standards.pt.html"
+    },
+    "/apps/climate-range-shifter/study-guide.html": {
+      "es": "/apps/climate-range-shifter/study-guide.es.html",
+      "fr": "/apps/climate-range-shifter/study-guide.fr.html",
+      "de": "/apps/climate-range-shifter/study-guide.de.html",
+      "pt": "/apps/climate-range-shifter/study-guide.pt.html"
+    },
+    "/apps/climate-range-shifter/teacher-guide.html": {
+      "es": "/apps/climate-range-shifter/teacher-guide.es.html",
+      "fr": "/apps/climate-range-shifter/teacher-guide.fr.html",
+      "de": "/apps/climate-range-shifter/teacher-guide.de.html",
+      "pt": "/apps/climate-range-shifter/teacher-guide.pt.html"
+    },
+    "/apps/climate-range-shifter/webapp.html": {
+      "es": "/apps/climate-range-shifter/webapp.es.html",
+      "fr": "/apps/climate-range-shifter/webapp.fr.html",
+      "de": "/apps/climate-range-shifter/webapp.de.html",
+      "pt": "/apps/climate-range-shifter/webapp.pt.html"
+    },
+    "/apps/cma/jsmendel.html": {
+      "es": "/apps/cma/jsmendel.es.html",
+      "fr": "/apps/cma/jsmendel.fr.html",
+      "de": "/apps/cma/jsmendel.de.html",
+      "pt": "/apps/cma/jsmendel.pt.html"
+    },
+    "/apps/cma/mendel102.html": {
+      "es": "/apps/cma/mendel102.es.html",
+      "fr": "/apps/cma/mendel102.fr.html",
+      "de": "/apps/cma/mendel102.de.html",
+      "pt": "/apps/cma/mendel102.pt.html"
+    },
+    "/apps/cma/mendel103.html": {
+      "es": "/apps/cma/mendel103.es.html",
+      "fr": "/apps/cma/mendel103.fr.html",
+      "de": "/apps/cma/mendel103.de.html",
+      "pt": "/apps/cma/mendel103.pt.html"
+    },
+    "/apps/crs/alignment.html": {
+      "es": "/apps/crs/alignment.es.html",
+      "fr": "/apps/crs/alignment.fr.html",
+      "de": "/apps/crs/alignment.de.html",
+      "pt": "/apps/crs/alignment.pt.html"
+    },
+    "/apps/crs/instructions.html": {
+      "es": "/apps/crs/instructions.es.html",
+      "fr": "/apps/crs/instructions.fr.html",
+      "de": "/apps/crs/instructions.de.html",
+      "pt": "/apps/crs/instructions.pt.html"
+    },
+    "/apps/crs/launch.html": {
+      "es": "/apps/crs/launch.es.html",
+      "fr": "/apps/crs/launch.fr.html",
+      "de": "/apps/crs/launch.de.html",
+      "pt": "/apps/crs/launch.pt.html"
+    },
+    "/apps/crs/webapp.html": {
+      "es": "/apps/crs/webapp.es.html",
+      "fr": "/apps/crs/webapp.fr.html",
+      "de": "/apps/crs/webapp.de.html",
+      "pt": "/apps/crs/webapp.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/about.html": {
+      "es": "/apps/cumulative-selection-explorer/about.es.html",
+      "fr": "/apps/cumulative-selection-explorer/about.fr.html",
+      "de": "/apps/cumulative-selection-explorer/about.de.html",
+      "pt": "/apps/cumulative-selection-explorer/about.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/app/index.html": {
+      "es": "/apps/cumulative-selection-explorer/app/index.es.html",
+      "fr": "/apps/cumulative-selection-explorer/app/index.fr.html",
+      "de": "/apps/cumulative-selection-explorer/app/index.de.html",
+      "pt": "/apps/cumulative-selection-explorer/app/index.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/curriculum-alignment.html": {
+      "es": "/apps/cumulative-selection-explorer/curriculum-alignment.es.html",
+      "fr": "/apps/cumulative-selection-explorer/curriculum-alignment.fr.html",
+      "de": "/apps/cumulative-selection-explorer/curriculum-alignment.de.html",
+      "pt": "/apps/cumulative-selection-explorer/curriculum-alignment.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/index.html": {
+      "es": "/apps/cumulative-selection-explorer/index.es.html",
+      "fr": "/apps/cumulative-selection-explorer/index.fr.html",
+      "de": "/apps/cumulative-selection-explorer/index.de.html",
+      "pt": "/apps/cumulative-selection-explorer/index.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/standards.html": {
+      "es": "/apps/cumulative-selection-explorer/standards.es.html",
+      "fr": "/apps/cumulative-selection-explorer/standards.fr.html",
+      "de": "/apps/cumulative-selection-explorer/standards.de.html",
+      "pt": "/apps/cumulative-selection-explorer/standards.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/study-guide.html": {
+      "es": "/apps/cumulative-selection-explorer/study-guide.es.html",
+      "fr": "/apps/cumulative-selection-explorer/study-guide.fr.html",
+      "de": "/apps/cumulative-selection-explorer/study-guide.de.html",
+      "pt": "/apps/cumulative-selection-explorer/study-guide.pt.html"
+    },
+    "/apps/cumulative-selection-explorer/teacher-guide.html": {
+      "es": "/apps/cumulative-selection-explorer/teacher-guide.es.html",
+      "fr": "/apps/cumulative-selection-explorer/teacher-guide.fr.html",
+      "de": "/apps/cumulative-selection-explorer/teacher-guide.de.html",
+      "pt": "/apps/cumulative-selection-explorer/teacher-guide.pt.html"
+    },
+    "/apps/digital-evolution-lab/about.html": {
+      "es": "/apps/digital-evolution-lab/about.es.html",
+      "fr": "/apps/digital-evolution-lab/about.fr.html",
+      "de": "/apps/digital-evolution-lab/about.de.html",
+      "pt": "/apps/digital-evolution-lab/about.pt.html"
+    },
+    "/apps/digital-evolution-lab/app/index.html": {
+      "es": "/apps/digital-evolution-lab/app/index.es.html",
+      "fr": "/apps/digital-evolution-lab/app/index.fr.html",
+      "de": "/apps/digital-evolution-lab/app/index.de.html",
+      "pt": "/apps/digital-evolution-lab/app/index.pt.html"
+    },
+    "/apps/digital-evolution-lab/curriculum-alignment.html": {
+      "es": "/apps/digital-evolution-lab/curriculum-alignment.es.html",
+      "fr": "/apps/digital-evolution-lab/curriculum-alignment.fr.html",
+      "de": "/apps/digital-evolution-lab/curriculum-alignment.de.html",
+      "pt": "/apps/digital-evolution-lab/curriculum-alignment.pt.html"
+    },
+    "/apps/digital-evolution-lab/index.html": {
+      "es": "/apps/digital-evolution-lab/index.es.html",
+      "fr": "/apps/digital-evolution-lab/index.fr.html",
+      "de": "/apps/digital-evolution-lab/index.de.html",
+      "pt": "/apps/digital-evolution-lab/index.pt.html"
+    },
+    "/apps/digital-evolution-lab/standards.html": {
+      "es": "/apps/digital-evolution-lab/standards.es.html",
+      "fr": "/apps/digital-evolution-lab/standards.fr.html",
+      "de": "/apps/digital-evolution-lab/standards.de.html",
+      "pt": "/apps/digital-evolution-lab/standards.pt.html"
+    },
+    "/apps/digital-evolution-lab/study-guide.html": {
+      "es": "/apps/digital-evolution-lab/study-guide.es.html",
+      "fr": "/apps/digital-evolution-lab/study-guide.fr.html",
+      "de": "/apps/digital-evolution-lab/study-guide.de.html",
+      "pt": "/apps/digital-evolution-lab/study-guide.pt.html"
+    },
+    "/apps/digital-evolution-lab/teacher-guide.html": {
+      "es": "/apps/digital-evolution-lab/teacher-guide.es.html",
+      "fr": "/apps/digital-evolution-lab/teacher-guide.fr.html",
+      "de": "/apps/digital-evolution-lab/teacher-guide.de.html",
+      "pt": "/apps/digital-evolution-lab/teacher-guide.pt.html"
+    },
+    "/apps/ecobalance/about.html": {
+      "es": "/apps/ecobalance/about.es.html",
+      "fr": "/apps/ecobalance/about.fr.html",
+      "de": "/apps/ecobalance/about.de.html",
+      "pt": "/apps/ecobalance/about.pt.html"
+    },
+    "/apps/ecobalance/app/index.html": {
+      "es": "/apps/ecobalance/app/index.es.html",
+      "fr": "/apps/ecobalance/app/index.fr.html",
+      "de": "/apps/ecobalance/app/index.de.html",
+      "pt": "/apps/ecobalance/app/index.pt.html"
+    },
+    "/apps/ecobalance/curriculum-alignment.html": {
+      "es": "/apps/ecobalance/curriculum-alignment.es.html",
+      "fr": "/apps/ecobalance/curriculum-alignment.fr.html",
+      "de": "/apps/ecobalance/curriculum-alignment.de.html",
+      "pt": "/apps/ecobalance/curriculum-alignment.pt.html"
+    },
+    "/apps/ecobalance/index.html": {
+      "es": "/apps/ecobalance/index.es.html",
+      "fr": "/apps/ecobalance/index.fr.html",
+      "de": "/apps/ecobalance/index.de.html",
+      "pt": "/apps/ecobalance/index.pt.html"
+    },
+    "/apps/ecobalance/standards.html": {
+      "es": "/apps/ecobalance/standards.es.html",
+      "fr": "/apps/ecobalance/standards.fr.html",
+      "de": "/apps/ecobalance/standards.de.html",
+      "pt": "/apps/ecobalance/standards.pt.html"
+    },
+    "/apps/ecobalance/study-guide.html": {
+      "es": "/apps/ecobalance/study-guide.es.html",
+      "fr": "/apps/ecobalance/study-guide.fr.html",
+      "de": "/apps/ecobalance/study-guide.de.html",
+      "pt": "/apps/ecobalance/study-guide.pt.html"
+    },
+    "/apps/ecobalance/teacher-guide.html": {
+      "es": "/apps/ecobalance/teacher-guide.es.html",
+      "fr": "/apps/ecobalance/teacher-guide.fr.html",
+      "de": "/apps/ecobalance/teacher-guide.de.html",
+      "pt": "/apps/ecobalance/teacher-guide.pt.html"
+    },
+    "/apps/ecospecies/bibliography.html": {
+      "es": "/apps/ecospecies/bibliography.es.html",
+      "fr": "/apps/ecospecies/bibliography.fr.html",
+      "de": "/apps/ecospecies/bibliography.de.html",
+      "pt": "/apps/ecospecies/bibliography.pt.html"
+    },
+    "/apps/ecospecies/index.html": {
+      "es": "/apps/ecospecies/index.es.html",
+      "fr": "/apps/ecospecies/index.fr.html",
+      "de": "/apps/ecospecies/index.de.html",
+      "pt": "/apps/ecospecies/index.pt.html"
+    },
+    "/apps/evidence-cause-workbench/about.html": {
+      "es": "/apps/evidence-cause-workbench/about.es.html",
+      "fr": "/apps/evidence-cause-workbench/about.fr.html",
+      "de": "/apps/evidence-cause-workbench/about.de.html",
+      "pt": "/apps/evidence-cause-workbench/about.pt.html"
+    },
+    "/apps/evidence-cause-workbench/app/index.html": {
+      "es": "/apps/evidence-cause-workbench/app/index.es.html",
+      "fr": "/apps/evidence-cause-workbench/app/index.fr.html",
+      "de": "/apps/evidence-cause-workbench/app/index.de.html",
+      "pt": "/apps/evidence-cause-workbench/app/index.pt.html"
+    },
+    "/apps/evidence-cause-workbench/curriculum-alignment.html": {
+      "es": "/apps/evidence-cause-workbench/curriculum-alignment.es.html",
+      "fr": "/apps/evidence-cause-workbench/curriculum-alignment.fr.html",
+      "de": "/apps/evidence-cause-workbench/curriculum-alignment.de.html",
+      "pt": "/apps/evidence-cause-workbench/curriculum-alignment.pt.html"
+    },
+    "/apps/evidence-cause-workbench/index.html": {
+      "es": "/apps/evidence-cause-workbench/index.es.html",
+      "fr": "/apps/evidence-cause-workbench/index.fr.html",
+      "de": "/apps/evidence-cause-workbench/index.de.html",
+      "pt": "/apps/evidence-cause-workbench/index.pt.html"
+    },
+    "/apps/evidence-cause-workbench/standards.html": {
+      "es": "/apps/evidence-cause-workbench/standards.es.html",
+      "fr": "/apps/evidence-cause-workbench/standards.fr.html",
+      "de": "/apps/evidence-cause-workbench/standards.de.html",
+      "pt": "/apps/evidence-cause-workbench/standards.pt.html"
+    },
+    "/apps/evidence-cause-workbench/study-guide.html": {
+      "es": "/apps/evidence-cause-workbench/study-guide.es.html",
+      "fr": "/apps/evidence-cause-workbench/study-guide.fr.html",
+      "de": "/apps/evidence-cause-workbench/study-guide.de.html",
+      "pt": "/apps/evidence-cause-workbench/study-guide.pt.html"
+    },
+    "/apps/evidence-cause-workbench/teacher-guide.html": {
+      "es": "/apps/evidence-cause-workbench/teacher-guide.es.html",
+      "fr": "/apps/evidence-cause-workbench/teacher-guide.fr.html",
+      "de": "/apps/evidence-cause-workbench/teacher-guide.de.html",
+      "pt": "/apps/evidence-cause-workbench/teacher-guide.pt.html"
+    },
+    "/apps/gene-flow-mapper/about.html": {
+      "es": "/apps/gene-flow-mapper/about.es.html",
+      "fr": "/apps/gene-flow-mapper/about.fr.html",
+      "de": "/apps/gene-flow-mapper/about.de.html",
+      "pt": "/apps/gene-flow-mapper/about.pt.html"
+    },
+    "/apps/gene-flow-mapper/app/index.html": {
+      "es": "/apps/gene-flow-mapper/app/index.es.html",
+      "fr": "/apps/gene-flow-mapper/app/index.fr.html",
+      "de": "/apps/gene-flow-mapper/app/index.de.html",
+      "pt": "/apps/gene-flow-mapper/app/index.pt.html"
+    },
+    "/apps/gene-flow-mapper/curriculum-alignment.html": {
+      "es": "/apps/gene-flow-mapper/curriculum-alignment.es.html",
+      "fr": "/apps/gene-flow-mapper/curriculum-alignment.fr.html",
+      "de": "/apps/gene-flow-mapper/curriculum-alignment.de.html",
+      "pt": "/apps/gene-flow-mapper/curriculum-alignment.pt.html"
+    },
+    "/apps/gene-flow-mapper/index.html": {
+      "es": "/apps/gene-flow-mapper/index.es.html",
+      "fr": "/apps/gene-flow-mapper/index.fr.html",
+      "de": "/apps/gene-flow-mapper/index.de.html",
+      "pt": "/apps/gene-flow-mapper/index.pt.html"
+    },
+    "/apps/gene-flow-mapper/standards.html": {
+      "es": "/apps/gene-flow-mapper/standards.es.html",
+      "fr": "/apps/gene-flow-mapper/standards.fr.html",
+      "de": "/apps/gene-flow-mapper/standards.de.html",
+      "pt": "/apps/gene-flow-mapper/standards.pt.html"
+    },
+    "/apps/gene-flow-mapper/study-guide.html": {
+      "es": "/apps/gene-flow-mapper/study-guide.es.html",
+      "fr": "/apps/gene-flow-mapper/study-guide.fr.html",
+      "de": "/apps/gene-flow-mapper/study-guide.de.html",
+      "pt": "/apps/gene-flow-mapper/study-guide.pt.html"
+    },
+    "/apps/gene-flow-mapper/teacher-guide.html": {
+      "es": "/apps/gene-flow-mapper/teacher-guide.es.html",
+      "fr": "/apps/gene-flow-mapper/teacher-guide.fr.html",
+      "de": "/apps/gene-flow-mapper/teacher-guide.de.html",
+      "pt": "/apps/gene-flow-mapper/teacher-guide.pt.html"
+    },
+    "/apps/grid-world-survival/about.html": {
+      "es": "/apps/grid-world-survival/about.es.html",
+      "fr": "/apps/grid-world-survival/about.fr.html",
+      "de": "/apps/grid-world-survival/about.de.html",
+      "pt": "/apps/grid-world-survival/about.pt.html"
+    },
+    "/apps/grid-world-survival/app/index.html": {
+      "es": "/apps/grid-world-survival/app/index.es.html",
+      "fr": "/apps/grid-world-survival/app/index.fr.html",
+      "de": "/apps/grid-world-survival/app/index.de.html",
+      "pt": "/apps/grid-world-survival/app/index.pt.html"
+    },
+    "/apps/grid-world-survival/curriculum-alignment.html": {
+      "es": "/apps/grid-world-survival/curriculum-alignment.es.html",
+      "fr": "/apps/grid-world-survival/curriculum-alignment.fr.html",
+      "de": "/apps/grid-world-survival/curriculum-alignment.de.html",
+      "pt": "/apps/grid-world-survival/curriculum-alignment.pt.html"
+    },
+    "/apps/grid-world-survival/index.html": {
+      "es": "/apps/grid-world-survival/index.es.html",
+      "fr": "/apps/grid-world-survival/index.fr.html",
+      "de": "/apps/grid-world-survival/index.de.html",
+      "pt": "/apps/grid-world-survival/index.pt.html"
+    },
+    "/apps/grid-world-survival/study-guide.html": {
+      "es": "/apps/grid-world-survival/study-guide.es.html",
+      "fr": "/apps/grid-world-survival/study-guide.fr.html",
+      "de": "/apps/grid-world-survival/study-guide.de.html",
+      "pt": "/apps/grid-world-survival/study-guide.pt.html"
+    },
+    "/apps/gw/index.html": {
+      "es": "/apps/gw/index.es.html",
+      "fr": "/apps/gw/index.fr.html",
+      "de": "/apps/gw/index.de.html",
+      "pt": "/apps/gw/index.pt.html"
+    },
+    "/apps/index.html": {
+      "es": "/apps/index.es.html",
+      "fr": "/apps/index.fr.html",
+      "de": "/apps/index.de.html",
+      "pt": "/apps/index.pt.html"
+    },
+    "/apps/landgen/index.html": {
+      "es": "/apps/landgen/index.es.html",
+      "fr": "/apps/landgen/index.fr.html",
+      "de": "/apps/landgen/index.de.html",
+      "pt": "/apps/landgen/index.pt.html"
+    },
+    "/apps/landgen/landgen_sa.html": {
+      "es": "/apps/landgen/landgen_sa.es.html",
+      "fr": "/apps/landgen/landgen_sa.fr.html",
+      "de": "/apps/landgen/landgen_sa.de.html",
+      "pt": "/apps/landgen/landgen_sa.pt.html"
+    },
+    "/apps/landgen/landgen_tg.html": {
+      "es": "/apps/landgen/landgen_tg.es.html",
+      "fr": "/apps/landgen/landgen_tg.fr.html",
+      "de": "/apps/landgen/landgen_tg.de.html",
+      "pt": "/apps/landgen/landgen_tg.pt.html"
+    },
+    "/apps/landgen/landgenapp.html": {
+      "es": "/apps/landgen/landgenapp.es.html",
+      "fr": "/apps/landgen/landgenapp.fr.html",
+      "de": "/apps/landgen/landgenapp.de.html",
+      "pt": "/apps/landgen/landgenapp.pt.html"
+    },
+    "/apps/landgen/landgenapp101.html": {
+      "es": "/apps/landgen/landgenapp101.es.html",
+      "fr": "/apps/landgen/landgenapp101.fr.html",
+      "de": "/apps/landgen/landgenapp101.de.html",
+      "pt": "/apps/landgen/landgenapp101.pt.html"
+    },
+    "/apps/landgen/landgenapp102.html": {
+      "es": "/apps/landgen/landgenapp102.es.html",
+      "fr": "/apps/landgen/landgenapp102.fr.html",
+      "de": "/apps/landgen/landgenapp102.de.html",
+      "pt": "/apps/landgen/landgenapp102.pt.html"
+    },
+    "/apps/landgen/landgenapp103.html": {
+      "es": "/apps/landgen/landgenapp103.es.html",
+      "fr": "/apps/landgen/landgenapp103.fr.html",
+      "de": "/apps/landgen/landgenapp103.de.html",
+      "pt": "/apps/landgen/landgenapp103.pt.html"
+    },
+    "/apps/landgen/landgenapp104.html": {
+      "es": "/apps/landgen/landgenapp104.es.html",
+      "fr": "/apps/landgen/landgenapp104.fr.html",
+      "de": "/apps/landgen/landgenapp104.de.html",
+      "pt": "/apps/landgen/landgenapp104.pt.html"
+    },
+    "/apps/life-cycle-modeler/about.html": {
+      "es": "/apps/life-cycle-modeler/about.es.html",
+      "fr": "/apps/life-cycle-modeler/about.fr.html",
+      "de": "/apps/life-cycle-modeler/about.de.html",
+      "pt": "/apps/life-cycle-modeler/about.pt.html"
+    },
+    "/apps/life-cycle-modeler/app/index.html": {
+      "es": "/apps/life-cycle-modeler/app/index.es.html",
+      "fr": "/apps/life-cycle-modeler/app/index.fr.html",
+      "de": "/apps/life-cycle-modeler/app/index.de.html",
+      "pt": "/apps/life-cycle-modeler/app/index.pt.html"
+    },
+    "/apps/life-cycle-modeler/curriculum-alignment.html": {
+      "es": "/apps/life-cycle-modeler/curriculum-alignment.es.html",
+      "fr": "/apps/life-cycle-modeler/curriculum-alignment.fr.html",
+      "de": "/apps/life-cycle-modeler/curriculum-alignment.de.html",
+      "pt": "/apps/life-cycle-modeler/curriculum-alignment.pt.html"
+    },
+    "/apps/life-cycle-modeler/index.html": {
+      "es": "/apps/life-cycle-modeler/index.es.html",
+      "fr": "/apps/life-cycle-modeler/index.fr.html",
+      "de": "/apps/life-cycle-modeler/index.de.html",
+      "pt": "/apps/life-cycle-modeler/index.pt.html"
+    },
+    "/apps/life-cycle-modeler/standards.html": {
+      "es": "/apps/life-cycle-modeler/standards.es.html",
+      "fr": "/apps/life-cycle-modeler/standards.fr.html",
+      "de": "/apps/life-cycle-modeler/standards.de.html",
+      "pt": "/apps/life-cycle-modeler/standards.pt.html"
+    },
+    "/apps/life-cycle-modeler/study-guide.html": {
+      "es": "/apps/life-cycle-modeler/study-guide.es.html",
+      "fr": "/apps/life-cycle-modeler/study-guide.fr.html",
+      "de": "/apps/life-cycle-modeler/study-guide.de.html",
+      "pt": "/apps/life-cycle-modeler/study-guide.pt.html"
+    },
+    "/apps/life-cycle-modeler/teacher-guide.html": {
+      "es": "/apps/life-cycle-modeler/teacher-guide.es.html",
+      "fr": "/apps/life-cycle-modeler/teacher-guide.fr.html",
+      "de": "/apps/life-cycle-modeler/teacher-guide.de.html",
+      "pt": "/apps/life-cycle-modeler/teacher-guide.pt.html"
+    },
+    "/apps/literature-explorer/app/index.html": {
+      "es": "/apps/literature-explorer/app/index.es.html",
+      "fr": "/apps/literature-explorer/app/index.fr.html",
+      "de": "/apps/literature-explorer/app/index.de.html",
+      "pt": "/apps/literature-explorer/app/index.pt.html"
+    },
+    "/apps/literature-explorer/curriculum-alignment.html": {
+      "es": "/apps/literature-explorer/curriculum-alignment.es.html",
+      "fr": "/apps/literature-explorer/curriculum-alignment.fr.html",
+      "de": "/apps/literature-explorer/curriculum-alignment.de.html",
+      "pt": "/apps/literature-explorer/curriculum-alignment.pt.html"
+    },
+    "/apps/literature-explorer/index.html": {
+      "es": "/apps/literature-explorer/index.es.html",
+      "fr": "/apps/literature-explorer/index.fr.html",
+      "de": "/apps/literature-explorer/index.de.html",
+      "pt": "/apps/literature-explorer/index.pt.html"
+    },
+    "/apps/literature-explorer/study-guide.html": {
+      "es": "/apps/literature-explorer/study-guide.es.html",
+      "fr": "/apps/literature-explorer/study-guide.fr.html",
+      "de": "/apps/literature-explorer/study-guide.de.html",
+      "pt": "/apps/literature-explorer/study-guide.pt.html"
+    },
+    "/apps/llm_learning/index.html": {
+      "es": "/apps/llm_learning/index.es.html",
+      "fr": "/apps/llm_learning/index.fr.html",
+      "de": "/apps/llm_learning/index.de.html",
+      "pt": "/apps/llm_learning/index.pt.html"
+    },
+    "/apps/network-builder/about.html": {
+      "es": "/apps/network-builder/about.es.html",
+      "fr": "/apps/network-builder/about.fr.html",
+      "de": "/apps/network-builder/about.de.html",
+      "pt": "/apps/network-builder/about.pt.html"
+    },
+    "/apps/network-builder/app/index.html": {
+      "es": "/apps/network-builder/app/index.es.html",
+      "fr": "/apps/network-builder/app/index.fr.html",
+      "de": "/apps/network-builder/app/index.de.html",
+      "pt": "/apps/network-builder/app/index.pt.html"
+    },
+    "/apps/network-builder/curriculum-alignment.html": {
+      "es": "/apps/network-builder/curriculum-alignment.es.html",
+      "fr": "/apps/network-builder/curriculum-alignment.fr.html",
+      "de": "/apps/network-builder/curriculum-alignment.de.html",
+      "pt": "/apps/network-builder/curriculum-alignment.pt.html"
+    },
+    "/apps/network-builder/index.html": {
+      "es": "/apps/network-builder/index.es.html",
+      "fr": "/apps/network-builder/index.fr.html",
+      "de": "/apps/network-builder/index.de.html",
+      "pt": "/apps/network-builder/index.pt.html"
+    },
+    "/apps/network-builder/standards.html": {
+      "es": "/apps/network-builder/standards.es.html",
+      "fr": "/apps/network-builder/standards.fr.html",
+      "de": "/apps/network-builder/standards.de.html",
+      "pt": "/apps/network-builder/standards.pt.html"
+    },
+    "/apps/network-builder/study-guide.html": {
+      "es": "/apps/network-builder/study-guide.es.html",
+      "fr": "/apps/network-builder/study-guide.fr.html",
+      "de": "/apps/network-builder/study-guide.de.html",
+      "pt": "/apps/network-builder/study-guide.pt.html"
+    },
+    "/apps/network-builder/teacher-guide.html": {
+      "es": "/apps/network-builder/teacher-guide.es.html",
+      "fr": "/apps/network-builder/teacher-guide.fr.html",
+      "de": "/apps/network-builder/teacher-guide.de.html",
+      "pt": "/apps/network-builder/teacher-guide.pt.html"
+    },
+    "/apps/popdyn-predator-prey/index.html": {
+      "es": "/apps/popdyn-predator-prey/index.es.html",
+      "fr": "/apps/popdyn-predator-prey/index.fr.html",
+      "de": "/apps/popdyn-predator-prey/index.de.html",
+      "pt": "/apps/popdyn-predator-prey/index.pt.html"
+    },
+    "/apps/popdyn-predator-prey/merged.html": {
+      "es": "/apps/popdyn-predator-prey/merged.es.html",
+      "fr": "/apps/popdyn-predator-prey/merged.fr.html",
+      "de": "/apps/popdyn-predator-prey/merged.de.html",
+      "pt": "/apps/popdyn-predator-prey/merged.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app101.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app101.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app101.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app101.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app101.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app102.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app102.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app102.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app102.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app102.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app103.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app103.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app103.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app103.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app103.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app104.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app104.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app104.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app104.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app104.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app105.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app105.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app105.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app105.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app105.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app106.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app106.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app106.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app106.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app106.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-app107.html": {
+      "es": "/apps/popdyn-predator-prey/pp-app107.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-app107.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-app107.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-app107.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-sa.html": {
+      "es": "/apps/popdyn-predator-prey/pp-sa.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-sa.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-sa.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-sa.pt.html"
+    },
+    "/apps/popdyn-predator-prey/pp-tg.html": {
+      "es": "/apps/popdyn-predator-prey/pp-tg.es.html",
+      "fr": "/apps/popdyn-predator-prey/pp-tg.fr.html",
+      "de": "/apps/popdyn-predator-prey/pp-tg.de.html",
+      "pt": "/apps/popdyn-predator-prey/pp-tg.pt.html"
+    },
+    "/apps/popdyn/popdyn1.html": {
+      "es": "/apps/popdyn/popdyn1.es.html",
+      "fr": "/apps/popdyn/popdyn1.fr.html",
+      "de": "/apps/popdyn/popdyn1.de.html",
+      "pt": "/apps/popdyn/popdyn1.pt.html"
+    },
+    "/apps/popdyn/popdyn2-test.html": {
+      "es": "/apps/popdyn/popdyn2-test.es.html",
+      "fr": "/apps/popdyn/popdyn2-test.fr.html",
+      "de": "/apps/popdyn/popdyn2-test.de.html",
+      "pt": "/apps/popdyn/popdyn2-test.pt.html"
+    },
+    "/apps/popdyn/popdyn2.html": {
+      "es": "/apps/popdyn/popdyn2.es.html",
+      "fr": "/apps/popdyn/popdyn2.fr.html",
+      "de": "/apps/popdyn/popdyn2.de.html",
+      "pt": "/apps/popdyn/popdyn2.pt.html"
+    },
+    "/apps/popdyn/popdyn3.html": {
+      "es": "/apps/popdyn/popdyn3.es.html",
+      "fr": "/apps/popdyn/popdyn3.fr.html",
+      "de": "/apps/popdyn/popdyn3.de.html",
+      "pt": "/apps/popdyn/popdyn3.pt.html"
+    },
+    "/apps/popdyn/popdyn_ia.html": {
+      "es": "/apps/popdyn/popdyn_ia.es.html",
+      "fr": "/apps/popdyn/popdyn_ia.fr.html",
+      "de": "/apps/popdyn/popdyn_ia.de.html",
+      "pt": "/apps/popdyn/popdyn_ia.pt.html"
+    },
+    "/apps/popdyn/popdyn_k12_alignment.html": {
+      "es": "/apps/popdyn/popdyn_k12_alignment.es.html",
+      "fr": "/apps/popdyn/popdyn_k12_alignment.fr.html",
+      "de": "/apps/popdyn/popdyn_k12_alignment.de.html",
+      "pt": "/apps/popdyn/popdyn_k12_alignment.pt.html"
+    },
+    "/apps/popdyn3.html": {
+      "es": "/apps/popdyn3.es.html",
+      "fr": "/apps/popdyn3.fr.html",
+      "de": "/apps/popdyn3.de.html",
+      "pt": "/apps/popdyn3.pt.html"
+    },
+    "/apps/popg/index.html": {
+      "es": "/apps/popg/index.es.html",
+      "fr": "/apps/popg/index.fr.html",
+      "de": "/apps/popg/index.de.html",
+      "pt": "/apps/popg/index.pt.html"
+    },
+    "/apps/popg/jspopg.html": {
+      "es": "/apps/popg/jspopg.es.html",
+      "fr": "/apps/popg/jspopg.fr.html",
+      "de": "/apps/popg/jspopg.de.html",
+      "pt": "/apps/popg/jspopg.pt.html"
+    },
+    "/apps/popg/popg_exercises.html": {
+      "es": "/apps/popg/popg_exercises.es.html",
+      "fr": "/apps/popg/popg_exercises.fr.html",
+      "de": "/apps/popg/popg_exercises.de.html",
+      "pt": "/apps/popg/popg_exercises.pt.html"
+    },
+    "/apps/popg/popgss.html": {
+      "es": "/apps/popg/popgss.es.html",
+      "fr": "/apps/popg/popgss.fr.html",
+      "de": "/apps/popg/popgss.de.html",
+      "pt": "/apps/popg/popgss.pt.html"
+    },
+    "/apps/redirect.html": {
+      "es": "/apps/redirect.es.html",
+      "fr": "/apps/redirect.fr.html",
+      "de": "/apps/redirect.de.html",
+      "pt": "/apps/redirect.pt.html"
+    },
+    "/apps/route-optimizer/about.html": {
+      "es": "/apps/route-optimizer/about.es.html",
+      "fr": "/apps/route-optimizer/about.fr.html",
+      "de": "/apps/route-optimizer/about.de.html",
+      "pt": "/apps/route-optimizer/about.pt.html"
+    },
+    "/apps/route-optimizer/app/index.html": {
+      "es": "/apps/route-optimizer/app/index.es.html",
+      "fr": "/apps/route-optimizer/app/index.fr.html",
+      "de": "/apps/route-optimizer/app/index.de.html",
+      "pt": "/apps/route-optimizer/app/index.pt.html"
+    },
+    "/apps/route-optimizer/curriculum-alignment.html": {
+      "es": "/apps/route-optimizer/curriculum-alignment.es.html",
+      "fr": "/apps/route-optimizer/curriculum-alignment.fr.html",
+      "de": "/apps/route-optimizer/curriculum-alignment.de.html",
+      "pt": "/apps/route-optimizer/curriculum-alignment.pt.html"
+    },
+    "/apps/route-optimizer/index.html": {
+      "es": "/apps/route-optimizer/index.es.html",
+      "fr": "/apps/route-optimizer/index.fr.html",
+      "de": "/apps/route-optimizer/index.de.html",
+      "pt": "/apps/route-optimizer/index.pt.html"
+    },
+    "/apps/route-optimizer/standards.html": {
+      "es": "/apps/route-optimizer/standards.es.html",
+      "fr": "/apps/route-optimizer/standards.fr.html",
+      "de": "/apps/route-optimizer/standards.de.html",
+      "pt": "/apps/route-optimizer/standards.pt.html"
+    },
+    "/apps/route-optimizer/study-guide.html": {
+      "es": "/apps/route-optimizer/study-guide.es.html",
+      "fr": "/apps/route-optimizer/study-guide.fr.html",
+      "de": "/apps/route-optimizer/study-guide.de.html",
+      "pt": "/apps/route-optimizer/study-guide.pt.html"
+    },
+    "/apps/route-optimizer/teacher-guide.html": {
+      "es": "/apps/route-optimizer/teacher-guide.es.html",
+      "fr": "/apps/route-optimizer/teacher-guide.fr.html",
+      "de": "/apps/route-optimizer/teacher-guide.de.html",
+      "pt": "/apps/route-optimizer/teacher-guide.pt.html"
+    },
+    "/apps/screenshot.html": {
+      "es": "/apps/screenshot.es.html",
+      "fr": "/apps/screenshot.fr.html",
+      "de": "/apps/screenshot.de.html",
+      "pt": "/apps/screenshot.pt.html"
+    },
+    "/apps/screenshot_function.html": {
+      "es": "/apps/screenshot_function.es.html",
+      "fr": "/apps/screenshot_function.fr.html",
+      "de": "/apps/screenshot_function.de.html",
+      "pt": "/apps/screenshot_function.pt.html"
+    },
+    "/apps/shape-evolver/about.html": {
+      "es": "/apps/shape-evolver/about.es.html",
+      "fr": "/apps/shape-evolver/about.fr.html",
+      "de": "/apps/shape-evolver/about.de.html",
+      "pt": "/apps/shape-evolver/about.pt.html"
+    },
+    "/apps/shape-evolver/app/index.html": {
+      "es": "/apps/shape-evolver/app/index.es.html",
+      "fr": "/apps/shape-evolver/app/index.fr.html",
+      "de": "/apps/shape-evolver/app/index.de.html",
+      "pt": "/apps/shape-evolver/app/index.pt.html"
+    },
+    "/apps/shape-evolver/curriculum-alignment.html": {
+      "es": "/apps/shape-evolver/curriculum-alignment.es.html",
+      "fr": "/apps/shape-evolver/curriculum-alignment.fr.html",
+      "de": "/apps/shape-evolver/curriculum-alignment.de.html",
+      "pt": "/apps/shape-evolver/curriculum-alignment.pt.html"
+    },
+    "/apps/shape-evolver/index.html": {
+      "es": "/apps/shape-evolver/index.es.html",
+      "fr": "/apps/shape-evolver/index.fr.html",
+      "de": "/apps/shape-evolver/index.de.html",
+      "pt": "/apps/shape-evolver/index.pt.html"
+    },
+    "/apps/shape-evolver/standards.html": {
+      "es": "/apps/shape-evolver/standards.es.html",
+      "fr": "/apps/shape-evolver/standards.fr.html",
+      "de": "/apps/shape-evolver/standards.de.html",
+      "pt": "/apps/shape-evolver/standards.pt.html"
+    },
+    "/apps/shape-evolver/study-guide.html": {
+      "es": "/apps/shape-evolver/study-guide.es.html",
+      "fr": "/apps/shape-evolver/study-guide.fr.html",
+      "de": "/apps/shape-evolver/study-guide.de.html",
+      "pt": "/apps/shape-evolver/study-guide.pt.html"
+    },
+    "/apps/shape-evolver/teacher-guide.html": {
+      "es": "/apps/shape-evolver/teacher-guide.es.html",
+      "fr": "/apps/shape-evolver/teacher-guide.fr.html",
+      "de": "/apps/shape-evolver/teacher-guide.de.html",
+      "pt": "/apps/shape-evolver/teacher-guide.pt.html"
+    },
+    "/apps/steiner/jssteiner.html": {
+      "es": "/apps/steiner/jssteiner.es.html",
+      "fr": "/apps/steiner/jssteiner.fr.html",
+      "de": "/apps/steiner/jssteiner.de.html",
+      "pt": "/apps/steiner/jssteiner.pt.html"
+    },
+    "/apps/template/template.html": {
+      "es": "/apps/template/template.es.html",
+      "fr": "/apps/template/template.fr.html",
+      "de": "/apps/template/template.de.html",
+      "pt": "/apps/template/template.pt.html"
+    },
+    "/apps/tsp/jstsp.html": {
+      "es": "/apps/tsp/jstsp.es.html",
+      "fr": "/apps/tsp/jstsp.fr.html",
+      "de": "/apps/tsp/jstsp.de.html",
+      "pt": "/apps/tsp/jstsp.pt.html"
+    },
+    "/apps/weasel/weasel103.html": {
+      "es": "/apps/weasel/weasel103.es.html",
+      "fr": "/apps/weasel/weasel103.fr.html",
+      "de": "/apps/weasel/weasel103.de.html",
+      "pt": "/apps/weasel/weasel103.pt.html"
+    },
+    "/apps/weasel/weasel104.html": {
+      "es": "/apps/weasel/weasel104.es.html",
+      "fr": "/apps/weasel/weasel104.fr.html",
+      "de": "/apps/weasel/weasel104.de.html",
+      "pt": "/apps/weasel/weasel104.pt.html"
+    },
+    "/apps/weasel/weasel105.html": {
+      "es": "/apps/weasel/weasel105.es.html",
+      "fr": "/apps/weasel/weasel105.fr.html",
+      "de": "/apps/weasel/weasel105.de.html",
+      "pt": "/apps/weasel/weasel105.pt.html"
+    },
+    "/apps/weasel/weasel106.html": {
+      "es": "/apps/weasel/weasel106.es.html",
+      "fr": "/apps/weasel/weasel106.fr.html",
+      "de": "/apps/weasel/weasel106.de.html",
+      "pt": "/apps/weasel/weasel106.pt.html"
+    },
+    "/apps/weasel/weasel107.html": {
+      "es": "/apps/weasel/weasel107.es.html",
+      "fr": "/apps/weasel/weasel107.fr.html",
+      "de": "/apps/weasel/weasel107.de.html",
+      "pt": "/apps/weasel/weasel107.pt.html"
+    },
+    "/apps/weasel/weasel108.html": {
+      "es": "/apps/weasel/weasel108.es.html",
+      "fr": "/apps/weasel/weasel108.fr.html",
+      "de": "/apps/weasel/weasel108.de.html",
+      "pt": "/apps/weasel/weasel108.pt.html"
+    },
+    "/apps/weasel/weasel109.html": {
+      "es": "/apps/weasel/weasel109.es.html",
+      "fr": "/apps/weasel/weasel109.fr.html",
+      "de": "/apps/weasel/weasel109.de.html",
+      "pt": "/apps/weasel/weasel109.pt.html"
+    },
+    "/apps/weasel/weasel2.html": {
+      "es": "/apps/weasel/weasel2.es.html",
+      "fr": "/apps/weasel/weasel2.fr.html",
+      "de": "/apps/weasel/weasel2.de.html",
+      "pt": "/apps/weasel/weasel2.pt.html"
+    },
+    "/apps/weasel/weaselui.html": {
+      "es": "/apps/weasel/weaselui.es.html",
+      "fr": "/apps/weasel/weaselui.fr.html",
+      "de": "/apps/weasel/weaselui.de.html",
+      "pt": "/apps/weasel/weaselui.pt.html"
+    },
+    "/author/blackwood/index.html": {
+      "es": "/author/blackwood/index.es.html",
+      "fr": "/author/blackwood/index.fr.html",
+      "de": "/author/blackwood/index.de.html",
+      "pt": "/author/blackwood/index.pt.html"
+    },
+    "/author/tim/index.html": {
+      "es": "/author/tim/index.es.html",
+      "fr": "/author/tim/index.fr.html",
+      "de": "/author/tim/index.de.html",
+      "pt": "/author/tim/index.pt.html"
+    },
+    "/avida-ed-4-tutorial-videos/index.html": {
+      "es": "/avida-ed-4-tutorial-videos/index.es.html",
+      "fr": "/avida-ed-4-tutorial-videos/index.fr.html",
+      "de": "/avida-ed-4-tutorial-videos/index.de.html",
+      "pt": "/avida-ed-4-tutorial-videos/index.pt.html"
+    },
+    "/avida-ed-application.html": {
+      "es": "/avida-ed-application.es.html",
+      "fr": "/avida-ed-application.fr.html",
+      "de": "/avida-ed-application.de.html",
+      "pt": "/avida-ed-application.pt.html"
+    },
+    "/avida-ed.html": {
+      "es": "/avida-ed.es.html",
+      "fr": "/avida-ed.fr.html",
+      "de": "/avida-ed.de.html",
+      "pt": "/avida-ed.pt.html"
+    },
+    "/curriculum/index.html": {
+      "es": "/curriculum/index.es.html",
+      "fr": "/curriculum/index.fr.html",
+      "de": "/curriculum/index.de.html",
+      "pt": "/curriculum/index.pt.html"
+    },
+    "/digital-evolution/index.html": {
+      "es": "/digital-evolution/index.es.html",
+      "fr": "/digital-evolution/index.fr.html",
+      "de": "/digital-evolution/index.de.html",
+      "pt": "/digital-evolution/index.pt.html"
+    },
+    "/download-avida-ed/index.html": {
+      "es": "/download-avida-ed/index.es.html",
+      "fr": "/download-avida-ed/index.fr.html",
+      "de": "/download-avida-ed/index.de.html",
+      "pt": "/download-avida-ed/index.pt.html"
+    },
+    "/evo-edu.html": {
+      "es": "/evo-edu.es.html",
+      "fr": "/evo-edu.fr.html",
+      "de": "/evo-edu.de.html",
+      "pt": "/evo-edu.pt.html"
+    },
+    "/evo/about/index.html": {
+      "es": "/evo/about/index.es.html",
+      "fr": "/evo/about/index.fr.html",
+      "de": "/evo/about/index.de.html",
+      "pt": "/evo/about/index.pt.html"
+    },
+    "/evo/curriculum/index.html": {
+      "es": "/evo/curriculum/index.es.html",
+      "fr": "/evo/curriculum/index.fr.html",
+      "de": "/evo/curriculum/index.de.html",
+      "pt": "/evo/curriculum/index.pt.html"
+    },
+    "/evo/ngss/index.html": {
+      "es": "/evo/ngss/index.es.html",
+      "fr": "/evo/ngss/index.fr.html",
+      "de": "/evo/ngss/index.de.html",
+      "pt": "/evo/ngss/index.pt.html"
+    },
+    "/evo/notebook/index.html": {
+      "es": "/evo/notebook/index.es.html",
+      "fr": "/evo/notebook/index.fr.html",
+      "de": "/evo/notebook/index.de.html",
+      "pt": "/evo/notebook/index.pt.html"
+    },
+    "/evo/packs/ecology-response/handout.html": {
+      "es": "/evo/packs/ecology-response/handout.es.html",
+      "fr": "/evo/packs/ecology-response/handout.fr.html",
+      "de": "/evo/packs/ecology-response/handout.de.html",
+      "pt": "/evo/packs/ecology-response/handout.pt.html"
+    },
+    "/evo/packs/ecology-response/index.html": {
+      "es": "/evo/packs/ecology-response/index.es.html",
+      "fr": "/evo/packs/ecology-response/index.fr.html",
+      "de": "/evo/packs/ecology-response/index.de.html",
+      "pt": "/evo/packs/ecology-response/index.pt.html"
+    },
+    "/evo/packs/ecology-response/teacher-notes.html": {
+      "es": "/evo/packs/ecology-response/teacher-notes.es.html",
+      "fr": "/evo/packs/ecology-response/teacher-notes.fr.html",
+      "de": "/evo/packs/ecology-response/teacher-notes.de.html",
+      "pt": "/evo/packs/ecology-response/teacher-notes.pt.html"
+    },
+    "/evo/packs/evidence-trail/index.html": {
+      "es": "/evo/packs/evidence-trail/index.es.html",
+      "fr": "/evo/packs/evidence-trail/index.fr.html",
+      "de": "/evo/packs/evidence-trail/index.de.html",
+      "pt": "/evo/packs/evidence-trail/index.pt.html"
+    },
+    "/evo/packs/evidence-trail/study-log.html": {
+      "es": "/evo/packs/evidence-trail/study-log.es.html",
+      "fr": "/evo/packs/evidence-trail/study-log.fr.html",
+      "de": "/evo/packs/evidence-trail/study-log.de.html",
+      "pt": "/evo/packs/evidence-trail/study-log.pt.html"
+    },
+    "/evo/packs/population-change/handout.html": {
+      "es": "/evo/packs/population-change/handout.es.html",
+      "fr": "/evo/packs/population-change/handout.fr.html",
+      "de": "/evo/packs/population-change/handout.de.html",
+      "pt": "/evo/packs/population-change/handout.pt.html"
+    },
+    "/evo/packs/population-change/index.html": {
+      "es": "/evo/packs/population-change/index.es.html",
+      "fr": "/evo/packs/population-change/index.fr.html",
+      "de": "/evo/packs/population-change/index.de.html",
+      "pt": "/evo/packs/population-change/index.pt.html"
+    },
+    "/evo/packs/population-change/teacher-notes.html": {
+      "es": "/evo/packs/population-change/teacher-notes.es.html",
+      "fr": "/evo/packs/population-change/teacher-notes.fr.html",
+      "de": "/evo/packs/population-change/teacher-notes.de.html",
+      "pt": "/evo/packs/population-change/teacher-notes.pt.html"
+    },
+    "/evo/packs/visible-change/handout.html": {
+      "es": "/evo/packs/visible-change/handout.es.html",
+      "fr": "/evo/packs/visible-change/handout.fr.html",
+      "de": "/evo/packs/visible-change/handout.de.html",
+      "pt": "/evo/packs/visible-change/handout.pt.html"
+    },
+    "/evo/packs/visible-change/index.html": {
+      "es": "/evo/packs/visible-change/index.es.html",
+      "fr": "/evo/packs/visible-change/index.fr.html",
+      "de": "/evo/packs/visible-change/index.de.html",
+      "pt": "/evo/packs/visible-change/index.pt.html"
+    },
+    "/evo/pathways/high-school/index.html": {
+      "es": "/evo/pathways/high-school/index.es.html",
+      "fr": "/evo/pathways/high-school/index.fr.html",
+      "de": "/evo/pathways/high-school/index.de.html",
+      "pt": "/evo/pathways/high-school/index.pt.html"
+    },
+    "/evo/pathways/index.html": {
+      "es": "/evo/pathways/index.es.html",
+      "fr": "/evo/pathways/index.fr.html",
+      "de": "/evo/pathways/index.de.html",
+      "pt": "/evo/pathways/index.pt.html"
+    },
+    "/evo/pathways/middle-school/index.html": {
+      "es": "/evo/pathways/middle-school/index.es.html",
+      "fr": "/evo/pathways/middle-school/index.fr.html",
+      "de": "/evo/pathways/middle-school/index.de.html",
+      "pt": "/evo/pathways/middle-school/index.pt.html"
+    },
+    "/evo/pathways/self-learners/index.html": {
+      "es": "/evo/pathways/self-learners/index.es.html",
+      "fr": "/evo/pathways/self-learners/index.fr.html",
+      "de": "/evo/pathways/self-learners/index.de.html",
+      "pt": "/evo/pathways/self-learners/index.pt.html"
+    },
+    "/evo/roadmap.html": {
+      "es": "/evo/roadmap.es.html",
+      "fr": "/evo/roadmap.fr.html",
+      "de": "/evo/roadmap.de.html",
+      "pt": "/evo/roadmap.pt.html"
+    },
+    "/evo/scholarly-fairness/index.html": {
+      "es": "/evo/scholarly-fairness/index.es.html",
+      "fr": "/evo/scholarly-fairness/index.fr.html",
+      "de": "/evo/scholarly-fairness/index.de.html",
+      "pt": "/evo/scholarly-fairness/index.pt.html"
+    },
+    "/evo/scientific-virtues/index.html": {
+      "es": "/evo/scientific-virtues/index.es.html",
+      "fr": "/evo/scientific-virtues/index.fr.html",
+      "de": "/evo/scientific-virtues/index.de.html",
+      "pt": "/evo/scientific-virtues/index.pt.html"
+    },
+    "/index.html": {
+      "es": "/index.es.html",
+      "fr": "/index.fr.html",
+      "de": "/index.de.html",
+      "pt": "/index.pt.html"
+    },
+    "/instructor-faqs/index.html": {
+      "es": "/instructor-faqs/index.es.html",
+      "fr": "/instructor-faqs/index.fr.html",
+      "de": "/instructor-faqs/index.de.html",
+      "pt": "/instructor-faqs/index.pt.html"
+    },
+    "/itonacm/exercises/hebbian1.html": {
+      "es": "/itonacm/exercises/hebbian1.es.html",
+      "fr": "/itonacm/exercises/hebbian1.fr.html",
+      "de": "/itonacm/exercises/hebbian1.de.html",
+      "pt": "/itonacm/exercises/hebbian1.pt.html"
+    },
+    "/mailing-list/index.html": {
+      "es": "/mailing-list/index.es.html",
+      "fr": "/mailing-list/index.fr.html",
+      "de": "/mailing-list/index.de.html",
+      "pt": "/mailing-list/index.pt.html"
+    },
+    "/news/index.html": {
+      "es": "/news/index.es.html",
+      "fr": "/news/index.fr.html",
+      "de": "/news/index.de.html",
+      "pt": "/news/index.pt.html"
+    },
+    "/notebook/beginner-route.html": {
+      "es": "/notebook/beginner-route.es.html",
+      "fr": "/notebook/beginner-route.fr.html",
+      "de": "/notebook/beginner-route.de.html",
+      "pt": "/notebook/beginner-route.pt.html"
+    },
+    "/notebook/concepts/adaptation.html": {
+      "es": "/notebook/concepts/adaptation.es.html",
+      "fr": "/notebook/concepts/adaptation.fr.html",
+      "de": "/notebook/concepts/adaptation.de.html",
+      "pt": "/notebook/concepts/adaptation.pt.html"
+    },
+    "/notebook/concepts/allele-frequency-change.html": {
+      "es": "/notebook/concepts/allele-frequency-change.es.html",
+      "fr": "/notebook/concepts/allele-frequency-change.fr.html",
+      "de": "/notebook/concepts/allele-frequency-change.de.html",
+      "pt": "/notebook/concepts/allele-frequency-change.pt.html"
+    },
+    "/notebook/concepts/common-descent.html": {
+      "es": "/notebook/concepts/common-descent.es.html",
+      "fr": "/notebook/concepts/common-descent.fr.html",
+      "de": "/notebook/concepts/common-descent.de.html",
+      "pt": "/notebook/concepts/common-descent.pt.html"
+    },
+    "/notebook/concepts/genetic-drift.html": {
+      "es": "/notebook/concepts/genetic-drift.es.html",
+      "fr": "/notebook/concepts/genetic-drift.fr.html",
+      "de": "/notebook/concepts/genetic-drift.de.html",
+      "pt": "/notebook/concepts/genetic-drift.pt.html"
+    },
+    "/notebook/concepts/hardy-weinberg-equilibrium.html": {
+      "es": "/notebook/concepts/hardy-weinberg-equilibrium.es.html",
+      "fr": "/notebook/concepts/hardy-weinberg-equilibrium.fr.html",
+      "de": "/notebook/concepts/hardy-weinberg-equilibrium.de.html",
+      "pt": "/notebook/concepts/hardy-weinberg-equilibrium.pt.html"
+    },
+    "/notebook/concepts/index.html": {
+      "es": "/notebook/concepts/index.es.html",
+      "fr": "/notebook/concepts/index.fr.html",
+      "de": "/notebook/concepts/index.de.html",
+      "pt": "/notebook/concepts/index.pt.html"
+    },
+    "/notebook/concepts/mutation.html": {
+      "es": "/notebook/concepts/mutation.es.html",
+      "fr": "/notebook/concepts/mutation.fr.html",
+      "de": "/notebook/concepts/mutation.de.html",
+      "pt": "/notebook/concepts/mutation.pt.html"
+    },
+    "/notebook/concepts/natural-selection.html": {
+      "es": "/notebook/concepts/natural-selection.es.html",
+      "fr": "/notebook/concepts/natural-selection.fr.html",
+      "de": "/notebook/concepts/natural-selection.de.html",
+      "pt": "/notebook/concepts/natural-selection.pt.html"
+    },
+    "/notebook/concepts/population-thinking.html": {
+      "es": "/notebook/concepts/population-thinking.es.html",
+      "fr": "/notebook/concepts/population-thinking.fr.html",
+      "de": "/notebook/concepts/population-thinking.de.html",
+      "pt": "/notebook/concepts/population-thinking.pt.html"
+    },
+    "/notebook/concepts/speciation.html": {
+      "es": "/notebook/concepts/speciation.es.html",
+      "fr": "/notebook/concepts/speciation.fr.html",
+      "de": "/notebook/concepts/speciation.de.html",
+      "pt": "/notebook/concepts/speciation.pt.html"
+    },
+    "/notebook/historical-overview/punctuated-equilibria.html": {
+      "es": "/notebook/historical-overview/punctuated-equilibria.es.html",
+      "fr": "/notebook/historical-overview/punctuated-equilibria.fr.html",
+      "de": "/notebook/historical-overview/punctuated-equilibria.de.html",
+      "pt": "/notebook/historical-overview/punctuated-equilibria.pt.html"
+    },
+    "/notebook/index.html": {
+      "es": "/notebook/index.es.html",
+      "fr": "/notebook/index.fr.html",
+      "de": "/notebook/index.de.html",
+      "pt": "/notebook/index.pt.html"
+    },
+    "/notebook/intro.html": {
+      "es": "/notebook/intro.es.html",
+      "fr": "/notebook/intro.fr.html",
+      "de": "/notebook/intro.de.html",
+      "pt": "/notebook/intro.pt.html"
+    },
+    "/notebook/learning-paths/index.html": {
+      "es": "/notebook/learning-paths/index.es.html",
+      "fr": "/notebook/learning-paths/index.fr.html",
+      "de": "/notebook/learning-paths/index.de.html",
+      "pt": "/notebook/learning-paths/index.pt.html"
+    },
+    "/notebook/overview.html": {
+      "es": "/notebook/overview.es.html",
+      "fr": "/notebook/overview.fr.html",
+      "de": "/notebook/overview.de.html",
+      "pt": "/notebook/overview.pt.html"
+    },
+    "/notebook/research/adaptive-capability/MODEL_NOTES.html": {
+      "es": "/notebook/research/adaptive-capability/MODEL_NOTES.es.html",
+      "fr": "/notebook/research/adaptive-capability/MODEL_NOTES.fr.html",
+      "de": "/notebook/research/adaptive-capability/MODEL_NOTES.de.html",
+      "pt": "/notebook/research/adaptive-capability/MODEL_NOTES.pt.html"
+    },
+    "/notebook/research/adaptive-capability/index.html": {
+      "es": "/notebook/research/adaptive-capability/index.es.html",
+      "fr": "/notebook/research/adaptive-capability/index.fr.html",
+      "de": "/notebook/research/adaptive-capability/index.de.html",
+      "pt": "/notebook/research/adaptive-capability/index.pt.html"
+    },
+    "/notebook/source-trails/index.html": {
+      "es": "/notebook/source-trails/index.es.html",
+      "fr": "/notebook/source-trails/index.fr.html",
+      "de": "/notebook/source-trails/index.de.html",
+      "pt": "/notebook/source-trails/index.pt.html"
+    },
+    "/roadmap.html": {
+      "es": "/roadmap.es.html",
+      "fr": "/roadmap.fr.html",
+      "de": "/roadmap.de.html",
+      "pt": "/roadmap.pt.html"
+    },
+    "/student-faqs/index.html": {
+      "es": "/student-faqs/index.es.html",
+      "fr": "/student-faqs/index.fr.html",
+      "de": "/student-faqs/index.de.html",
+      "pt": "/student-faqs/index.pt.html"
+    },
+    "/support/index.html": {
+      "es": "/support/index.es.html",
+      "fr": "/support/index.fr.html",
+      "de": "/support/index.de.html",
+      "pt": "/support/index.pt.html"
+    },
+    "/tag/active-lens/index.html": {
+      "es": "/tag/active-lens/index.es.html",
+      "fr": "/tag/active-lens/index.fr.html",
+      "de": "/tag/active-lens/index.de.html",
+      "pt": "/tag/active-lens/index.pt.html"
+    },
+    "/tag/bioquest/index.html": {
+      "es": "/tag/bioquest/index.es.html",
+      "fr": "/tag/bioquest/index.fr.html",
+      "de": "/tag/bioquest/index.de.html",
+      "pt": "/tag/bioquest/index.pt.html"
+    },
+    "/topics/scholarly-fairness.html": {
+      "es": "/topics/scholarly-fairness.es.html",
+      "fr": "/topics/scholarly-fairness.fr.html",
+      "de": "/topics/scholarly-fairness.de.html",
+      "pt": "/topics/scholarly-fairness.pt.html"
+    },
+    "/topics/workshop/index.html": {
+      "es": "/topics/workshop/index.es.html",
+      "fr": "/topics/workshop/index.fr.html",
+      "de": "/topics/workshop/index.de.html",
+      "pt": "/topics/workshop/index.pt.html"
+    },
+    "/version-history/index.html": {
+      "es": "/version-history/index.es.html",
+      "fr": "/version-history/index.fr.html",
+      "de": "/version-history/index.de.html",
+      "pt": "/version-history/index.pt.html"
+    },
+    "/vintage-archive/index.html": {
+      "es": "/vintage-archive/index.es.html",
+      "fr": "/vintage-archive/index.fr.html",
+      "de": "/vintage-archive/index.de.html",
+      "pt": "/vintage-archive/index.pt.html"
+    }
+  }
+}

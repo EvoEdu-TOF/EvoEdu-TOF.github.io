@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sobrevivência no Grid-World</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h1 class="title">Sobrevivência no Grid-World</h1>
+<p class="subtitle">Um sistema digital evolutivo demonstrando seleção cumulativa</p>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<main class="container">
+<section class="controls" id="controls">
+<button id="startBtn">Iniciar</button>
+<button id="pauseBtn">Pausar</button>
+<button id="resumeBtn" style="display:none;">Continuar</button>
+<button id="resetBtn">Reiniciar</button>
+<label>
+        Taxa de Mutação:
+        <input id="mutationRate" max="1" min="0" step="0.01" type="range" value="0.05"/>
+</label>
+<label>
+        Tamanho da População:
+        <input id="populationSize" max="100" min="2" type="number" value="10"/>
+</label>
+<label>
+        Tempo de Exibição (ms):
+        <input id="displayTiming" max="2000" min="10" step="10" type="number" value="500"/>
+</label>
+<div class="io-controls">
+<button id="exportSettingsBtn">Exportar Configurações (JSON)</button>
+<button id="importSettingsBtn">Importar Configurações (JSON)</button>
+<input accept="application/json" id="importSettingsFile" style="display:none;" type="file"/>
+<button id="exportDataBtn">Exportar Dados (CSV)</button>
+</div>
+</section>
+<section class="grid-container" id="grid-container">
+<canvas height="600" id="gridCanvas" width="600"></canvas>
+</section>
+<section class="stats" id="stats">
+<p>Geração: <span id="generation">0</span></p>
+<p>Adequação Média: <span id="avgFitness">0.00</span></p>
+<p>Melhor Genoma: <span id="bestGenome">-</span></p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p>© 2025 <a href="https://evo-edu.org">Evo-Edu.org</a> – Demonstrando Princípios Evolutivos</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

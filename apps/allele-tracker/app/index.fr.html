@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Application de suivi des allèles - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script src="/apps/api/population-genetics/population-genetics.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+    .allele-app {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      align-items: start;
+    }
+    .allele-panel {
+      background: #fff;
+      border: 1px solid #d6deea;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      padding: 1.25rem;
+    }
+    .allele-panel h2,
+    .allele-panel h3 {
+      margin: 0 0 0.75rem;
+    }
+    .allele-panel p,
+    .allele-panel li {
+      line-height: 1.55;
+    }
+    .workbench-panel,
+    .plot-panel,
+    .settings-panel,
+    .action-panel {
+      display: grid;
+      gap: 1rem;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+    .app-button,
+    .app-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #205a9e;
+      border-radius: 12px;
+      background: #205a9e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .app-button.secondary,
+    .app-upload-label.secondary {
+      background: #f6f9fc;
+      color: #1f2937;
+      border-color: #c5d1e0;
+    }
+    .app-button:disabled,
+    .app-upload-label.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .app-button:not(:disabled):hover,
+    .app-upload-label:not(.disabled):hover {
+      transform: translateY(-1px);
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .status-grid,
+    .starter-grid,
+    .notes-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .status-card,
+    .starter-card,
+    .note-card {
+      background: #f6f9fc;
+      border: 1px solid #d6deea;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+    .status-card strong,
+    .starter-card strong,
+    .note-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .plot-box {
+      min-height: 420px;
+      border: 1px solid #d6deea;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .settings-form {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+    }
+    .param-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .param-row label {
+      font-weight: 700;
+      color: #243447;
+    }
+    .param-row input {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #c7d3e1;
+      border-radius: 10px;
+      font: inherit;
+    }
+    .message-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+    .message-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 2.75rem;
+      padding: 0.65rem 0.95rem;
+      border: 1px solid #c5d1e0;
+      border-radius: 10px;
+      background: #f6f9fc;
+      color: #1f2937;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .message-item {
+      background: #fff;
+      border-left: 4px solid #205a9e;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .inline-links a {
+      color: #205a9e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    @media (max-width: 1024px) {
+      .allele-app {
+        grid-template-columns: 1fr;
+      }
+      .workbench-panel { order: 1; }
+      .plot-panel { order: 2; }
+      .settings-panel { order: 3; }
+    }
+    @media (max-width: 640px) {
+      .action-grid,
+      .status-grid,
+      .starter-grid,
+      .notes-grid,
+      .param-grid {
+        grid-template-columns: 1fr;
+      }
+      .plot-box {
+        min-height: 320px;
+      }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Génétique des populations</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Simulations et supports pour la génétique des populations sur le changement de fréquence allélique, la dérive, la sélection, la mutation et la migration.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<section class="hero-card">
+<p class="eyebrow">Application</p>
+<div class="hero-grid">
+<div>
+<h1>Suivi des allèles</h1>
+<p class="lede lede-strong">Comparez la dérive, la sélection, la mutation et la migration dans un même environnement de travail public réactif, tout en conservant la route PopG plus ancienne comme archive de légende.</p>
+<div class="hero-actions">
+<a class="button-link" href="/apps/allele-tracker/study-guide.html">Guide de l'apprenant</a>
+<a class="button-link-secondary" href="/apps/allele-tracker/teacher-guide.html">Guide de l'enseignant</a>
+<a class="button-link-secondary" href="/apps/allele-tracker/about.html">À propos et provenance</a>
+<a class="button-link-secondary" href="/apps/popg/jspopg.html" rel="noopener" target="_blank">Ouvrir la version de légende PopG</a>
+</div>
+</div>
+<div class="stat-grid">
+<div class="stat-card">
+<strong>Premier défi</strong>
+<span>Exécutez deux fois un cas de dérive uniquement avec les mêmes paramètres et comparez si la fixation ou la perte se produit de la même manière à chaque fois.</span>
+</div>
+<div class="stat-card">
+<strong>Habit clé</strong>
+<span>Gardez la pensée populationnelle en vue : suivez le changement de fréquence dans les populations plutôt que d'imaginer qu'un seul organisme conduit l'histoire.</span>
+</div>
+<div class="stat-card">
+<strong>Légende mémorisée</strong>
+<span>L'exécution de la version plus ancienne de PopG reste disponible comme une route d'archive tandis que cet environnement de travail public remplace le flux de travail par iframe.</span>
+</div>
+</div>
+</div>
+</section>
+<div class="allele-app" id="allele-tracker-app">
+<section class="allele-panel workbench-panel">
+<div class="action-panel">
+<div>
+<p class="section-kicker">Exécuter les actions</p>
+<h2>Contrôles que vous utiliserez en premier</h2>
+<p class="settings-note">Gardez les actions séparées des paramètres : lancez une exécution, continuez l'exécution en cours, sauvegardez le graphique actuel, ou exportez et importez la configuration actuelle.</p>
+</div>
+<div class="action-grid">
+<button @click="runSimulation" class="app-button" type="button">Lancer une nouvelle simulation</button>
+<button :disabled="continueDisabled" @click="continueSimulation" class="app-button" type="button">Continuer l'exécution</button>
+<button :disabled="freqMatrix.length &lt; 2" @click="savePlot" class="app-button secondary" type="button">Sauvegarder le graphique PNG</button>
+<button @click="saveSettings" class="app-button secondary" type="button">Exporter les paramètres</button>
+<label :class="{ disabled: importingSettings }" class="app-upload-label secondary" for="settingsImport">Importer les paramètres</label>
+<input @change="importSettings" accept="application/json" class="visually-hidden" id="settingsImport" type="file"/>
+</div>
+</div>
+<div>
+<p class="section-kicker">État de l'exécution en cours</p>
+<div class="status-grid">
+<div class="status-card">
+<strong>Génération totale</strong>
+<span>{{ totalGensSoFar }}</span>
+</div>
+<div class="status-card">
+<strong>Populations fixées</strong>
+<span>{{ numFixed }}</span>
+</div>
+<div class="status-card">
+<strong>Populations perdues</strong>
+<span>{{ numLost }}</span>
+</div>
+<div class="status-card">
+<strong>Continuer l'étape</strong>
+<span>{{ continueGens }}</span>
+</div>
+</div>
+<p class="settings-note" v-if="allFiniteResolved">Toutes les populations finies sont fixées ou perdues. Lancez une nouvelle exécution pour explorer un paramètre différent.</p>
+</div>
+<div>
+<p class="section-kicker">Essayez ceci en premier</p>
+<div class="starter-grid">
+<div class="starter-card">
+<strong>Étape 1</strong>
+<span>Utilisez les paramètres par défaut et lancez une simulation de dérive uniquement.</span>
+</div>
+<div class="starter-card">
+<strong>Étape 2</strong>
+<span>Répétez la même exécution sans rien changer.</span>
+</div>
+<div class="starter-card">
+<strong>Étape 3</strong>
+<span>Demandez ce qui a changé, ce qui est resté similaire, et ce que cela suggère quant au hasard dans les populations.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="allele-panel plot-panel">
+<div>
+<p class="section-kicker">Affichage principal</p>
+<h2>Changement de fréquence allélique au fil des générations</h2>
+<p class="settings-note">`Pop 0` est la population de référence sans dérive. Les populations restantes montrent la dérive plus toute autre force que vous avez activée.</p>
+</div>
+<div aria-label="Graphique de fréquence allélique" class="plot-box" id="plot"></div>
+<div class="notes-grid">
+<div class="note-card">
+<strong>Ce qu'il faut remarquer</strong>
+<span>La fixation ou la perte peut survenir à des moments différents lors d'exécutions répétées, même avec les mêmes paramètres.</span>
+</div>
+<div class="note-card">
+<strong>Comparer les mécanismes</strong>
+<span>Modifiez une force à la fois lorsque vous souhaitez des comparaisons interprétables.</span>
+</div>
+<div class="note-card">
+<strong>Liens vers le notebook</strong>
+<span class="inline-links">
+<a href="/notebook/concepts/population-thinking.html">Pensée par population</a>
+<a href="/notebook/concepts/allele-frequency-change.html">Changement de fréquence allélique</a>
+<a href="/notebook/concepts/genetic-drift.html">Dérive génétique</a>
+</span>
+</div>
+</div>
+<div>
+<p class="section-kicker">Messages</p>
+<button @click="messagesOpen = !messagesOpen" class="message-toggle" type="button">
+            {{ messagesOpen ? "Masquer les messages" : "Afficher les messages" }}
+          </button>
+<div class="message-list" v-if="messagesOpen">
+<div :key="i" class="message-item" v-for="(msg, i) in messages">{{ msg }}</div>
+<div class="message-item" v-if="messages.length === 0">Lancez une simulation pour commencer. La première comparaison utile est celle de deux exécutions ne comportant que la dérive génétique, avec les mêmes paramètres.</div>
+</div>
+</div>
+</section>
+<section class="allele-panel settings-panel">
+<div>
+<p class="section-kicker">Paramètres de configuration</p>
+<h2>Modifiez une force à la fois</h2>
+<p class="settings-note">Le groupe témoin est séparé du groupe de configuration intentionnellement. Ajustez les paramètres ici, puis utilisez les boutons d'exécution sans avoir à fouiller à nouveau dans le formulaire de paramètres.</p>
+</div>
+<form @submit.prevent="runSimulation" class="settings-form">
+<div class="param-grid">
+<div class="param-row">
+<label for="popSize">Taille de la population</label>
+<input id="popSize" min="1" type="number" v-model.number="popSize"/>
+</div>
+<div class="param-row">
+<label for="numPop">Populations finies</label>
+<input id="numPop" min="0" type="number" v-model.number="numPop"/>
+</div>
+<div class="param-row">
+<label for="genRun">Générations par exécution</label>
+<input id="genRun" min="1" type="number" v-model.number="genRun"/>
+</div>
+<div class="param-row">
+<label for="continueGens">Continuer par générations</label>
+<input id="continueGens" min="1" type="number" v-model.number="continueGens"/>
+</div>
+<div class="param-row">
+<label for="initFreq">Fréquence initiale de l'allèle A</label>
+<input id="initFreq" step="0.01" type="number" v-model.number="initFreq"/>
+</div>
+<div class="param-row">
+<label for="migRate">Taux de migration</label>
+<input id="migRate" step="0.001" type="number" v-model.number="migRate"/>
+</div>
+<div class="param-row">
+<label for="fitGenAA">Valeur sélective (AA)</label>
+<input id="fitGenAA" step="0.0001" type="number" v-model.number="fitGenAA"/>
+</div>
+<div class="param-row">
+<label for="fitGenAa">Valeur sélective (Aa)</label>
+<input id="fitGenAa" step="0.0001" type="number" v-model.number="fitGenAa"/>
+</div>
+<div class="param-row">
+<label for="fitGenaa">Valeur sélective (aa)</label>
+<input id="fitGenaa" step="0.0001" type="number" v-model.number="fitGenaa"/>
+</div>
+<div class="param-row">
+<label for="mutAa">Mutation (A → a)</label>
+<input id="mutAa" step="0.001" type="number" v-model.number="mutAa"/>
+</div>
+<div class="param-row">
+<label for="mutaA">Mutation (a → A)</label>
+<input id="mutaA" step="0.001" type="number" v-model.number="mutaA"/>
+</div>
+</div>
+</form>
+<div>
+<p class="section-kicker">Équité et provenance</p>
+<div class="note-card">
+<strong>Basé sur PopG</strong>
+<span>Ce banc de travail remplace l'ancien flux de travail par iframe, pas l'historique qui y est associé. La route PopG plus ancienne reste disponible en tant qu'archive, et la note de provenance publique conserve la lignée originale PopG, ses restrictions et les ajouts actuels d'évo-edu.</span>
+</div>
+</div>
+</section>
+</div>
+<footer class="footer-card">
+<div>
+<h3>Application de suivi des allèles</h3>
+<p>Ce banc de travail public réactif remplace la route basée sur les iframe tout en préservant l'implémentation PopG plus ancienne en tant que chemin d'archive commémoratif.</p>
+</div>
+<small>Mise à jour le 16 mai 2026</small>
+</footer>
+</div>
+<script>
+    new Vue({
+      el: "#allele-tracker-app",
+      data: {
+        popSize: 100,
+        numPop: 10,
+        genRun: 100,
+        initFreq: 0.5,
+        fitGenAA: 1.0,
+        fitGenAa: 1.0,
+        fitGenaa: 1.0,
+        mutAa: 0.0,
+        mutaA: 0.0,
+        migRate: 0.0,
+        continueGens: 100,
+        sessionSeed: null,
+        rngState: null,
+        freqMatrix: [],
+        totalGensSoFar: 0,
+        numFixed: 0,
+        numLost: 0,
+        messages: [],
+        importingSettings: false,
+        messagesOpen: false
+      },
+      computed: {
+        allFiniteResolved() {
+          if (this.freqMatrix.length < 2) {
+            return false;
+          }
+          const finalGen = this.freqMatrix[this.freqMatrix.length - 1] || [];
+          if (this.numPop <= 0) {
+            return finalGen[0] <= 0.0 || finalGen[0] >= 1.0;
+          }
+          for (let i = 1; i <= this.numPop; i += 1) {
+            const value = finalGen[i];
+            if (value > 0.0 && value < 1.0) {
+              return false;
+            }
+          }
+          return true;
+        },
+        continueDisabled() {
+          return this.freqMatrix.length < 2 || this.continueGens < 1 || this.allFiniteResolved;
+        }
+      },
+      methods: {
+        logMessage(msg) {
+          this.messages.push(msg);
+          if (this.messages.length > 10) {
+            this.messages.shift();
+          }
+        },
+        getPopulationGeneticsApi() {
+          const apiRoot = globalThis.evoEduApis && globalThis.evoEduApis.populationGenetics;
+          if (!apiRoot || !apiRoot.alleleTracker) {
+            this.logMessage("Population genetics API module is unavailable.");
+            return null;
+          }
+          return apiRoot.alleleTracker;
+        },
+        runSimulation() {
+          const api = this.getPopulationGeneticsApi();
+          if (!api) {
+            return;
+          }
+          this.logMessage("Starting new simulation...");
+          this.freqMatrix = [];
+          this.totalGensSoFar = 0;
+          this.numFixed = 0;
+          this.numLost = 0;
+          this.sessionSeed = (Date.now() >>> 0);
+          this.rngState = null;
+          if (this.popSize < 1 || this.numPop < 0 || this.genRun < 1) {
+            this.logMessage("Invalid parameters. Aborting run.");
+            return;
+          }
+          const result = api.runLegacySimulation({
+            seed: this.sessionSeed,
+            popSize: this.popSize,
+            numPop: this.numPop,
+            genRun: this.genRun,
+            initFreq: this.initFreq,
+            fitGenAA: this.fitGenAA,
+            fitGenAa: this.fitGenAa,
+            fitGenaa: this.fitGenaa,
+            mutAa: this.mutAa,
+            mutaA: this.mutaA,
+            migRate: this.migRate
+          });
+          this.freqMatrix = result.history;
+          this.totalGensSoFar = result.totalGenerations;
+          this.rngState = result.rngState;
+          this.logMessage(`Completed ${this.genRun} generations.`);
+          this.updateStats();
+          this.plotResults();
+          if (this.allFiniteResolved) {
+            this.logMessage("All finite populations are fixed or lost; Continue is disabled.");
+          }
+        },
+        continueSimulation() {
+          const api = this.getPopulationGeneticsApi();
+          if (!api) {
+            return;
+          }
+          if (this.freqMatrix.length < 2) {
+            this.logMessage("No simulation run yet. Please run a new simulation first.");
+            return;
+          }
+          if (this.allFiniteResolved) {
+            this.logMessage("All finite populations are fixed or lost. Start a new run to explore different settings.");
+            return;
+          }
+          if (this.continueGens < 1) {
+            this.logMessage("Continue generations must be >= 1.");
+            return;
+          }
+          this.logMessage(`Continuing simulation by ${this.continueGens} more generations...`);
+          const result = api.continueLegacySimulation({
+            history: this.freqMatrix,
+            rngState: this.rngState,
+            seed: this.sessionSeed ?? 1,
+            popSize: this.popSize,
+            numPop: this.numPop,
+            initFreq: this.initFreq,
+            fitGenAA: this.fitGenAA,
+            fitGenAa: this.fitGenAa,
+            fitGenaa: this.fitGenaa,
+            mutAa: this.mutAa,
+            mutaA: this.mutaA,
+            migRate: this.migRate,
+            generations: this.continueGens
+          });
+          this.freqMatrix = result.history;
+          this.totalGensSoFar = result.totalGenerations;
+          this.rngState = result.rngState;
+          this.logMessage("Continue run done.");
+          this.updateStats();
+          this.plotResults();
+          if (this.allFiniteResolved) {
+            this.logMessage("All finite populations are fixed or lost; Continue is disabled.");
+          }
+        },
+        updateStats() {
+          const finalGen = this.freqMatrix[this.freqMatrix.length - 1];
+          let fixedCount = 0;
+          let lostCount = 0;
+          const startIndex = this.numPop > 0 ? 1 : 0;
+          for (let i = startIndex; i <= this.numPop; i += 1) {
+            if (finalGen[i] >= 1.0) {
+              fixedCount += 1;
+            } else if (finalGen[i] <= 0.0) {
+              lostCount += 1;
+            }
+          }
+          this.numFixed = fixedCount;
+          this.numLost = lostCount;
+        },
+        plotResults() {
+          if (!this.freqMatrix.length) {
+            return;
+          }
+          const gens = this.freqMatrix.length;
+          const xValues = Array.from({ length: gens }, (_, idx) => idx);
+          const traces = [{
+            x: xValues,
+            y: this.freqMatrix.map((row) => row[0]),
+            mode: "lines",
+            name: "Pop 0",
+            line: { color: "#205a9e", width: 3 }
+          }];
+          for (let j = 1; j <= this.numPop; j += 1) {
+            traces.push({
+              x: xValues,
+              y: this.freqMatrix.map((row) => row[j]),
+              mode: "lines",
+              name: `Pop ${j}`,
+              line: { color: "#9aa6b2", width: 1 }
+            });
+          }
+          Plotly.newPlot("plot", traces, {
+            title: "Allele-frequency change",
+            paper_bgcolor: "#ffffff",
+            plot_bgcolor: "#ffffff",
+            margin: { t: 48, r: 16, b: 56, l: 56 },
+            xaxis: { title: "Generation" },
+            yaxis: { title: "P(A): Allele A Frequency", range: [0, 1] },
+            legend: { orientation: "h", y: -0.2 }
+          }, { responsive: true });
+        },
+        savePlot() {
+          if (this.freqMatrix.length < 2) {
+            this.logMessage("Nothing to save yet.");
+            return;
+          }
+          Plotly.downloadImage("plot", {
+            format: "png",
+            filename: "allele-tracker-plot",
+            height: 720,
+            width: 1080
+          });
+          this.logMessage("Plot saved as PNG.");
+        },
+        currentSettings() {
+          return {
+            popSize: this.popSize,
+            numPop: this.numPop,
+            genRun: this.genRun,
+            initFreq: this.initFreq,
+            fitGenAA: this.fitGenAA,
+            fitGenAa: this.fitGenAa,
+            fitGenaa: this.fitGenaa,
+            mutAa: this.mutAa,
+            mutaA: this.mutaA,
+            migRate: this.migRate,
+            continueGens: this.continueGens
+          };
+        },
+        applySettings(settings) {
+          const numericFields = [
+            "popSize", "numPop", "genRun", "initFreq",
+            "fitGenAA", "fitGenAa", "fitGenaa",
+            "mutAa", "mutaA", "migRate", "continueGens"
+          ];
+          numericFields.forEach((field) => {
+            if (settings[field] !== undefined) {
+              this[field] = Number(settings[field]);
+            }
+          });
+        },
+        saveSettings() {
+          const payload = {
+            app: "allele-tracker",
+            version: 2,
+            savedAt: new Date().toISOString(),
+            settings: this.currentSettings()
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "allele-tracker-settings.json";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          this.logMessage("Settings exported as JSON.");
+        },
+        importSettings(event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) {
+            return;
+          }
+          this.importingSettings = true;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const payload = JSON.parse(reader.result);
+              const settings = payload.settings || payload;
+              this.applySettings(settings);
+              this.logMessage("Settings imported.");
+            } catch (error) {
+              this.logMessage("Could not import the selected settings JSON.");
+            } finally {
+              this.importingSettings = false;
+              event.target.value = "";
+            }
+          };
+          reader.onerror = () => {
+            this.logMessage("Could not read the selected settings file.");
+            this.importingSettings = false;
+            event.target.value = "";
+          };
+          reader.readAsText(file);
+        }
+      },
+      mounted() {
+        this.logMessage("Ready. Start with two drift-only runs using the same settings.");
+      }
+    });
+  </script>
+</body>
+</html>

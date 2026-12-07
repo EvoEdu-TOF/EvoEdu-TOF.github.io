@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Biomorphes | Evo-Edu.org</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="site-title-row">
+<div class="site-brand"><a href="/">Evo-Edu.org</a></div>
+<nav class="top-nav">
+<a href="/">Accueil</a>
+<a href="index.html">Aperçu</a>
+<a aria-current="page" href="app.html">Application Web</a>
+<a href="guide.html">Guide</a>
+<a href="standards.html">Normes</a>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<div class="layout">
+<aside class="sidebar">
+<div class="sidebar-card">
+<h3>Gènes</h3>
+<p class="lede">Modifiez directement les valeurs héritées, ou choisissez un des neuf descendants dans la portée de 3x3 pour poursuivre la sélection artificielle.</p>
+<div id="gene-controls"></div>
+<div class="control-group">
+<label for="stroke-width">Épaisseur de ligne</label>
+<div class="control-line">
+<input id="stroke-width" max="5" min="1" step="0.5" type="range" value="2"/>
+<output id="stroke-width-value">2</output>
+</div>
+</div>
+<div class="control-group">
+<label><input id="show-axes" type="checkbox"/> Afficher l'axe de symétrie</label>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Préréglages</h3>
+<div class="button-row">
+<button class="secondary" data-preset="dawkinsTree">Arbre de base</button>
+<button class="secondary" data-preset="primevalDot">Point</button>
+<button class="secondary" data-preset="insect">Ressemblant à un insecte</button>
+<button class="secondary" data-preset="willow">Saule</button>
+<button class="secondary" data-preset="temple">Temple</button>
+<button class="ghost" id="randomize">Aléatoire</button>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Enregistrer et importer</h3>
+<p>L'importation de configuration remplace l'organisme parent actuel et génère immédiatement une nouvelle portée.</p>
+<textarea id="config-text" spellcheck="false"></textarea>
+<input accept="application/json,.json" class="hidden-file" id="config-file" type="file"/>
+<div class="button-row">
+<button id="save-config">Enregistrer la configuration</button>
+<button class="secondary" id="import-config">Importer du texte</button>
+<button class="secondary" id="load-file">Importer un fichier</button>
+<button class="ghost" id="copy-config">Copier</button>
+</div>
+</div>
+<div class="sidebar-card">
+<details open="">
+<summary>Comment les gènes affectent la forme</summary>
+<div class="gene-list" id="gene-explanations"></div>
+</details>
+<details>
+<summary>Notes pédagogiques</summary>
+<p>Le modèle utilise la sélection artificielle. L'apprenant choisit quel phénotype continue ; aucun environnement de survie n'est simulé sauf si la classe en assigne un comme objectif de sélection.</p>
+</details>
+</div>
+</aside>
+<main class="content app-shell">
+<section class="hero">
+<h1>Biomorphes</h1>
+<p>Élevez des formes récursives et symétriques à partir de gènes numériques hérités. Le parent produit une portée de 3x3 : un descendant pour chaque gène, avec une mutation réalisée de +1 ou -1.</p>
+</section>
+<section aria-label="Résumé du biomorphe actuel" class="summary-grid">
+<div class="summary-card"><strong id="generationMetric">0</strong><span>génération</span></div>
+<div class="summary-card"><strong id="segmentMetric">0</strong><span>segments dessinés</span></div>
+<div class="summary-card"><strong id="depthMetric">0</strong><span>Profondeur de branche (Gène 9)</span></div>
+<div class="summary-card"><strong id="spanMetric">0 x 0</strong><span>étendue du phénotype</span></div>
+<div class="summary-card"><strong id="compactMetric">0</strong><span>largeur / hauteur</span></div>
+</section>
+<section class="workspace">
+<div class="panel stage">
+<div class="stage-header">
+<div class="stage-title">
+<h2>Phénotype du parent</h2>
+<p id="last-change">Aucune mutation sélectionnée pour le moment. Choisissez l'un des neuf descendants pour en faire le prochain parent.</p>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-development">Afficher le développement</button>
+<button id="save-png">Enregistrer en PNG</button>
+<button class="secondary" id="save-svg">Enregistrer en SVG</button>
+</div>
+</div>
+<div class="canvas-wrap">
+<canvas aria-label="Phénotype du biomorphe actuel" id="parent-canvas"></canvas>
+<div class="canvas-overlay">
+<span class="pill" id="scale-pill">échelle d'ajustement</span>
+<span class="pill">phénotype complet visible</span>
+</div>
+</div>
+<div class="notice" id="phenotype-note"></div>
+<details class="evaluator-panel">
+<summary>Sélecteur automatisé</summary>
+<div class="panel-header">
+<div>
+<p id="evaluator-description">Choisissez un évaluateur pour voir ce qu'il sélectionnera.</p>
+</div>
+</div>
+<div class="evaluator-controls">
+<div class="control-group">
+<label for="fitness-evaluator">Évaluateur</label>
+<select id="fitness-evaluator"></select>
+</div>
+<div class="control-group">
+<label for="fitness-steps">Étapes</label>
+<input id="fitness-steps" max="100" min="1" step="1" type="number" value="10"/>
+</div>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-evaluator">Afficher l'évaluateur</button>
+<button id="run-evaluator">Exécuter l'évaluateur</button>
+<button class="ghost" id="stop-evaluator">Arrêter</button>
+</div>
+<p class="status-line" id="evaluator-status">Aucune sélection automatisée n'est en cours.</p>
+<table class="score-table">
+<thead><tr><th>Descendant</th><th>Mutation</th><th>Score</th></tr></thead>
+<tbody id="score-table-body"></tbody>
+</table>
+</details>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h2>Choisir le prochain parent</h2>
+<p>L'œil humain est l'agent de sélection ici. Choisissez le descendant qui correspond le mieux à votre objectif de sélection, ou rejouez les neuf directions de mutation.</p>
+</div>
+<button class="secondary" id="reroll-litter">Rejouer la portée</button>
+</div>
+<div class="grid-variants" id="variant-grid"></div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Légende des mutations</h2>
+<p>Chaque position de grille identifie le gène muté et la direction réalisée.</p>
+</div>
+</div>
+<table class="legend-table" id="mutation-legend">
+<thead><tr><th>Position</th><th>Gène modifié</th><th>Antérieur</th><th>Actuel</th><th>Différence</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Historique de sélection</h2>
+<p>Les mutations sélectionnées récemment montrent le changement cumulatif issu de petits pas hérités.</p>
+</div>
+</div>
+<table class="history-table" id="history-table">
+<thead><tr><th>Génération</th><th>Changement sélectionné</th><th>Segments</th><th>Étendue</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<p>Evo-Edu.org : outils interactifs pour apprendre l'évolution, l'écologie et le raisonnement scientifique.</p>
+</footer>
+</body>
+</html>

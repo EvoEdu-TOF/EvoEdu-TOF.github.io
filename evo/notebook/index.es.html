@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cuaderno Sobre la Evolución - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell notebook-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Fundamento Conceptual</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">El Cuaderno necesita un trabajo sustancial de contenido, pero ya debería estar integrado dentro de la estructura de evo-edu.org.</p>
+</div>
+<nav class="site-nav" data-current="notebook" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<section class="hero-card">
+<p class="eyebrow">Cuaderno Sobre la Evolución</p>
+<h1>Fundamento conceptual para los estudiantes que necesitan más que una página de lanzamiento de una aplicación.</h1>
+<p class="lede lede-strong">
+        El Cuaderno no está terminado, pero debería servir como la columna vertebral explicativa de evo-edu.org:
+        un lugar para el tratamiento estructurado de conceptos, evidencia, historia y malentendidos comunes.
+      </p>
+</section>
+<main>
+<div class="section-card" data-load="eager" data-src="/notebook/intro.html">
+<h3>I. Introducción</h3>
+<p class="meta">Conceptos centrales y alcance</p>
+<p class="excerpt">Qué es la evolución, qué no es, y cómo difieren el cambio adaptativo y el no adaptativo.</p>
+<button class="button-link expand-btn" type="button">Mostrar</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card" data-load="lazy" data-src="/notebook/concepts/allele-frequency-change.html">
+<h3>Cambio en la frecuencia alélica</h3>
+<p class="meta">Piloto de andamiaje de razonamiento</p>
+<p class="excerpt">Una página conceptual compacta que conecta la deriva, la selección, la mutación, la migración, la evidencia del modelo y el trabajo de rastreo de fuentes.</p>
+<button class="button-link expand-btn" type="button">Mostrar</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card" data-load="lazy" data-src="/notebook/historical-overview/punctuated-equilibria.html">
+<h3>Equilibrios Puntuados</h3>
+<p class="meta">Reseña histórica e interpretación conceptual</p>
+<p class="excerpt">Una cuenta históricamente matizada sobre la estasis, la especiación y la interpretación del registro fósil.</p>
+<button class="button-link expand-btn" type="button">Mostrar</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card">
+<h3>Virtudes Científicas</h3>
+<p class="meta">Hábitos de mente y conducta para la investigación</p>
+<p class="excerpt">Utilice la curiosidad, la honestidad, el escepticismo, la atención, la humildad ante la evidencia y la voluntad de revisar como objetivos de estudio explícitos en lugar de supuestos de fondo.</p>
+<a class="button-link" href="/evo/scientific-virtues/">Abrir página</a>
+</div>
+</main>
+<footer class="footer-card">
+<div>
+<h3>Estado del Cuaderno</h3>
+<p>Esta superficie ahora está visualmente alineada con evo-edu.org, pero el Cuaderno aún necesita un trabajo sustancial de edición y estructura.</p>
+</div>
+<small>Actualizado el 28 de marzo de 2026</small>
+</footer>
+</div>
+<script>
+    document.querySelectorAll('.section-card[data-load="eager"]').forEach((card) => {
+      loadSection(card, true);
+    });
+
+    document.querySelectorAll('.expand-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.section-card');
+        const contentDiv = card.querySelector('.content');
+        const isHidden = contentDiv.hasAttribute('hidden');
+        if (isHidden && !contentDiv.dataset.loaded) {
+          loadSection(card, false);
+        }
+        if (isHidden) {
+          contentDiv.removeAttribute('hidden');
+          btn.textContent = 'Hide';
+        } else {
+          contentDiv.setAttribute('hidden', '');
+          btn.textContent = 'Show';
+        }
+      });
+    });
+
+    async function loadSection(card, showImmediately) {
+      const src = card.dataset.src;
+      const contentDiv = card.querySelector('.content');
+      const button = card.querySelector('.expand-btn');
+      try {
+        const response = await fetch(src);
+        contentDiv.innerHTML = await response.text();
+        contentDiv.dataset.loaded = 'true';
+        if (showImmediately) {
+          contentDiv.removeAttribute('hidden');
+          button.textContent = 'Hide';
+        }
+      } catch (err) {
+        contentDiv.innerHTML = '<p>Error loading content.</p>';
+        contentDiv.dataset.loaded = 'true';
+        contentDiv.removeAttribute('hidden');
+        button.textContent = 'Hide';
+      }
+    }
+
+    document.addEventListener('click', async (event) => {
+      if (!event.target.classList.contains('biblio-toggle')) {
+        return;
+      }
+      const button = event.target;
+      const bibKey = button.dataset.bibKey;
+      const bibDiv = document.getElementById(`biblio-${bibKey}`);
+      if (!bibDiv) {
+        return;
+      }
+      if (!bibDiv.dataset.loaded) {
+        try {
+          const response = await fetch(`/notebook/bibliography/${bibKey}-bib.json`);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const items = await response.json();
+          const html = items.map((item) =>
+            `${item.authors} (${item.year}). ${item.title}. <em>${item.journal}</em> ${item.volume ? item.volume + ':' : ''} ${item.pages}.`
+          ).join('<br><br>');
+          bibDiv.innerHTML = `<h3>References</h3><div>${html}</div>`;
+          bibDiv.dataset.loaded = 'true';
+        } catch (err) {
+          bibDiv.innerHTML = `<p><em>Failed to load references: ${err.message}</em></p>`;
+        }
+      }
+      if (bibDiv.hasAttribute('hidden')) {
+        bibDiv.removeAttribute('hidden');
+      } else {
+        bibDiv.setAttribute('hidden', '');
+      }
+    });
+  </script>
+</body>
+</html>

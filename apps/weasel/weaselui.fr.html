@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>Programme Renard - JS divisé</title>
+<!-- Load Plotly from a CDN -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    /* --- Basic Styling --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Navigation Bar --- */
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Main Container and Sections --- */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+    section {
+      margin-bottom: 2em;
+    }
+
+    /* --- Controls & Results --- */
+    .controls, .results {
+      margin: 1em 0;
+    }
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* --- Plot Container --- */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<!-- ================================== -->
+<!-- Navigation Bar                    -->
+<!-- ================================== -->
+<nav>
+<ul>
+<li><a href="#home">Accueil</a></li>
+<li><a href="#help">Aide</a></li>
+<li><a href="#about">À propos</a></li>
+</ul>
+</nav>
+<!-- ================================== -->
+<!-- Main Container                    -->
+<!-- ================================== -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Programme Renard - JS divisé</h1>
+<p>
+      Cette page démontre la simulation Renard en utilisant un fichier JavaScript externe (<code>weasel.js</code>) 
+      et Plotly pour le diagramme en boîte. Vous pouvez modifier les paramètres ci-dessous et observer comment la population 
+      évolue vers la phrase cible.
+    </p>
+<!-- Controls -->
+<div class="controls">
+<label class="label" for="targetInput">Phrase cible :</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Taille de la population :</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Taux de mutation (%) :</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Démarrer la simulation</button>
+<button id="stopBtn">Arrêter la simulation</button>
+</div>
+<!-- Results -->
+<div class="results">
+<p id="currentGeneration">Génération actuelle : 0</p>
+<p id="bestMatch">Meilleure correspondance à ce jour : (aucune)</p>
+<p id="stepbacksCount">Échecs :</p>
+</div>
+<!-- Plotly box plot container -->
+<div id="plotDiv"></div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Aide</h2>
+<p>
+<strong>Phrase cible :</strong> Entrez n'importe quelle phrase. La simulation tente d'évoluer une population de 
+      chaînes aléatoires vers cette phrase cible.
+    </p>
+<p>
+<strong>Taille de la population :</strong> Le nombre de chaînes candidates par génération.
+    </p>
+<p>
+<strong>Taux de mutation (%) :</strong> Probabilité pour chaque caractère de subir une mutation.
+    </p>
+<p>
+<strong>Échecs :</strong> À chaque fois que la meilleure aptitude d'une génération est inférieure à celle de la 
+      génération précédente, le <em>compteur d'échecs</em> augmente.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>À propos</h2>
+<p>
+      Cet outil est conçu pour les autodidactes, les étudiants et les éducateurs explorant les 
+      concepts évolutifs. En exécutant la simulation et en expérimentant avec les paramètres, vous pouvez voir le 
+      pouvoir de la sélection incrémentale.
+    </p>
+</section>
+</div>
+<!-- ================================== -->
+<!-- Load External Weasel JS (Logic)   -->
+<!-- ================================== -->
+<script src="weasel.js"></script>
+<script>
+  // On load, immediately call the function that ties the UI to the weasel logic.
+  window.addEventListener("load", () => {
+    initializeWeaselUI();
+  });
+</script>
+</body>
+</html>

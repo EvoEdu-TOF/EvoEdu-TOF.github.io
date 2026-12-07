@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prädatoren–Beutesimulation</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    h1 { color: #2e6e4c; }
+    .controls, .export, .batch {
+      margin: 1em 0;
+    }
+    label {
+      display: inline-block;
+      width: 150px;
+    }
+    input {
+      width: 100px;
+    }
+    #chart {
+      background: white;
+      border: 1px solid #ccc;
+      width: 800px;
+      height: 400px;
+    }
+    #statistics {
+      margin-top: 1em;
+      font-size: 1.1em;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<h1>Prädatoren–Beutesimulation</h1>
+<!-- CONTROLS START -->
+<div class="controls">
+<button onclick="showHelp()">Hilfe</button>
+<label>Geburtenrate der Beute:</label><input id="preyBirth" step="0.01" type="number" value="0.1"/><br/>
+<label>Sterberate der Prädatoren:</label><input id="predDeath" step="0.01" type="number" value="0.1"/><br/>
+<label>Prädationsrate:</label><input id="predation" step="0.001" type="number" value="0.01"/><br/>
+<label>Konversionsrate:</label><input id="conversion" step="0.001" type="number" value="0.01"/><br/>
+<label>Anzahl der Beute:</label><input id="initialPrey" type="number" value="40"/><br/>
+<label>Anzahl der Prädatoren:</label><input id="initialPred" type="number" value="9"/><br/>
+<label>Tragfähigkeit:</label><input id="carryingCapacity" type="number" value="100"/><br/>
+<label>Aussterbegrenzwert:</label><input id="extinctionThreshold" type="number" value="1"/><br/>
+<label>PRNG-Saat:</label><input id="seed" type="text" value="seed123"/><br/>
+<label>Schrittanzahl:</label><input id="totalSteps" type="number" value="100"/><br/>
+<button onclick="startSimulation()">Start</button>
+<button id="pauseResumeBtn" onclick="togglePauseResume()">Pause</button>
+<button onclick="continueSimulation()">Weiter</button>
+<button onclick="resetSimulation()">Zurücksetzen</button>
+<button onclick="exportResultsCSV()">CSV exportieren</button>
+<button onclick="downloadChart('png')">PNG herunterladen</button>
+<button onclick="downloadChart('svg')">SVG herunterladen</button>
+<br/><br/>
+<label>Batch-Läufe:</label><input id="batchRuns" type="number" value="10"/>
+<button onclick="runBatchSimulations()">Batch ausführen</button>
+<button onclick="downloadBatchResults()">Batch-JSON herunterladen</button>
+<button onclick="downloadBatchCSV()">Batch-CSV herunterladen</button>
+</div>
+<!-- CONTROLS END -->
+<!-- CHART OUTPUT START -->
+<div id="chart"></div>
+<div id="statistics"></div>
+<!-- CHART OUTPUT END -->
+<!-- HELP DIALOG START -->
+<div id="helpDialog" style="display:none; background:#fff; padding:1em; border:1px solid #ccc; position:absolute; top:100px; left:100px; width:500px;">
+<h3>Simulationshilfe</h3>
+<p>Diese Simulation verwendet die Lotka-Volterra-Gleichungen, um Prädatoren–Beute-Interaktionen zu modellieren.</p>
+<ul>
+<li><strong>Geburtenrate der Beute</strong>: Natürliche Zunahmerate der Beutepopulation.</li>
+<li><strong>Sterberate der Prädatoren</strong>: Natürliche Abnahmerate der Prädatorenpopulation.</li>
+<li><strong>Prädationsrate</strong>: Rate, mit der Prädatoren Beute konsumieren.</li>
+<li><strong>Konversionsrate</strong>: Effizienz der Umwandlung von konsumierter Beute in Prädatorennachkommen.</li>
+<li><strong>Tragfähigkeit</strong>: Maximale nachhaltige Beutepopulation.</li>
+<li><strong>Aussterbegrenzwert</strong>: Populationsniveau, das als biologisches Aussterben betrachtet wird.</li>
+</ul>
+<p><button onclick="hideHelp()">Schließen</button></p>
+</div>
+<!-- HELP DIALOG END -->
+<script>
+function exportContextJSON() {
+  const context = getParameters();
+  const filename = `predator_prey_${context.seed}_context.json`;
+  const blob = new Blob([JSON.stringify(context, null, 2)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+}
+
+function importContextJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = evt => {
+      try {
+        const imported = JSON.parse(evt.target.result);
+        Object.keys(imported).forEach(key => {
+          if (document.getElementById(key)) {
+            document.getElementById(key).value = imported[key];
+          }
+        });
+        alert("Context imported.");
+      } catch (err) {
+        alert("Failed to import context: " + err);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+function showHelp() {
+  document.getElementById("helpDialog").style.display = "block";
+}
+function hideHelp() {
+  document.getElementById("helpDialog").style.display = "none";
+}
+</script>
+<!-- SCRIPT BLOCK START -->
+<script>
+  let timer = null, time = 0, data = [], prey, predator, params = {}, paused = false;
+  let batchResults = [];
+  
+  function updateStatistics() {
+    document.getElementById("statistics").innerHTML =
+      `<strong>Step:</strong> ${time} &nbsp; | &nbsp; <strong>Prey:</strong> ${prey.toFixed(2)} &nbsp; | &nbsp; <strong>Predator:</strong> ${predator.toFixed(2)}`;
+  }
+  
+  function togglePauseResume() {
+    if (paused) {
+      timer = setInterval(stepSimulation, 100);
+      document.getElementById("pauseResumeBtn").textContent = "Pause";
+    } else {
+      clearInterval(timer);
+      document.getElementById("pauseResumeBtn").textContent = "Resume";
+    }
+    paused = !paused;
+  }
+  
+  function stepSimulation() {
+    if (time >= params.runSteps || (prey < params.extinctionThreshold && predator < params.extinctionThreshold)) {
+      clearInterval(timer);
+      return;
+    }
+    const dPrey = params.preyBirth * prey * (1 - prey / params.carryingCapacity) - params.predation * prey * predator;
+    const dPred = params.conversion * prey * predator - params.predDeath * predator;
+    prey += dPrey;
+    predator += dPred;
+    if (prey < 0) prey = 0;
+    if (predator < 0) predator = 0;
+    data.push({ time, prey, predator });
+    time++;
+    updateChart();
+    updateStatistics();
+  }
+  
+  function continueSimulation() {
+    let totalSteps = parseInt(document.getElementById("totalSteps").value)
+    params.runSteps = params.runSteps + totalSteps;
+    if (timer) clearInterval(timer);
+    timer = setInterval(stepSimulation, 100);
+  }
+  
+  function updateChart() {
+    const times = data.map(d => d.time);
+    const preyPop = data.map(d => d.prey);
+    const predPop = data.map(d => d.predator);
+  
+    const trace1 = {
+      x: times,
+      y: preyPop,
+      mode: 'lines',
+      name: 'Prey',
+      line: { color: 'green' }
+    };
+    const trace2 = {
+      x: times,
+      y: predPop,
+      mode: 'lines',
+      name: 'Predator',
+      line: { color: 'red' }
+    };
+    const layout = {
+      title: 'Predator–Prey Population Over Time',
+      xaxis: { title: 'Time Step' },
+      yaxis: { title: 'Population' }
+    };
+    Plotly.newPlot('chart', [trace1, trace2], layout);
+  }
+  
+  function startSimulation() {
+    params = getParameters();
+    params.runSteps = params.totalSteps;
+    data = [];
+    prey = params.initialPrey;
+    predator = params.initialPred;
+    time = 0;
+    paused = false;
+    document.getElementById("pauseResumeBtn").textContent = "Pause";
+  
+    if (timer) clearInterval(timer);
+    timer = setInterval(stepSimulation, 100);
+    updateChart();
+    updateStatistics();
+  }
+  
+  function resetSimulation() {
+    if (timer) clearInterval(timer);
+    data = [];
+    prey = predator = time = 0;
+    updateChart();
+    document.getElementById("pauseResumeBtn").textContent = "Pause";
+    paused = false;
+    updateStatistics();
+  }
+  
+  function getParameters() {
+    return {
+      preyBirth: parseFloat(document.getElementById("preyBirth").value),
+      predDeath: parseFloat(document.getElementById("predDeath").value),
+      predation: parseFloat(document.getElementById("predation").value),
+      conversion: parseFloat(document.getElementById("conversion").value),
+      initialPrey: parseFloat(document.getElementById("initialPrey").value),
+      initialPred: parseFloat(document.getElementById("initialPred").value),
+      carryingCapacity: parseFloat(document.getElementById("carryingCapacity").value),
+      extinctionThreshold: parseFloat(document.getElementById("extinctionThreshold").value),
+      seed: document.getElementById("seed").value,
+      totalSteps: parseInt(document.getElementById("totalSteps").value)
+    };
+  }
+  
+  function exportResultsCSV() {
+    const filename = `predator_prey_${params.seed}_results.csv`;
+    const csvContent = "data:text/csv;charset=utf-8," +
+      ["time,prey,predator"].concat(data.map(d => `${d.time},${d.prey},${d.predator}`)).join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+  
+  function downloadChart(format) {
+    const filename = `predator_prey_${params.seed}_chart.${format}`;
+    Plotly.downloadImage(document.getElementById('chart'), {
+      format: format,
+      filename: filename,
+      height: 400,
+      width: 800
+    });
+  }
+  
+  function runBatchSimulations() {
+    const runs = parseInt(document.getElementById("batchRuns").value);
+    const baseParams = getParameters();
+    batchResults = [];
+    for (let i = 0; i < runs; i++) {
+      let result = simulateBatchRun({ ...baseParams }, i);
+      batchResults.push(result);
+    }
+    alert(`Batch completed: ${runs} simulations.`);
+  }
+  
+  function simulateBatchRun(runParams, index) {
+    let batchData = [];
+    let prey = runParams.initialPrey;
+    let predator = runParams.initialPred;
+    for (let t = 0; t < runParams.totalSteps; t++) {
+      const dPrey = runParams.preyBirth * prey * (1 - prey / runParams.carryingCapacity) - runParams.predation * prey * predator;
+      const dPred = runParams.conversion * prey * predator - runParams.predDeath * predator;
+      prey += dPrey;
+      predator += dPred;
+      if (prey < 0) prey = 0;
+      if (predator < 0) predator = 0;
+      batchData.push({ time: t, prey, predator });
+      if (prey < runParams.extinctionThreshold && predator < runParams.extinctionThreshold) break;
+    }
+    return {
+      run: index,
+      seed: runParams.seed + "_run" + index,
+      parameters: runParams,
+      results: batchData
+    };
+  }
+  
+  function downloadBatchResults() {
+    const filename = `predator_prey_${params.seed}_batch.json`;
+    const blob = new Blob([JSON.stringify(batchResults, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+  }
+  
+  function downloadBatchCSV() {
+    let rows = ["run,time,prey,predator"];
+    batchResults.forEach(sim => {
+      sim.results.forEach(row => {
+        rows.push(`${sim.run},${row.time},${row.prey},${row.predator}`);
+      });
+    });
+    const filename = `predator_prey_${params.seed}_batch.csv`;
+    const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+  }
+</script>
+<!-- SCRIPT BLOCK END -->
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Aplicación de Modelado del Ciclo de Vida - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script src="/apps/api/population-genetics/population-genetics.js"></script>
+<style>
+    .lifecycle-app {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: start;
+    }
+    .lifecycle-panel {
+      background: #fff;
+      border: 1px solid #d6deea;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .lifecycle-panel h2,
+    .lifecycle-panel h3,
+    .lifecycle-panel p {
+      margin: 0;
+    }
+    .lifecycle-panel p,
+    .lifecycle-panel li {
+      line-height: 1.55;
+    }
+    .action-grid,
+    .status-grid,
+    .starter-grid,
+    .notes-grid,
+    .param-grid,
+    .table-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .app-button,
+    .app-upload-label,
+    .message-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #205a9e;
+      border-radius: 12px;
+      background: #205a9e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .app-button.secondary,
+    .app-upload-label.secondary,
+    .message-toggle {
+      background: #f6f9fc;
+      color: #1f2937;
+      border-color: #c5d1e0;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .status-card,
+    .starter-card,
+    .note-card,
+    .table-card {
+      background: #f6f9fc;
+      border: 1px solid #d6deea;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+    .status-card strong,
+    .starter-card strong,
+    .note-card strong,
+    .table-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .settings-form,
+    .message-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .param-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .param-row label {
+      font-weight: 700;
+      color: #243447;
+    }
+    .param-row input {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #c7d3e1;
+      border-radius: 10px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+    .plot-box {
+      min-height: 420px;
+      border: 1px solid #d6deea;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      padding: 1rem;
+    }
+    .plot-box svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .legend-stage1 { background: #1f78b4; }
+    .legend-stage2 { background: #33a02c; }
+    .legend-stage3 { background: #e31a1c; }
+    .legend-total { background: #7c3aed; }
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .inline-links a {
+      color: #205a9e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .message-item {
+      background: #fff;
+      border-left: 4px solid #205a9e;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+    @media (max-width: 1024px) {
+      .lifecycle-app {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .action-grid,
+      .status-grid,
+      .starter-grid,
+      .notes-grid,
+      .param-grid,
+      .table-grid {
+        grid-template-columns: 1fr;
+      }
+      .plot-box {
+        min-height: 320px;
+      }
+      .plot-box svg {
+        height: 280px;
+      }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Ecología de Poblaciones</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Recursos de modelado de poblaciones estructuradas por etapas y edad para el crecimiento, declive, supervivencia y fecundidad.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<section class="hero-card">
+<p class="eyebrow">Aplicación</p>
+<div class="hero-grid">
+<div>
+<h1>Modelador del Ciclo de Vida</h1>
+<p class="lede lede-strong">Utilice un banco de trabajo de matriz de respuesta directa para comparar la supervivencia y fecundidad específicas de cada etapa, preservando simultáneamente la ruta antigua de popdyn como referencia legada.</p>
+<div class="hero-actions">
+<a class="button-link" href="/apps/life-cycle-modeler/study-guide.html">Guía para el estudiante</a>
+<a class="button-link-secondary" href="/apps/life-cycle-modeler/teacher-guide.html">Guía para el profesor</a>
+<a class="button-link-secondary" href="/apps/life-cycle-modeler/about.html">Sobre y procedencia</a>
+<a class="button-link-secondary" href="/apps/popdyn/popdyn_ia.html" rel="noopener" target="_blank">Abrir popdyn legada</a>
+</div>
+</div>
+<div class="stat-grid">
+<div class="stat-card">
+<strong>Primer desafío</strong>
+<span>Ejecute los valores predeterminados, luego reduzca la supervivencia juvenil y compare si los totales a largo plazo cambian más que cuando reduce la fecundidad adulta.</span>
+</div>
+<div class="stat-card">
+<strong>Hábito clave</strong>
+<span>Pregunte qué etapa importa más para el crecimiento o el declive en lugar de tratar a todos los individuos como intercambiables.</span>
+</div>
+<div class="stat-card">
+<strong>Memorializado como legado</strong>
+<span>La ruta antigua de popdyn sigue disponible como referencia legada mientras este banco de trabajo directo reemplaza el flujo de trabajo mediante iframe.</span>
+</div>
+</div>
+</div>
+</section>
+<div class="lifecycle-app" id="lifecycle-app">
+<section class="lifecycle-panel">
+<div>
+<p class="section-kicker">Ejecutar Acciones</p>
+<h2>Controles que utilizará primero</h2>
+<p class="settings-note">Mantenga las acciones de ejecución, guardado, exportación e importación separadas de los parámetros de historia de vida para que la primera comparación útil sea clara.</p>
+</div>
+<div class="action-grid">
+<button class="app-button" id="runButton" type="button">Ejecutar Proyección</button>
+<button class="app-button secondary" id="resetButton" type="button">Restablecer Predeterminados</button>
+<button class="app-button secondary" id="saveButton" type="button">Guardar Resumen JSON</button>
+<button class="app-button secondary" id="exportButton" type="button">Exportar Configuración</button>
+<label class="app-upload-label secondary" for="settingsImport">Importar Configuración</label>
+<input accept="application/json" class="visually-hidden" id="settingsImport" type="file"/>
+</div>
+<div>
+<p class="section-kicker">Estado Actual de Ejecución</p>
+<div class="status-grid">
+<div class="status-card">
+<strong>Total final</strong>
+<span id="statusTotal">0.0</span>
+</div>
+<div class="status-card">
+<strong>Tendencia de crecimiento</strong>
+<span id="statusTrend">estable</span>
+</div>
+<div class="status-card">
+<strong>Etapa más grande</strong>
+<span id="statusLargestStage">Etapa 1</span>
+</div>
+<div class="status-card">
+<strong>Conteo final de etapa</strong>
+<span id="statusStages">3</span>
+</div>
+</div>
+</div>
+<div>
+<p class="section-kicker">Intente esto primero</p>
+<div class="starter-grid">
+<div class="starter-card">
+<strong>Paso 1</strong>
+<span>Ejecute los valores predeterminados y decida si la población crece, se estabiliza o declina.</span>
+</div>
+<div class="starter-card">
+<strong>Paso 2</strong>
+<span>Reduzca la supervivencia de la Etapa 1 y compare el total final.</span>
+</div>
+<div class="starter-card">
+<strong>Paso 3</strong>
+<span>Restablezca la Etapa 1, luego reduzca la fecundidad y compare qué cambio importó más.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="lifecycle-panel">
+<div>
+<p class="section-kicker">Visualización Principal</p>
+<h2>Estructura de etapas y población total a lo largo del tiempo</h2>
+<p class="settings-note">Las líneas de etapa muestran cómo cambia cada etapa de vida a través de los pasos. La línea morada rastrea la población total para que pueda comparar la estructura de etapa con el crecimiento o declive general.</p>
+</div>
+<div class="plot-box">
+<svg aria-label="Gráfico del Modelador de Ciclo de Vida" id="lifeCycleChart" role="img" viewbox="0 0 760 360"></svg>
+</div>
+<div class="legend">
+<span class="legend-item"><span class="legend-swatch legend-stage1"></span> Etapa 1</span>
+<span class="legend-item"><span class="legend-swatch legend-stage2"></span> Etapa 2</span>
+<span class="legend-item"><span class="legend-swatch legend-stage3"></span> Etapa 3</span>
+<span class="legend-item"><span class="legend-swatch legend-total"></span> Población total</span>
+</div>
+<div class="notes-grid">
+<div class="note-card">
+<strong>Qué observar</strong>
+<span>Un pequeño cambio en una etapa puede remodelar los totales a largo plazo más que un cambio que parezca mayor en otro lugar.</span>
+</div>
+<div class="note-card">
+<strong>Comparar mecanismos</strong>
+<span>Cambie un término de supervivencia o fecundidad a la vez para identificar qué etapa impulsa la diferencia.</span>
+</div>
+<div class="note-card">
+<strong>Enlaces de cuaderno</strong>
+<span class="inline-links">
+<a href="/notebook/concepts/adaptation.html">Adaptación</a>
+<a href="/notebook/concepts/common-descent.html">Descendencia común</a>
+</span>
+</div>
+</div>
+<div class="table-grid">
+<div class="table-card">
+<strong>Instantáneas de pasos</strong>
+<div id="snapshotTable"></div>
+</div>
+<div class="table-card">
+<strong>Prompt de interpretación</strong>
+<p id="interpretationText">Ejecute primero el caso base y luego compare un parámetro cambiado.</p>
+</div>
+</div>
+</section>
+<section class="lifecycle-panel">
+<div>
+<p class="section-kicker">Configuración</p>
+<h2>Parámetros de historia de vida</h2>
+<p class="settings-note">Estos valores controlan tres etapas a través de la fecundidad, la supervivencia, la recurrencia y la población inicial. Úselos para modelar diferentes estrategias demográficas.</p>
+</div>
+<form class="settings-form" id="settingsForm">
+<div class="param-grid">
+<div class="param-row">
+<label for="steps">Pasos de proyección</label>
+<input id="steps" max="40" min="1" name="steps" step="1" type="number" value="12"/>
+</div>
+<div class="param-row">
+<label for="population0">Población de la Etapa 1</label>
+<input id="population0" max="200" min="0" name="population0" step="1" type="number" value="20"/>
+</div>
+<div class="param-row">
+<label for="population1">Población de la Etapa 2</label>
+<input id="population1" max="200" min="0" name="population1" step="1" type="number" value="12"/>
+</div>
+<div class="param-row">
+<label for="population2">Población de la Etapa 3</label>
+<input id="population2" max="200" min="0" name="population2" step="1" type="number" value="6"/>
+</div>
+<div class="param-row">
+<label for="fecundity0">Fecundidad de la Etapa 1</label>
+<input id="fecundity0" max="4" min="0" name="fecundity0" step="0.1" type="number" value="0"/>
+</div>
+<div class="param-row">
+<label for="fecundity1">Fecundidad de la Etapa 2</label>
+<input id="fecundity1" max="4" min="0" name="fecundity1" step="0.1" type="number" value="1.2"/>
+</div>
+<div class="param-row">
+<label for="fecundity2">Fecundidad de la Etapa 3</label>
+<input id="fecundity2" max="4" min="0" name="fecundity2" step="0.1" type="number" value="0.5"/>
+</div>
+<div class="param-row">
+<label for="survival0">Supervivencia de la Etapa 1 a la Etapa 2</label>
+<input id="survival0" max="1" min="0" name="survival0" step="0.05" type="number" value="0.5"/>
+</div>
+<div class="param-row">
+<label for="survival1">Supervivencia de la Etapa 2 a la Etapa 3</label>
+<input id="survival1" max="1" min="0" name="survival1" step="0.05" type="number" value="0.7"/>
+</div>
+<div class="param-row">
+<label for="recurrence0">Recurrencia de la Etapa 2</label>
+<input id="recurrence0" max="1" min="0" name="recurrence0" step="0.05" type="number" value="0"/>
+</div>
+<div class="param-row">
+<label for="recurrence1">Recurrencia de la Etapa 3</label>
+<input id="recurrence1" max="1" min="0" name="recurrence1" step="0.05" type="number" value="0.2"/>
+</div>
+</div>
+</form>
+<div>
+<button class="message-toggle" id="messageToggle" type="button">Mostrar mensajes</button>
+<div class="message-list" hidden="" id="messageList"></div>
+</div>
+</section>
+</div>
+<footer class="footer-card">
+<div>
+<h3>Aplicación Modelador de Ciclo de Vida</h3>
+<p>Este entorno de trabajo directo ahora utiliza la API compartida de genética de poblaciones en lugar de un envoltorio de iframe, mientras que la ruta antigua de popdyn sigue disponible como referencia legada.</p>
+</div>
+<small>Actualizado el 16 de mayo de 2026</small>
+</footer>
+</div>
+<script>
+    (function () {
+      const defaults = {
+        steps: 12,
+        population0: 20,
+        population1: 12,
+        population2: 6,
+        fecundity0: 0,
+        fecundity1: 1.2,
+        fecundity2: 0.5,
+        survival0: 0.5,
+        survival1: 0.7,
+        recurrence0: 0,
+        recurrence1: 0.2,
+      };
+      const chart = document.getElementById('lifeCycleChart');
+      const form = document.getElementById('settingsForm');
+      const messageList = document.getElementById('messageList');
+      const messageToggle = document.getElementById('messageToggle');
+      let messagesOpen = false;
+      let currentResult = null;
+
+      function getParams() {
+        return {
+          steps: Number(form.steps.value),
+          population: [
+            Number(form.population0.value),
+            Number(form.population1.value),
+            Number(form.population2.value),
+          ],
+          fecundity: [
+            Number(form.fecundity0.value),
+            Number(form.fecundity1.value),
+            Number(form.fecundity2.value),
+          ],
+          survival: [
+            Number(form.survival0.value),
+            Number(form.survival1.value),
+          ],
+          recurrence: [
+            Number(form.recurrence0.value),
+            Number(form.recurrence1.value),
+          ],
+        };
+      }
+
+      function setDefaults() {
+        Object.entries(defaults).forEach(([key, value]) => {
+          form[key].value = value;
+        });
+      }
+
+      function addMessage(text) {
+        const item = document.createElement('div');
+        item.className = 'message-item';
+        item.textContent = text;
+        messageList.prepend(item);
+      }
+
+      function setMessagesOpen(open) {
+        messagesOpen = open;
+        messageList.hidden = !open;
+        messageToggle.textContent = open ? 'Hide messages' : 'Show messages';
+      }
+
+      function buildSeries(result) {
+        const stages = result.history[0].length;
+        const series = Array.from({ length: stages }, () => []);
+        result.history.forEach((vector) => {
+          vector.forEach((value, index) => {
+            series[index].push(value);
+          });
+        });
+        return series;
+      }
+
+      function pointsFor(values, width, height, xPad, yPad, maxValue) {
+        const maxStep = Math.max(1, values.length - 1);
+        return values.map((value, index) => {
+          const x = xPad + (index / maxStep) * (width - xPad * 2);
+          const y = height - yPad - ((value / maxValue) * (height - yPad * 2));
+          return `${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join(' ');
+      }
+
+      function drawChart(result) {
+        const width = 760;
+        const height = 360;
+        const xPad = 56;
+        const yPad = 32;
+        const stageSeries = buildSeries(result);
+        const maxValue = Math.max(
+          ...result.totals,
+          ...stageSeries.flat(),
+          1
+        );
+        const stage1 = pointsFor(stageSeries[0], width, height, xPad, yPad, maxValue);
+        const stage2 = pointsFor(stageSeries[1], width, height, xPad, yPad, maxValue);
+        const stage3 = pointsFor(stageSeries[2], width, height, xPad, yPad, maxValue);
+        const totals = pointsFor(result.totals, width, height, xPad, yPad, maxValue);
+        chart.innerHTML = `
+          <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>
+          <line x1="${xPad}" y1="${height - yPad}" x2="${width - xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <line x1="${xPad}" y1="${yPad}" x2="${xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <polyline fill="none" stroke="#1f78b4" stroke-width="4" points="${stage1}"></polyline>
+          <polyline fill="none" stroke="#33a02c" stroke-width="4" points="${stage2}"></polyline>
+          <polyline fill="none" stroke="#e31a1c" stroke-width="4" points="${stage3}"></polyline>
+          <polyline fill="none" stroke="#7c3aed" stroke-width="4" points="${totals}"></polyline>
+          <text x="${xPad}" y="${yPad - 8}" fill="#475569" font-size="14">population count</text>
+          <text x="${width - xPad - 28}" y="${height - 8}" fill="#475569" font-size="14">step</text>
+        `;
+      }
+
+      function updateStatus(result) {
+        const finalTotal = result.totals[result.totals.length - 1];
+        const firstTotal = result.totals[0];
+        const finalPopulation = result.finalPopulation;
+        const largestStageIndex = finalPopulation.reduce((best, value, index, array) =>
+          value > array[best] ? index : best, 0);
+        document.getElementById('statusTotal').textContent = finalTotal.toFixed(1);
+        document.getElementById('statusTrend').textContent =
+          finalTotal > firstTotal * 1.05 ? 'growing' : finalTotal < firstTotal * 0.95 ? 'declining' : 'near steady';
+        document.getElementById('statusLargestStage').textContent = `Stage ${largestStageIndex + 1}`;
+        document.getElementById('statusStages').textContent = String(finalPopulation.length);
+
+        const checkpoints = [0, Math.floor(result.history.length / 2), result.history.length - 1]
+          .map((index) => ({ index, vector: result.history[index], total: result.totals[index] }))
+          .filter((entry) => entry.vector);
+        document.getElementById('snapshotTable').innerHTML = checkpoints.map((entry) => `
+          <p><strong>Step ${entry.index}</strong>: total ${entry.total.toFixed(1)} | S1 ${entry.vector[0].toFixed(1)} | S2 ${entry.vector[1].toFixed(1)} | S3 ${entry.vector[2].toFixed(1)}</p>
+        `).join('');
+
+        const message = finalTotal > firstTotal * 1.2
+          ? 'The population is growing under these life-history assumptions. Test which stage change would slow that growth most.'
+          : finalTotal < firstTotal * 0.8
+            ? 'The population is declining under these assumptions. Compare whether survival or fecundity changes drive the decline more strongly.'
+            : 'The total population is comparatively steady. Test whether that balance holds after changing one stage-specific parameter.';
+        document.getElementById('interpretationText').textContent = message;
+      }
+
+      function runSimulation() {
+        const api = window.evoEduApis && window.evoEduApis.populationGenetics && window.evoEduApis.populationGenetics.lifeCycleModeler;
+        if (!api) {
+          addMessage('Shared population-genetics API is not available on this page.');
+          setMessagesOpen(true);
+          return;
+        }
+        currentResult = api.projectPopulation(getParams());
+        drawChart(currentResult);
+        updateStatus(currentResult);
+        addMessage(`Ran ${currentResult.params.steps} projection steps with stage-specific survival and fecundity settings.`);
+      }
+
+      function resetDefaults() {
+        setDefaults();
+        runSimulation();
+        addMessage('Restored default settings.');
+      }
+
+      function downloadBlob(filename, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('runButton').addEventListener('click', runSimulation);
+      document.getElementById('resetButton').addEventListener('click', resetDefaults);
+      document.getElementById('saveButton').addEventListener('click', function () {
+        if (!currentResult) {
+          runSimulation();
+        }
+        downloadBlob('life-cycle-modeler-summary.json', JSON.stringify(currentResult, null, 2), 'application/json');
+        addMessage('Saved current run summary as JSON.');
+      });
+      document.getElementById('exportButton').addEventListener('click', function () {
+        downloadBlob('life-cycle-modeler-settings.json', JSON.stringify(getParams(), null, 2), 'application/json');
+        addMessage('Exported current settings.');
+      });
+      document.getElementById('settingsImport').addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const imported = JSON.parse(reader.result);
+            Object.keys(defaults).forEach((key) => {
+              if (imported[key] !== undefined) {
+                form[key].value = Array.isArray(imported[key]) ? defaults[key] : imported[key];
+              }
+            });
+            if (Array.isArray(imported.population)) {
+              form.population0.value = imported.population[0] ?? defaults.population0;
+              form.population1.value = imported.population[1] ?? defaults.population1;
+              form.population2.value = imported.population[2] ?? defaults.population2;
+            }
+            if (Array.isArray(imported.fecundity)) {
+              form.fecundity0.value = imported.fecundity[0] ?? defaults.fecundity0;
+              form.fecundity1.value = imported.fecundity[1] ?? defaults.fecundity1;
+              form.fecundity2.value = imported.fecundity[2] ?? defaults.fecundity2;
+            }
+            if (Array.isArray(imported.survival)) {
+              form.survival0.value = imported.survival[0] ?? defaults.survival0;
+              form.survival1.value = imported.survival[1] ?? defaults.survival1;
+            }
+            if (Array.isArray(imported.recurrence)) {
+              form.recurrence0.value = imported.recurrence[0] ?? defaults.recurrence0;
+              form.recurrence1.value = imported.recurrence[1] ?? defaults.recurrence1;
+            }
+            runSimulation();
+            addMessage('Imported settings from JSON.');
+          } catch (error) {
+            addMessage('Could not import settings file.');
+            setMessagesOpen(true);
+          }
+        };
+        reader.readAsText(file);
+      });
+      messageToggle.addEventListener('click', function () {
+        setMessagesOpen(!messagesOpen);
+      });
+
+      setDefaults();
+      setMessagesOpen(false);
+      runSimulation();
+    })();
+  </script>
+</body>
+</html>

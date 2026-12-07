@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulación Depredador–Presas</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    h1 { color: #2e6e4c; }
+    .controls, .export {
+      margin: 1em 0;
+    }
+    label {
+      display: inline-block;
+      width: 150px;
+    }
+    input {
+      width: 100px;
+    }
+    #chart {
+      background: white;
+      border: 1px solid #ccc;
+      width: 800px;
+      height: 400px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<h1>Simulación Depredador–Presas</h1>
+<div class="controls">
+<label>Tasa de Nacimiento de Presas:</label><input id="preyBirth" step="0.01" type="number" value="0.1"/><br/>
+<label>Tasa de Muerte de Depredadores:</label><input id="predDeath" step="0.01" type="number" value="0.1"/><br/>
+<label>Tasa de Depredación:</label><input id="predation" step="0.001" type="number" value="0.01"/><br/>
+<label>Tasa de Conversión:</label><input id="conversion" step="0.001" type="number" value="0.01"/><br/>
+<label>Presas Iniciales:</label><input id="initialPrey" type="number" value="40"/><br/>
+<label>Depredadores Iniciales:</label><input id="initialPred" type="number" value="9"/><br/>
+<label>Semilla PRNG:</label><input id="seed" type="text" value="seed123"/><br/>
+<button onclick="startSimulation()">Iniciar</button>
+<button onclick="pauseSimulation()">Pausar</button>
+<button onclick="resetSimulation()">Reiniciar</button>
+</div>
+<div class="export">
+<button onclick="exportParameters()">Exportar Parámetros (JSON)</button>
+<button onclick="importParameters()">Importar Parámetros (JSON)</button>
+<button onclick="exportResults()">Exportar Resultados (JSON)</button>
+<button onclick="exportCSV()">Exportar Resultados (CSV)</button>
+<button onclick="downloadPlotlyChart('png')">Descargar Gráfico (PNG)</button>
+<button onclick="downloadPlotlyChart('svg')">Descargar Gráfico (SVG)</button>
+<input id="paramFile" style="display:none" type="file">
+</div>
+<div id="chart"></div>
+<div id="summary"></div>
+<script>
+    let timer = null, time = 0, data = [], prey, predator, params = {};
+
+    function safeFilename(str) {
+      return str.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+    }
+
+    function generateFilename(prefix, ext) {
+      const p = getParameters();
+      const parts = [p.seed, p.preyBirth, p.predDeath, p.predation, p.conversion, p.initialPrey, p.initialPred];
+      return prefix + safeFilename(parts.join('_')) + '.' + ext;
+    }
+
+    function downloadPlotlyChart(format) {
+      const filename = generateFilename('predator_prey_', format);
+      Plotly.downloadImage('chart', {
+        format: format,
+        filename: filename,
+        width: 800,
+        height: 400
+      });
+    }
+
+    function exportParameters() {
+      const json = JSON.stringify(getParameters(), null, 2);
+      downloadFile(json, generateFilename("predator_prey_params_", "json"), 'application/json');
+    }
+
+    function exportResults() {
+      const result = JSON.stringify({ parameters: params, results: data }, null, 2);
+      downloadFile(result, generateFilename("predator_prey_results_", "json"), 'application/json');
+    }
+
+    function exportCSV() {
+      let csv = 'time,prey,predator\n';
+      data.forEach(row => {
+        csv += `${row.time},${row.prey},${row.predator}\n`;
+      });
+      downloadFile(csv, generateFilename("predator_prey_results_", "csv"), 'text/csv');
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Avida-ED — evo-edu.org</title>
+<style>
+    /* Same CSS as in app-template.html — kept for self-containment */
+    :root {
+      --primary: #2c6fbb;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --border: #dee2e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #fff;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 0;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a { color: white; text-decoration: none; font-weight: bold; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    nav a { color: white; text-decoration: none; }
+    main { padding: 2rem 0; }
+    footer {
+      background-color: var(--light);
+      color: var(--gray);
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 { margin: 1.5rem 0 1rem; }
+    p, ul { margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    .btn:hover { background-color: #1e5aa8; }
+    .app-embed {
+      background: var(--light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+    .guides ul { list-style: disc; padding-left: 1.25rem; }
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; gap: 0.75rem; }
+      header .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="https://evo-edu.org">evo-edu.org</a>
+<nav>
+<ul>
+<li><a href="https://evo-edu.org">Accueil</a></li>
+<li><a href="https://evo-edu.org/apps">Applications</a></li>
+<li><a href="https://evo-edu.org/notebook">Carnet de laboratoire</a></li>
+<li><a href="https://evo-edu.org/resources">Ressources</a></li>
+</ul>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<main class="container">
+<h1>Avida-ED : Plateforme d'évolution numérique</h1>
+<p><strong>Ce qu'il est :</strong> Avida-ED n'est pas une simulation <em>de</em> l'évolution — c'est un cas réel d'évolution par sélection naturelle dans un milieu numérique. Les organismes numériques se répliquent, subissent des mutations et entrent en compétition pour les cycles CPU ; ceux qui effectuent des tâches informatiques obtiennent un avantage de réplication, remplissant ainsi toutes les conditions de la sélection naturelle.</p>
+<div class="app-embed">
+<a class="btn" href="https://avida-ed.msu.edu/app/" rel="noopener" target="_blank">Lancer Avida-ED v4</a>
+</div>
+<section class="guides">
+<h2>Pour les enseignants et les apprenants</h2>
+<ul>
+<li><a href="/apps/avida-ed/avida-ed-teacher-guide.pdf">Guide pédagogique</a> (inclut la lecture préalable du Carnet de laboratoire)</li>
+<li><a href="/apps/avida-ed/avida-ed-standards.pdf">Alignement sur les standards</a> (NGSS HS-LS4-2, HS-LS4-4)</li>
+<li><a href="https://evo-edu.org/notebook#introduction">Lire : Qu'est-ce que l'évolution ?</a> (Section I du Carnet de laboratoire)</li>
+<li><a href="https://evo-edu.org/notebook#core-mechanisms">Lire : Mécanismes fondamentaux de l'évolution</a> (Section III du Carnet de laboratoire)</li>
+</ul>
+</section>
+<section class="conceptual-primer">
+<h3>Pourquoi cela importe</h3>
+<p>Avida-ED démontre que la sélection naturelle est une conséquence logique de la variation, de l'hérédité et de la reproduction différentielle — qu'il s'agisse de réplicateurs constitués d'ADN ou de code. Comme expliqué dans le <a href="https://evo-edu.org/notebook#introduction">Carnet de laboratoire</a>, cela réfute l'affirmation selon laquelle l'évolution est « inobservable » : ici, elle se déroule en temps réel. La plateforme illustre également la différence entre changement adaptatif ( lignées effectuant des tâches) et changement non adaptatif (mutations neutres), renforçant ainsi les distinctions conceptuelles clés.</p>
+</section>
+</main>
+<footer>
+<div class="container">
+<p>© <span id="year">2024</span> evo-edu.org. Plateforme éducative à accès ouvert.</p>
+<p>
+<a href="https://github.com/evo-edu">GitHub</a> • 
+      <a href="mailto:admin@evo-edu.org">Contact</a> • 
+      <a href="https://evo-edu.org/disclaimer">Mentions légales</a>
+</p>
+</div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

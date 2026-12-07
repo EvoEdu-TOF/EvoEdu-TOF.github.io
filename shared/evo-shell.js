@@ -86,11 +86,8 @@
   }
 
   function getSelectedLanguage() {
-    try {
-      return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) || DEFAULT_LANGUAGE;
-    } catch (error) {
-      return DEFAULT_LANGUAGE;
-    }
+    var match = window.location.pathname.match(/\.(es|fr|de|pt)\.html$/i);
+    return match ? match[1].toLowerCase() : DEFAULT_LANGUAGE;
   }
 
   function setSelectedLanguage(code) {
@@ -140,7 +137,7 @@
 
   function updateBannerText(banner, language) {
     var labels = labelsFor(language.code);
-    if (language.code === DEFAULT_LANGUAGE) {
+    if (language.code === DEFAULT_LANGUAGE || /\.(es|fr|de|pt)\.html$/i.test(window.location.pathname)) {
       banner.hidden = true;
       return;
     }
@@ -231,6 +228,11 @@
   }
 
   function initializeShell() {
+    if (!document.querySelector('script[src="/shared/evo-localization.js"]')) {
+      var localizationScript = document.createElement('script');
+      localizationScript.src = '/shared/evo-localization.js';
+      document.head.appendChild(localizationScript);
+    }
     buildNav();
 
     document.querySelectorAll('.site-nav').forEach(function (nav) {

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Programa Zorro - JS Dividido</title>
+<!-- Load Plotly from a CDN -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    /* --- Basic Styling --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Navigation Bar --- */
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Main Container and Sections --- */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+    section {
+      margin-bottom: 2em;
+    }
+
+    /* --- Controls & Results --- */
+    .controls, .results {
+      margin: 1em 0;
+    }
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* --- Plot Container --- */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<!-- ================================== -->
+<!-- Navigation Bar                    -->
+<!-- ================================== -->
+<nav>
+<ul>
+<li><a href="#home">Inicio</a></li>
+<li><a href="#help">Ayuda</a></li>
+<li><a href="#about">Acerca de</a></li>
+</ul>
+</nav>
+<!-- ================================== -->
+<!-- Main Container                    -->
+<!-- ================================== -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Programa Zorro - JS Dividido</h1>
+<p>
+      Esta página demuestra la simulación de Zorro utilizando un archivo JavaScript externo (<code>weasel.js</code>) 
+      y Plotly para el gráfico de caja. Puede cambiar los parámetros a continuación y observar cómo la población 
+      evoluciona hacia la frase objetivo.
+    </p>
+<!-- Controls -->
+<div class="controls">
+<label class="label" for="targetInput">Frase Objetivo:</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Tamaño de la Población:</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Tasa de Mutación (%):</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Iniciar Simulación</button>
+<button id="stopBtn">Detener Simulación</button>
+</div>
+<!-- Results -->
+<div class="results">
+<p id="currentGeneration">Generación Actual: 0</p>
+<p id="bestMatch">Mejor Coincidencia hasta Ahora: (ninguna)</p>
+<p id="stepbacksCount">Retrocesos: 0</p>
+</div>
+<!-- Plotly box plot container -->
+<div id="plotDiv"></div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Ayuda</h2>
+<p>
+<strong>Frase Objetivo:</strong> Ingrese cualquier frase. La simulación intenta hacer evolucionar una población de 
+      cadenas aleatorias hacia esta frase objetivo.
+    </p>
+<p>
+<strong>Tamaño de la Población:</strong> El número de cadenas candidatas por generación.
+    </p>
+<p>
+<strong>Tasa de Mutación (%):</strong> Probabilidad de que cada carácter mute.
+    </p>
+<p>
+<strong>Retrocesos:</strong> Cada vez que el mejor ajuste de una generación es menor que el de la 
+      generación anterior, el <em>contador de retrocesos</em> incrementa.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>Acerca de</h2>
+<p>
+      Esta herramienta está diseñada para autodidactas, estudiantes y educadores que exploran 
+      conceptos evolutivos. Al ejecutar la simulación y experimentar con los parámetros, puede ver el 
+      poder de la selección incremental.
+    </p>
+</section>
+</div>
+<!-- ================================== -->
+<!-- Load External Weasel JS (Logic)   -->
+<!-- ================================== -->
+<script src="weasel.js"></script>
+<script>
+  // On load, immediately call the function that ties the UI to the weasel logic.
+  window.addEventListener("load", () => {
+    initializeWeaselUI();
+  });
+</script>
+</body>
+</html>

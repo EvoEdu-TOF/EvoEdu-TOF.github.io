@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applications interactives — evo-edu.org</title>
+<style>
+    :root {
+      --primary: #2c6fbb;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --border: #dee2e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #fff;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 0;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a { color: white; text-decoration: none; font-weight: bold; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    nav a { color: white; text-decoration: none; }
+    main { padding: 2rem 0; }
+    footer {
+      background-color: var(--light);
+      color: var(--gray);
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 { margin: 1.5rem 0 1rem; }
+    p { margin-bottom: 1rem; }
+    .card {
+      background: var(--light);
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .btn:hover { background-color: #1e5aa8; }
+    .topic { margin-bottom: 2.5rem; }
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="/">evo-edu.org</a>
+<nav>
+<ul>
+<li><a href="/">Accueil</a></li>
+<li><a href="/apps">Applications</a></li>
+<li><a href="/notebook">Carnet de laboratoire</a></li>
+<li><a href="/resources">Ressources</a></li>
+</ul>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<main class="container">
+<h1>Outils évolutifs et écologiques interactifs</h1>
+<p>Explorez des démonstrations pratiques illustrant les principes fondamentaux de l'évolution, de l'écologie et de la vie artificielle. Chaque outil comprend un guide pour l'enseignant et des liens vers les concepts fondamentaux dans le <a href="/notebook">Carnet de laboratoire sur l'évolution</a>.</p>
+<section class="topic">
+<h2>Génétique des populations et écologie</h2>
+<div class="cards-grid">
+<article class="card">
+<h3>Suivi des allèles : Simulateur de génétique des populations</h3>
+<p>Modélisez comment les fréquences alléliques changent en raison de la dérive, de la sélection, de la mutation et de la migration à travers plusieurs populations.</p>
+<a class="btn" href="/apps/allele-tracker">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>Modélisateur du cycle de vie : Croissance et déclin démographique</h3>
+<p>Construisez des modèles matriciels pour explorer les dynamiques démographiques, la conservation et les histoires de vie des espèces.</p>
+<a class="btn" href="/apps/life-cycle-modeler">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>Carte du flux génique : Dérive et barrières dans les paysages</h3>
+<p>Visualisez comment les barrières géographiques affectent la diversité génétique et la connectivité.</p>
+<a class="btn" href="/apps/gene-flow-mapper">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>ÉcoBalance : Cycles proie-prédateur</h3>
+<p>Simulez les rétroactions écologiques en utilisant les équations de Lotka-Volterra et explorez la stabilité.</p>
+<a class="btn" href="/apps/ecobalance">Lancer l'application</a>
+</article>
+</div>
+</section>
+<section class="topic">
+<h2>Calcul évolutionnaire et vie artificielle</h2>
+<div class="cards-grid">
+<article class="card">
+<h3>Laboratoire d'évolution numérique (Avida-ED)</h3>
+<p>Exécutez de véritables expériences évolutives avec des organismes numériques autoréplicatifs.</p>
+<a class="btn" href="/apps/digital-evolution-lab">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>Évoluteur de forme : Démonstration de sélection artificielle</h3>
+<p>Guidez l'évolution de formes complexes par l'élevage sélectif — inspiré des Biomorphes de Dawkins.</p>
+<a class="btn" href="/apps/shape-evolver">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>Optimiseur de route : Algorithme évolutionnaire</h3>
+<p>Observez l'évolution résoudre le problème du voyageur de commerce en optimisant les itinéraires entre villes.</p>
+<a class="btn" href="/apps/route-optimizer">Lancer l'application</a>
+</article>
+<article class="card">
+<h3>Constructeur de réseau : Conception évolutionnaire</h3>
+<p>Évolution de réseaux minimaux pour connecter des points — résolution du problème de l'arbre de Steiner par sélection.</p>
+<a class="btn" href="/apps/network-builder">Lancer l'application</a>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<p>© <span id="year">2024</span> evo-edu.org. Plateforme éducative à accès ouvert.</p>
+<p>
+<a href="https://github.com/evo-edu">GitHub</a> • 
+      <a href="mailto:admin@evo-edu.org">Contact</a> • 
+      <a href="/disclaimer">Mentions légales</a>
+</p>
+</div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

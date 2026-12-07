@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>EcoSpecies</title>
+<link href="./styles.css" rel="stylesheet"/>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="site-header-inner">
+<div class="site-brand">
+<p class="site-brand-mark">Archivo Abierto de Especies</p>
+<a class="site-brand-link" href="./index.html">Atlas EcoSpecies</a>
+<p class="site-brand-summary">Atlas de campo público para materiales históricos de historia de vida de especies.</p>
+</div>
+<nav aria-label="Primario" class="site-nav">
+<a href="./index.html">Atlas</a>
+<a href="./bibliography.html">Bibliografía</a>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<main class="page">
+<section class="hero">
+<p class="eyebrow">Referencia de Biodiversidad Abierta</p>
+<h1>Atlas EcoSpecies</h1>
+<p class="lede">
+          Un moderno sucesor del archivo heredado EcoSpecies, construido como un espacio de trabajo abierto de referencia en ecología y biodiversidad.
+        </p>
+<p class="hero-context">
+          Utilice EcoSpecies Atlas para perfiles de especies, evidencia de hábitat, lectura ecológica y exploración consciente de citas basada en el corpus heredado migrado.
+        </p>
+<div class="hero-stats">
+<div class="stat">
+<span id="species-count">0</span>
+<label>Especies cargadas</label>
+</div>
+<div class="stat">
+<span id="section-count">0</span>
+<label>Secciones analizadas</label>
+</div>
+</div>
+</section>
+<section class="workspace">
+<aside class="panel panel-list">
+<div class="panel-header">
+<h2>Especie</h2>
+<input id="search" placeholder="Buscar nombre común o científico" type="search"/>
+<button class="secondary-button hidden" id="contributor-create" type="button">Crear Borrador Nuevo</button>
+<div class="archive-filter-group hidden" id="archive-filter-group">
+<button class="archive-filter-button is-active" data-archive-filter="active" type="button">Activo</button>
+<button class="archive-filter-button" data-archive-filter="all" type="button">Todos</button>
+<button class="archive-filter-button" data-archive-filter="archived" type="button">Archivado</button>
+</div>
+</div>
+<div class="species-list" id="species-list"></div>
+</aside>
+<section class="panel panel-detail">
+<div class="empty-state" id="detail-empty">
+<h2>Seleccionar una especie</h2>
+<p>Navegue por el corpus heredado migrado y examine las secciones analizadas de los archivos originales SLH.</p>
+</div>
+<article class="detail hidden" id="detail">
+<header class="detail-header">
+<p class="detail-code" id="detail-code"></p>
+<div class="detail-title-row">
+<h2 id="detail-common-name"></h2>
+<span class="detail-badge hidden" id="detail-archive-badge">Archivado</span>
+</div>
+<p class="detail-scientific-name" id="detail-scientific-name"></p>
+<p class="detail-summary" id="detail-summary"></p>
+<p class="detail-archive-note hidden" id="detail-archive-note">
+                Este registro está archivado. Está oculto de los endpoints públicos pero sigue disponible para editores para auditoría y recuperación.
+              </p>
+</header>
+<div class="detail-sections" id="detail-sections"></div>
+<div class="workflow-panels">
+<section class="detail-section collapsible-panel collapsed hidden" data-label="Legacy Materials Under Review" id="legacy-panel">
+<div class="collapsible-header">
+<h3>Materiales Heredados en Revisión</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Legacy Materials Under Review" data-target="legacy-panel" type="button">
+                    Mostrar Materiales Heredados en Revisión
+                  </button>
+</div>
+<div class="collapsible-body">
+<p class="editor-status" id="legacy-source-meta"></p>
+<pre class="legacy-source" id="legacy-source-text"></pre>
+</div>
+</section>
+<section class="detail-section collapsible-panel collapsed" data-label="Access and Contribution" id="access-panel">
+<div class="collapsible-header">
+<h3>Acceso y Contribución</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Access and Contribution" data-target="access-panel" type="button">
+                    Mostrar Acceso y Contribución
+                  </button>
+</div>
+<div class="collapsible-body">
+<div class="auth-bar auth-panel-row">
+<input id="auth-token" placeholder="Token portador para acceso de editor" type="password"/>
+<button id="auth-save" type="button">Usar Token</button>
+<button class="secondary-button" id="auth-clear" type="button">Limpiar</button>
+<p class="auth-status" id="auth-status">Acceso público</p>
+</div>
+<div class="auth-bar contributor-signup auth-panel-row">
+<input id="contributor-email" placeholder="Correo electrónico para acceso de contribuyente" type="email"/>
+<label class="archive-toggle contributor-age-gate">
+<input id="contributor-age-gate" type="checkbox"/>
+<span>Confirmo que tengo al menos <span id="contributor-age-label">13</span> años de edad</span>
+</label>
+<button class="secondary-button" id="contributor-register" type="button">Convertirse en Contribuyente</button>
+<p class="auth-status" id="contributor-status"></p>
+</div>
+</div>
+</section>
+<section class="detail-section collapsible-panel editor-panel collapsed hidden" data-label="Editing Workflow" id="editor-panel">
+<div class="collapsible-header">
+<h3>Flujo de Trabajo de Edición</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Editing Workflow" data-target="editor-panel" type="button">
+                    Mostrar Flujo de Trabajo de Edición
+                  </button>
+</div>
+<div class="collapsible-body">
+<label class="editor-label" for="editor-publication-status">Estado de Publicación</label>
+<select id="editor-publication-status">
+<option value="draft">Borrador</option>
+<option value="review">Revisión</option>
+<option value="published">Publicado</option>
+</select>
+<label class="editor-label" for="editor-notes">Notas del Editor</label>
+<textarea id="editor-notes" placeholder="Internal editorial notes" rows="4"></textarea>
+<label class="archive-toggle">
+<input id="editor-is-archived" type="checkbox"/>
+<span>Archivar esta especie</span>
+</label>
+<div class="editor-actions">
+<button id="editor-save" type="button">Guardar Cambios Editoriales</button>
+<p class="editor-status" id="editor-status"></p>
+</div>
+</div>
+</section>
+<section class="detail-section collapsible-panel editor-panel collapsed hidden" data-label="Metadata and Document Workflow" id="document-panel">
+<div class="collapsible-header">
+<h3>Metadatos y Flujo de Trabajo de Documentos</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Metadata and Document Workflow" data-target="document-panel" type="button">
+                    Mostrar Metadatos y Flujo de Trabajo de Documentos
+                  </button>
+</div>
+<div class="collapsible-body">
+<div class="document-panel-header">
+<div>
+<p class="editor-status">
+                        Markdown es la fuente de verdad editable para la jerarquía. Los encabezados y la cabecera se validan al guardar.
+                      </p>
+</div>
+<div class="editor-actions">
+<button id="document-save" type="button">Guardar Documento</button>
+<p class="editor-status" id="document-status"></p>
+</div>
+</div>
+<label class="editor-label" for="document-markdown">Fuente Markdown</label>
+<textarea class="document-editor" id="document-markdown" rows="18" spellcheck="false"></textarea>
+<details class="document-preview-shell" open="">
+<summary>Vista Previa del Esquema</summary>
+<div class="document-preview" id="document-preview"></div>
+</details>
+</div>
+</section>
+<section class="detail-section collapsible-panel collapsed hidden" data-label="Review Workflow" id="citation-panel">
+<div class="collapsible-header">
+<h3>Flujo de Trabajo de Revisión</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Review Workflow" data-target="citation-panel" type="button">
+                    Mostrar Flujo de Trabajo de Revisión
+                  </button>
+</div>
+<div class="collapsible-body">
+<div class="document-panel-header">
+<div>
+<p class="editor-status" id="citation-status">
+                        Entradas de bibliografía extraídas y registros de BibTeX en borrador.
+                      </p>
+</div>
+<div class="editor-actions">
+<button class="secondary-button hidden" id="citation-backfill-species" type="button">Retroalimentar esta especie</button>
+<button class="secondary-button hidden" id="citation-enrich-all" type="button">Ejecutar Enriquecimiento para Todas las Citas</button>
+</div>
+</div>
+<div class="citation-list" id="citation-list"></div>
+</div>
+</section>
+<section class="detail-section collapsible-panel collapsed hidden" data-label="Audit History" id="audit-panel">
+<div class="collapsible-header">
+<h3>Historial de Auditoría</h3>
+<button aria-expanded="false" class="secondary-button collapsible-toggle" data-label="Audit History" data-target="audit-panel" type="button">
+                    Mostrar Historial de Auditoría
+                  </button>
+</div>
+<div class="collapsible-body">
+<div class="audit-list" id="audit-list"></div>
+</div>
+</section>
+</div>
+</article>
+</section>
+</section>
+<footer class="footer">
+<p>
+          El Atlas EcoSpecies preserva la atribución para el Dr. Peter Rubec, la Dra. Diane Blackwood, el Dr. Wesley R. Elsberry, el Instituto de Investigación de Pesca y Vida Silvestre de Florida y el SouthEast Atlantic Fisheries Management, cuyo contexto está documentado en los materiales del proyecto heredado.
+        </p>
+</footer>
+</main>
+<section aria-hidden="true" class="match-dialog-shell hidden" id="citation-match-dialog">
+<div class="match-dialog-backdrop"></div>
+<article aria-labelledby="citation-match-title" aria-modal="true" class="match-dialog-card" role="dialog">
+<div class="match-dialog-header">
+<div>
+<h2 id="citation-match-title">Revisión de Candidatos de Citación</h2>
+<p class="editor-status" id="citation-match-status">Compare la cita fuente analizada contra los metadatos candidatos.</p>
+</div>
+<button class="secondary-button" id="citation-match-close" type="button">Cerrar</button>
+</div>
+<div class="match-dialog-grid">
+<section class="detail-section">
+<h3>Metadatos de la fuente analizada</h3>
+<div class="match-seed" id="citation-match-seed"></div>
+</section>
+<section class="detail-section">
+<h3>Coincidencias candidatas</h3>
+<div class="match-candidates" id="citation-match-candidates"></div>
+</section>
+</div>
+</article>
+</section>
+<script defer="" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>EcoBalance-Anwendung - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script src="/apps/api/ecology/ecology.js"></script>
+<style>
+    .eco-app {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: start;
+    }
+    .eco-panel {
+      background: #fff;
+      border: 1px solid #d6deea;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .eco-panel h2,
+    .eco-panel h3,
+    .eco-panel p {
+      margin: 0;
+    }
+    .eco-panel p,
+    .eco-panel li {
+      line-height: 1.55;
+    }
+    .action-grid,
+    .status-grid,
+    .starter-grid,
+    .notes-grid,
+    .param-grid,
+    .table-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .app-button,
+    .app-upload-label,
+    .message-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #205a9e;
+      border-radius: 12px;
+      background: #205a9e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .app-button.secondary,
+    .app-upload-label.secondary,
+    .message-toggle {
+      background: #f6f9fc;
+      color: #1f2937;
+      border-color: #c5d1e0;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .status-card,
+    .starter-card,
+    .note-card,
+    .table-card {
+      background: #f6f9fc;
+      border: 1px solid #d6deea;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+    .status-card strong,
+    .starter-card strong,
+    .note-card strong,
+    .table-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .settings-form,
+    .message-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .param-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .param-row label {
+      font-weight: 700;
+      color: #243447;
+    }
+    .param-row input {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #c7d3e1;
+      border-radius: 10px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+    .plot-box {
+      min-height: 420px;
+      border: 1px solid #d6deea;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      padding: 1rem;
+    }
+    .plot-box svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .legend-prey {
+      background: #1d8f57;
+    }
+    .legend-predator {
+      background: #7c3aed;
+    }
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .inline-links a {
+      color: #205a9e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .message-item {
+      background: #fff;
+      border-left: 4px solid #205a9e;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+    @media (max-width: 1024px) {
+      .eco-app {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .action-grid,
+      .status-grid,
+      .starter-grid,
+      .notes-grid,
+      .param-grid,
+      .table-grid {
+        grid-template-columns: 1fr;
+      }
+      .plot-box {
+        min-height: 320px;
+      }
+      .plot-box svg {
+        height: 280px;
+      }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Ökologie</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Simulationen von Räuber-Beute-Beziehungen und ökologischen Rückkopplungen zur Untersuchung von Zyklen, Stabilität und Interventionen.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<section class="hero-card">
+<p class="eyebrow">Anwendung</p>
+<div class="hero-grid">
+<div>
+<h1>EcoBalance</h1>
+<p class="lede lede-strong">Verwenden Sie einen direkten, responsiven Arbeitsbereich für Räuber-Beute-Beziehungen, um ökologische Rückkopplungen, Oszillationen, Stabilität und Kollaps zu vergleichen, ohne die öffentliche evo-edu-Oberfläche zu verlassen.</p>
+<div class="hero-actions">
+<a class="button-link" href="/apps/ecobalance/study-guide.html">Lernleitfaden</a>
+<a class="button-link-secondary" href="/apps/ecobalance/teacher-guide.html">Lehrerleitfaden</a>
+<a class="button-link-secondary" href="/apps/ecobalance/about.html">Über uns und Provenienz</a>
+<a class="button-link-secondary" href="/apps/popdyn-predator-prey/pp-app.html" rel="noopener" target="_blank">Offener Legacy-Prototyp</a>
+</div>
+</div>
+<div class="stat-grid">
+<div class="stat-card">
+<strong>Erste Herausforderung</strong>
+<span>Führen Sie die Standards aus, erhöhen Sie dann die Tragfähigkeit und vergleichen Sie, wie sich die Höhe der Beute-Spitzen und die Verzögerung der Räuber ändern.</span>
+</div>
+<div class="stat-card">
+<strong>Wichtige Gewohnheit</strong>
+<span>Unterscheiden Sie sichtbare Zyklen von stabiler Balance. Ein sich wiederholendes Muster kann dennoch langfristige Fragilität verbergen.</span>
+</div>
+<div class="stat-card">
+<strong>Als Legacy gedachter Prototyp</strong>
+<span>Der frühere Räuber-Beute-Prototyp bleibt als Legacy-Routen verfügbar, während dieser direkte Arbeitsbereich den iframe-Arbeitsablauf ersetzt.</span>
+</div>
+</div>
+</div>
+</section>
+<div class="eco-app" id="ecobalance-app">
+<section class="eco-panel">
+<div>
+<p class="section-kicker">Simulation ausführen</p>
+<h2>Steuerungselemente, die Sie zuerst verwenden</h2>
+<p class="settings-note">Halten Sie die Aktionen Ausführen, Speichern, Exportieren und Importieren von den ökologischen Parametern getrennt, damit das erste nützliche Experiment klar bleibt.</p>
+</div>
+<div class="action-grid">
+<button class="app-button" id="runButton" type="button">Simulation ausführen</button>
+<button class="app-button secondary" id="resetButton" type="button">Standardeinstellungen zurücksetzen</button>
+<button class="app-button secondary" id="saveButton" type="button">Zusammenfassung als JSON speichern</button>
+<button class="app-button secondary" id="exportButton" type="button">Einstellungen exportieren</button>
+<label class="app-upload-label secondary" for="settingsImport">Einstellungen importieren</label>
+<input accept="application/json" class="visually-hidden" id="settingsImport" type="file"/>
+</div>
+<div>
+<p class="section-kicker">Aktueller Laufstatus</p>
+<div class="status-grid">
+<div class="status-card">
+<strong>Endgültige Beute</strong>
+<span id="statusPrey">0,0</span>
+</div>
+<div class="status-card">
+<strong>Endgültiger Räuber</strong>
+<span id="statusPredator">0,0</span>
+</div>
+<div class="status-card">
+<strong>Höchste Beute</strong>
+<span id="statusPeakPrey">0,0</span>
+</div>
+<div class="status-card">
+<strong>Höchster Räuber</strong>
+<span id="statusPeakPredator">0,0</span>
+</div>
+</div>
+</div>
+<div>
+<p class="section-kicker">Probieren Sie dies zuerst aus</p>
+<div class="starter-grid">
+<div class="starter-card">
+<strong>Schritt 1</strong>
+<span>Führen Sie den Standardfall aus und beobachten Sie, ob Beute und Räuber gemeinsam oder mit einer Verzögerung zyklisch sind.</span>
+</div>
+<div class="starter-card">
+<strong>Schritt 2</strong>
+<span>Erhöhen Sie die Tragfähigkeit und vergleichen Sie, wie hoch die Beute-Spitze wird, bevor die Räuber reagieren.</span>
+</div>
+<div class="starter-card">
+<strong>Schritt 3</strong>
+<span>Fragen Sie, ob das neue Muster stabiler, verzögerter oder anfälliger für Kollapse ist.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="eco-panel">
+<div>
+<p class="section-kicker">Hauptanzeige</p>
+<h2>Änderungen der Räuber-Beute-Beziehung über die Schritte hinweg</h2>
+<p class="settings-note">Die grüne Linie ist die Beute. Die lila Linie sind die Räuber. Vergleichen Sie Verzögerung, Oszillation und Kollapse nach der schrittweisen Änderung eines ökologischen Faktors.</p>
+</div>
+<div class="plot-box">
+<svg aria-label="EcoBalance-Diagramm" id="ecoChart" role="img" viewbox="0 0 760 360"></svg>
+</div>
+<div class="legend">
+<span class="legend-item"><span class="legend-swatch legend-prey"></span> Beute</span>
+<span class="legend-item"><span class="legend-swatch legend-predator"></span> Räuber</span>
+</div>
+<div class="notes-grid">
+<div class="note-card">
+<strong>Worauf zu achten ist</strong>
+<span>Räuber erreichen oft ihr Maximum nach der Beute, nicht zum gleichen Zeitpunkt. Diese Verzögerung ist Teil der Rückkopplungs-Geschichte.</span>
+</div>
+<div class="note-card">
+<strong>Mechanismen vergleichen</strong>
+<span>Ändern Sie einen ökologischen Faktor nach dem anderen, um die Auswirkungen der Tragfähigkeit von den der Prädation zu unterscheiden.</span>
+</div>
+<div class="note-card">
+<strong>Heft-Links</strong>
+<span class="inline-links">
+<a href="/notebook/concepts/adaptation.html">Anpassung</a>
+<a href="/notebook/concepts/common-descent.html">Gemeinsame Abstammung</a>
+</span>
+</div>
+</div>
+<div class="table-grid">
+<div class="table-card">
+<strong>Schritt-Schnappschüsse</strong>
+<div id="snapshotTable"></div>
+</div>
+<div class="table-card">
+<strong>Interpretationsaufforderung</strong>
+<p id="interpretationText">Führen Sie zuerst den Baseline-Fall aus und vergleichen Sie dann einen geänderten Parameter.</p>
+</div>
+</div>
+</section>
+<section class="eco-panel">
+<div>
+<p class="section-kicker">Einstellungen</p>
+<h2>Ökologische Parameter</h2>
+<p class="settings-note">Diese Werte steuern das Wachstum der Beute, den Tod der Räuber, den Prädationsdruck, die Konversion, die Tragfähigkeit und den Aussterbewert.</p>
+</div>
+<form class="settings-form" id="settingsForm">
+<div class="param-grid">
+<div class="param-row">
+<label for="initialPrey">Anfangsbeute</label>
+<input id="initialPrey" max="200" min="0" name="initialPrey" step="1" type="number" value="40"/>
+</div>
+<div class="param-row">
+<label for="initialPredator">Anfangsräuber</label>
+<input id="initialPredator" max="100" min="0" name="initialPredator" step="1" type="number" value="9"/>
+</div>
+<div class="param-row">
+<label for="preyBirth">Geburtrate der Beute</label>
+<input id="preyBirth" max="1" min="0" name="preyBirth" step="0.01" type="number" value="0.1"/>
+</div>
+<div class="param-row">
+<label for="predatorDeath">Sterberate der Räuber</label>
+<input id="predatorDeath" max="1" min="0" name="predatorDeath" step="0.01" type="number" value="0.1"/>
+</div>
+<div class="param-row">
+<label for="predationRate">Prädationsrate</label>
+<input id="predationRate" max="0.2" min="0" name="predationRate" step="0.001" type="number" value="0.01"/>
+</div>
+<div class="param-row">
+<label for="conversionRate">Konversionsrate</label>
+<input id="conversionRate" max="0.2" min="0" name="conversionRate" step="0.001" type="number" value="0.01"/>
+</div>
+<div class="param-row">
+<label for="carryingCapacity">Tragfähigkeit</label>
+<input id="carryingCapacity" max="300" min="1" name="carryingCapacity" step="1" type="number" value="100"/>
+</div>
+<div class="param-row">
+<label for="extinctionThreshold">Aussterbewert</label>
+<input id="extinctionThreshold" max="10" min="0" name="extinctionThreshold" step="0.1" type="number" value="1"/>
+</div>
+<div class="param-row">
+<label for="steps">Schritte</label>
+<input id="steps" max="120" min="1" name="steps" step="1" type="number" value="60"/>
+</div>
+</div>
+</form>
+<div>
+<button class="message-toggle" id="messageToggle" type="button">Nachrichten anzeigen</button>
+<div class="message-list" hidden="" id="messageList"></div>
+</div>
+</section>
+</div>
+<footer class="footer-card">
+<div>
+<h3>EcoBalance-Anwendung</h3>
+<p>Dieser direkte Arbeitsbereich verwendet nun die gemeinsame Ökologie-API statt eines Iframe-Wrapper, während der ältere Räuber-Beute-Prototyp als Legacy-Route verfügbar bleibt.</p>
+</div>
+<small>Aktualisiert am 16. Mai 2026</small>
+</footer>
+</div>
+<script>
+    (function () {
+      const defaults = {
+        initialPrey: 40,
+        initialPredator: 9,
+        preyBirth: 0.1,
+        predatorDeath: 0.1,
+        predationRate: 0.01,
+        conversionRate: 0.01,
+        carryingCapacity: 100,
+        extinctionThreshold: 1,
+        steps: 60,
+      };
+      const chart = document.getElementById('ecoChart');
+      const form = document.getElementById('settingsForm');
+      const messageList = document.getElementById('messageList');
+      const messageToggle = document.getElementById('messageToggle');
+      let messagesOpen = false;
+      let currentResult = null;
+
+      function getParams() {
+        return {
+          initialPrey: Number(form.initialPrey.value),
+          initialPredator: Number(form.initialPredator.value),
+          preyBirth: Number(form.preyBirth.value),
+          predatorDeath: Number(form.predatorDeath.value),
+          predationRate: Number(form.predationRate.value),
+          conversionRate: Number(form.conversionRate.value),
+          carryingCapacity: Number(form.carryingCapacity.value),
+          extinctionThreshold: Number(form.extinctionThreshold.value),
+          steps: Number(form.steps.value),
+        };
+      }
+
+      function setDefaults() {
+        Object.entries(defaults).forEach(([key, value]) => {
+          form[key].value = value;
+        });
+      }
+
+      function addMessage(text) {
+        const item = document.createElement('div');
+        item.className = 'message-item';
+        item.textContent = text;
+        messageList.prepend(item);
+      }
+
+      function setMessagesOpen(open) {
+        messagesOpen = open;
+        messageList.hidden = !open;
+        messageToggle.textContent = open ? 'Hide messages' : 'Show messages';
+      }
+
+      function pointsFor(history, field, width, height, xPad, yPad, maxValue) {
+        const maxStep = Math.max(...history.map((entry) => entry.step));
+        return history.map((entry) => {
+          const x = xPad + (maxStep === 0 ? 0 : (entry.step / maxStep) * (width - xPad * 2));
+          const y = height - yPad - ((entry[field] / maxValue) * (height - yPad * 2));
+          return `${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join(' ');
+      }
+
+      function drawChart(result) {
+        const history = result.history;
+        const width = 760;
+        const height = 360;
+        const xPad = 56;
+        const yPad = 32;
+        const maxValue = Math.max(
+          ...history.map((entry) => Math.max(entry.prey, entry.predator)),
+          1
+        );
+        const preyPoints = pointsFor(history, 'prey', width, height, xPad, yPad, maxValue);
+        const predatorPoints = pointsFor(history, 'predator', width, height, xPad, yPad, maxValue);
+        chart.innerHTML = `
+          <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>
+          <line x1="${xPad}" y1="${height - yPad}" x2="${width - xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <line x1="${xPad}" y1="${yPad}" x2="${xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <polyline fill="none" stroke="#1d8f57" stroke-width="4" points="${preyPoints}"></polyline>
+          <polyline fill="none" stroke="#7c3aed" stroke-width="4" points="${predatorPoints}"></polyline>
+          <text x="${xPad}" y="${yPad - 8}" fill="#475569" font-size="14">population size</text>
+          <text x="${width - xPad - 25}" y="${height - 8}" fill="#475569" font-size="14">step</text>
+        `;
+      }
+
+      function updateStatus(result) {
+        const preyValues = result.history.map((entry) => entry.prey);
+        const predatorValues = result.history.map((entry) => entry.predator);
+        document.getElementById('statusPrey').textContent = result.final.prey.toFixed(1);
+        document.getElementById('statusPredator').textContent = result.final.predator.toFixed(1);
+        document.getElementById('statusPeakPrey').textContent = Math.max(...preyValues).toFixed(1);
+        document.getElementById('statusPeakPredator').textContent = Math.max(...predatorValues).toFixed(1);
+
+        const checkpoints = [0, Math.floor(result.history.length / 2), result.history.length - 1]
+          .map((index) => result.history[index])
+          .filter(Boolean);
+        document.getElementById('snapshotTable').innerHTML = checkpoints.map((entry) => `
+          <p><strong>Step ${entry.step}</strong>: prey ${entry.prey.toFixed(1)}, predator ${entry.predator.toFixed(1)}</p>
+        `).join('');
+
+        const message = result.final.prey === 0 || result.final.predator === 0
+          ? 'At least one population reached collapse or local extinction in this run.'
+          : result.final.prey > result.params.carryingCapacity * 0.75 && result.final.predator < result.final.prey * 0.15
+            ? 'The system is showing strong prey advantage or weak predator response under these settings.'
+            : 'This run shows continuing ecological feedback. Compare another parameter change before calling it stable.';
+        document.getElementById('interpretationText').textContent = message;
+      }
+
+      function runSimulation() {
+        const api = window.evoEduApis && window.evoEduApis.ecology && window.evoEduApis.ecology.ecobalance;
+        if (!api) {
+          addMessage('Shared ecology API is not available on this page.');
+          setMessagesOpen(true);
+          return;
+        }
+        currentResult = api.runSimulation(getParams());
+        drawChart(currentResult);
+        updateStatus(currentResult);
+        addMessage(`Ran ${currentResult.params.steps} steps with carrying capacity ${currentResult.params.carryingCapacity} and predation rate ${currentResult.params.predationRate}.`);
+      }
+
+      function resetDefaults() {
+        setDefaults();
+        runSimulation();
+        addMessage('Restored default settings.');
+      }
+
+      function downloadBlob(filename, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('runButton').addEventListener('click', runSimulation);
+      document.getElementById('resetButton').addEventListener('click', resetDefaults);
+      document.getElementById('saveButton').addEventListener('click', function () {
+        if (!currentResult) {
+          runSimulation();
+        }
+        downloadBlob('ecobalance-summary.json', JSON.stringify(currentResult, null, 2), 'application/json');
+        addMessage('Saved current run summary as JSON.');
+      });
+      document.getElementById('exportButton').addEventListener('click', function () {
+        downloadBlob('ecobalance-settings.json', JSON.stringify(getParams(), null, 2), 'application/json');
+        addMessage('Exported current settings.');
+      });
+      document.getElementById('settingsImport').addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const imported = JSON.parse(reader.result);
+            Object.keys(defaults).forEach((key) => {
+              if (imported[key] !== undefined) {
+                form[key].value = imported[key];
+              }
+            });
+            runSimulation();
+            addMessage('Imported settings from JSON.');
+          } catch (error) {
+            addMessage('Could not import settings file.');
+            setMessagesOpen(true);
+          }
+        };
+        reader.readAsText(file);
+      });
+      messageToggle.addEventListener('click', function () {
+        setMessagesOpen(!messagesOpen);
+      });
+
+      setDefaults();
+      setMessagesOpen(false);
+      runSimulation();
+    })();
+  </script>
+</body>
+</html>

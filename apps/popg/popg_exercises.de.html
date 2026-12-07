@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>PopG Hilfe</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 16px;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.5em;
+    }
+    p {
+      margin-bottom: 1em;
+      line-height: 1.4;
+    }
+    .screenshot {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .screenshot img {
+      max-width: 90%;
+      border: 1px solid #ccc;
+      padding: 4px;
+      background: #f9f9f9;
+    }
+    .notes {
+      font-style: italic;
+      color: #555;
+      font-size: 0.9rem;
+      margin-bottom: 1em;
+    }
+    code {
+      background: #f2f2f2;
+      padding: 0 4px;
+      font-size: 0.95rem;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<h1>PopG: Ein-Locus, Zwei-Allel Populationsgenetik-Simulator</h1>
+<p>
+<strong>PopG</strong> ist eine klassische Populationsgenetik-App, die untersucht, 
+  wie Allelfrequenzen unter dem Einfluss von Mutation, 
+  Migration (Genfluss), Gendrift und Selektion in einer oder 
+  mehreren Populationen sich verschieben. Dieser Leitfaden bietet einen 
+  Überblick über die wichtigsten Funktionen und deren Verwendung.
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="PopG-Hauptbildschirm (Platzhalter)" src="popg_screenshot_overview.png"/>
+<p class="notes">Screenshot 1. Die Hauptoberfläche von PopG (Platzhalter).</p>
+</div>
+<hr/>
+<h2>1. Einstieg</h2>
+<p>
+  Nach dem Start von PopG sehen Sie Steuerelemente zur Angabe von:
+</p>
+<ul>
+<li><strong>Populationsgröße (N)</strong></li>
+<li><strong>Anzahl der Populationen</strong> (Deme) für Mehr-Deme-Simulationen</li>
+<li><strong>Mutationsraten</strong> (z. B. <em>A → a</em>, <em>a → A</em>)</li>
+<li><strong>Migrationsraten</strong> zwischen Populationen</li>
+<li><strong>Weitere Parameter</strong> wie initiale Allelfrequenz, Selektionskoeffizienten usw.</li>
+</ul>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="PopG-Parameter-Eingabebildschirm (Platzhalter)" src="popg_screenshot_params.png"/>
+<p class="notes">Screenshot 2. Beispiel für den Parameter-Eingabebildschirm (Platzhalter).</p>
+</div>
+<p>
+  Nachdem Sie diese Werte festgelegt haben, klicken Sie auf den entsprechenden 
+  Button (z. B. „Ausführen
+</p>
+<hr/>
+<h2>,</h2>
+<h3>Start Simulation</h3>
+<p>
+  ,<sub>), um zu beginnen. Das Programm schreitet Generation für Generation 
+  voran und aktualisiert die Allelfrequenzen in jeder Population.</sub> 2. Veranschaulichte Kernkonzepte<sub>2.1. Mutation</sub> Geben Sie Mutationsraten μ
+</p>
+<h3>A→a</h3>
+<p>
+  und μ
+</p>
+<h3>a→A</h3>
+<p>
+  an, um zu sehen, wie 
+  neue Allele im Laufe der Zeit entstehen. Niedrige Mutationsraten halten 
+  die Allelfrequenzen in der Regel nahe ihrem aktuellen Gleichgewicht, 
+  während höhere Raten neue Varianten schnell einführen können. 
+  <em>2.2. Migration (Genfluss)</em> Mehrere Populationen können in jeder Generation Allele austauschen. 
+  Eine höhere Migrationsrate bedeutet, dass die Populationen homogener 
+  werden, während sehr niedrige Migration es ihnen ermöglichen kann, 
+  zu divergieren.
+</p>
+<h3>2.3. Gendrift</h3>
+<p>
+  Wenn die Populationsgröße klein ist, kann zufällige Stichprobenziehung 
+  zu<sub>Drift</sub>in den Allelfrequenzen führen. Große Populationen 
+  zeigen aufgrund der Stichprobenvarianz weniger Schwankungen.<sub>2.4. Selektion</sub>Wenn ein Allel einen Fitnessvorteil verleiht, kann es im Laufe der Zeit 
+  an Häufigkeit zunehmen. PopG ermöglicht möglicherweise die Angabe relativer 
+  Fitnesswerte (z. B. W<sub>AA</sub>) 
+  um zu sehen, wie Selektion wirkt.
+</p>
+<hr/>
+<h2>3. Ergebnisse anzeigen</h2>
+<p>
+  Während die Simulation läuft, zeichnet PopG die <strong>Allelfrequenz von Allel A</strong> 
+  in jeder Population über die Zeit auf. Zusätzlich kann eine gestrichelte oder sekundäre 
+  Linie die <strong>"ideale" erwartete Reaktion</strong> aus 
+  theoretischen Gleichungen (z. B. einem deterministischen Modell) zur Vergleichung 
+  mit den tatsächlichen (stochastischen) Ergebnissen zeigen.
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="PopG-Ergebnisplot (Platzhalter)" src="popg_screenshot_plots.png"/>
+<p class="notes">Screenshot 3. Beispiel von Allelfrequenz-Plots über Generationen (Platzhalter).</p>
+</div>
+<p>
+  Beachten Sie, wie <em>Zufälligkeit</em> (Drift) reale Trajektorien 
+  davon abweichend machen kann, insbesondere in kleinen Populationen.
+</p>
+<hr/>
+<h2>4. Erweiterte Einstellungen &amp; Ausgabe</h2>
+<p>
+  Einige Versionen von PopG können erweiterte Kontrollen für Mutations-
+  Verzerrungen, benutzerdefinierte Fitnessfunktionen oder variable Migrations-
+  Matrizen enthalten. Suchen Sie nach einem Link oder einer Schaltfläche mit der Beschriftung "Erweitert" oder 
+  "Optionen anzeigen", um diese aufzurufen.
+</p>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="PopG-Erweiterte Einstellungen (Platzhalter)" src="popg_screenshot_advanced.png"/>
+<p class="notes">Screenshot 4. Erweiterte oder optionale Einstellungen von PopG (Platzhalter).</p>
+</div>
+<p>
+  Sie können typischerweise <strong>Daten exportieren</strong> (z. B. 
+  Allelfrequenzen generation für generation) als CSV- oder Textdatei, 
+  damit Schüler weitere Analysen durchführen können. 
+</p>
+<hr/>
+<h2>5. Ideen für den Unterricht und das Selbststudium</h2>
+<ul>
+<li><strong>Vergleich kleiner vs. großer Populationen</strong>:
+    Führen Sie denselben Szenario mit N=50 vs. N=1.000 durch, um zu sehen, wie die Drift-
+    Amplitude sich ändert.</li>
+<li><strong>Mutation-Selektions-Gleichgewicht</strong>:
+    Beobachten Sie, wie ein schädliches Allel eine niedrige Gleichgewichts-
+    Frequenz behält, wenn es durch Mutation kontinuierlich wieder eingeführt wird.</li>
+<li><strong>Dynamik mehrerer Populationen</strong>:
+    Demonstrieren Sie, wie Genfluss verschiedene Populationen homogenisieren kann, 
+    oder wie Isolation Differenzierung fördert.</li>
+<li><strong>Klimawandel-Perspektive</strong>:
+    Mit erweiterten Kontrollen können Sie eine sich verändernde Umwelt darstellen, 
+    die die relative Fitness bestimmter Genotypen verändert und so die reale 
+  Anpassung an wärmere oder variablere Klimata simuliert.</li>
+</ul>
+<hr/>
+<h2>6. Vorgeschlagene Verbesserungen</h2>
+<ul>
+<li><strong>Klimavariablen</strong>: 
+    Verknüpfen Sie "Fitness" oder "Selektionsdruck" mit einem Temperaturparameter,
+    der jede Generation verschiebt.</li>
+<li><strong>Predator-Prey- oder Host-Pathogen-Erweiterung</strong>: 
+    Fügen Sie eine zweite Art hinzu und verfolgen Sie, wie Interaktionen die Allel-
+    Frequenzen formen (fortgeschrittener Ansatz).</li>
+<li><strong>Optionen zur Datenvisualisierung</strong>: 
+    Lassen Sie Benutzer zwischen Liniendiagrammen, Balkendiagrammen oder numerischen
+    Tabellen der Frequenzen umschalten.</li>
+</ul>
+<hr/>
+<h2>7. Fehlerbehebung &amp; Tipps</h2>
+<ul>
+<li>Wenn Sie sehen <em>flache Linien</em> für alle Populationen, überprüfen Sie Ihre
+      Mutations- und Migrationsraten (wenn alles null ist, bleibt das System
+      möglicherweise im Anfangszustand).</li>
+<li>Stellen Sie sicher, dass Ihr <strong>JavaScript aktiviert ist</strong> und dass alle
+      erforderlichen Bibliotheken (Plotly, D3 usw.) korrekt geladen sind.</li>
+<li>Experimentieren Sie mit dem <strong>Seed</strong> oder dem Zufallszahlengenerator
+      (falls vorhanden), um zu sehen, wie verschiedene Durchläufe unterschiedliche
+      Ergebnisse liefern können.</li>
+</ul>
+<div class="screenshot">
+<!-- Placeholder: Insert an actual screenshot when available -->
+<img alt="PopG-Fehlermeldungen (Platzhalter)" src="popg_screenshot_errors.png"/>
+<p class="notes">Screenshot 5. Beispiel für Benutzerfehler oder Warnmeldungen (Platzhalter).</p>
+</div>
+<hr/>
+<h2>8. Weitere Ressourcen</h2>
+<ul>
+<li><a href="https://www.evo-ed.org/" target="_blank">Evo-Ed</a> – Zusätzliche Evolutionsbiologie-Lehrmodule.</li>
+<li><a href="https://avida-ed.msu.edu/" target="_blank">Avida-ED</a> – Digitale Evolutionsexperimente für den Unterricht.</li>
+<li><a href="https://pandasthumb.org/" target="_blank">Panda's Thumb</a> – Blog mit Diskussionen zur Evolutionsbiologie.</li>
+</ul>
+<hr/>
+<h2>9. Kontakt &amp; Danksagungen</h2>
+<p>
+  PopG wurde ursprünglich von &lt;Prof. Joe Felsenstein&gt; entwickelt und von
+  &lt;Wesley R. Elsberry&gt; nach JavaScript portiert.
+  Für weitere Informationen, Fehlerberichte oder Feature-Anfragen,
+  senden Sie eine E-Mail an &lt;welseber at gmail&gt; oder besuchen Sie 
+  <a href="https://evo-edu.org" target="_blank">evo-edu.org</a>.
+</p>
+<hr/>
+<h2>Haftungsausschluss</h2>
+<p>
+  Diese Seite wurde hauptsächlich durch das Anfordern des OpenAI
+  GPT o1-Modells erstellt. Bitte informieren Sie den Administrator der Website,
+    wenn Sie Fehler oder Ungenauigkeiten finden oder Features und
+    zusätzlichen Inhalt vorschlagen möchten.
+</p>
+<hr/>
+<h2>Bekannte Probleme</h2>
+<dl>
+<dt>Screenshots</dt>
+<dd>Oder deren Fehlen. Ein Work in Progress</dd>
+</dl>
+</body>
+</html>

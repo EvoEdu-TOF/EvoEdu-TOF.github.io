@@ -1,14 +1,20 @@
 {
-  "schema": "evo-edu.translation_queue.v1",
+  "glossary_version": "2026-12-03.4",
+  "glossary_sha256": "78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815",
+  "configured_glossary_version": "2026-12-03.4",
+  "configured_glossary_sha256": "78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815",
+  "glossary_sync_pending": false,
+  "schema": "evo-edu.translation_queue.v2",
+  "updated_at": "2026-12-07T22:41:31.077022+00:00",
   "default_language": "en",
   "languages": [
     {
       "code": "es",
-      "label": "Espa\u00f1ol"
+      "label": "Español"
     },
     {
       "code": "fr",
-      "label": "Fran\u00e7ais"
+      "label": "Français"
     },
     {
       "code": "de",
@@ -16,2867 +22,2572 @@
     },
     {
       "code": "pt",
-      "label": "Portugu\u00eas"
+      "label": "Português"
     }
   ],
   "summary": {
-    "total_pages": 259,
-    "missing_by_language": {
-      "es": 259,
-      "fr": 259,
-      "de": 259,
-      "pt": 259
+    "total_pages": 231,
+    "status_by_language": {
+      "es": {
+        "draft": 231
+      },
+      "fr": {
+        "draft": 231
+      },
+      "de": {
+        "draft": 231
+      },
+      "pt": {
+        "draft": 231
+      }
     }
   },
   "pages": [
     {
-      "route": "/apps/allele-tracker/about.html",
-      "source_path": "apps/allele-tracker/about.html",
-      "title": "Allele Tracker About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/app/",
-      "source_path": "apps/allele-tracker/app/index.html",
-      "title": "Allele Tracker Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/curriculum-alignment.html",
-      "source_path": "apps/allele-tracker/curriculum-alignment.html",
-      "title": "Allele Tracker Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/",
-      "source_path": "apps/allele-tracker/index.html",
-      "title": "Allele Tracker - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/standards.html",
-      "source_path": "apps/allele-tracker/standards.html",
-      "title": "Allele Tracker Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/study-guide.html",
-      "source_path": "apps/allele-tracker/study-guide.html",
-      "title": "Allele Tracker Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/allele-tracker/teacher-guide.html",
-      "source_path": "apps/allele-tracker/teacher-guide.html",
-      "title": "Allele Tracker Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/api/artificial-life/",
-      "source_path": "apps/api/artificial-life/index.html",
-      "title": "Artificial Life API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/api/ecology/",
-      "source_path": "apps/api/ecology/index.html",
-      "title": "Ecology API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/api/population-genetics/",
-      "source_path": "apps/api/population-genetics/index.html",
-      "title": "Population Genetics API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/about.html",
-      "source_path": "apps/climate-range-shifter/about.html",
-      "title": "Climate Range Shifter About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/app/",
-      "source_path": "apps/climate-range-shifter/app/index.html",
-      "title": "Climate Range Shifter Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/curriculum-alignment.html",
-      "source_path": "apps/climate-range-shifter/curriculum-alignment.html",
-      "title": "Climate Range Shifter Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/",
-      "source_path": "apps/climate-range-shifter/index.html",
-      "title": "Climate Range Shifter - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/standards.html",
-      "source_path": "apps/climate-range-shifter/standards.html",
-      "title": "Climate Range Shifter Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/study-guide.html",
-      "source_path": "apps/climate-range-shifter/study-guide.html",
-      "title": "Climate Range Shifter Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/climate-range-shifter/teacher-guide.html",
-      "source_path": "apps/climate-range-shifter/teacher-guide.html",
-      "title": "Climate Range Shifter Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/about.html",
-      "source_path": "apps/cumulative-selection-explorer/about.html",
-      "title": "Cumulative Selection Explorer About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/app/",
-      "source_path": "apps/cumulative-selection-explorer/app/index.html",
-      "title": "Cumulative Selection Explorer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/curriculum-alignment.html",
-      "source_path": "apps/cumulative-selection-explorer/curriculum-alignment.html",
-      "title": "Cumulative Selection Explorer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/",
-      "source_path": "apps/cumulative-selection-explorer/index.html",
-      "title": "Cumulative Selection Explorer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/standards.html",
-      "source_path": "apps/cumulative-selection-explorer/standards.html",
-      "title": "Cumulative Selection Explorer Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/study-guide.html",
-      "source_path": "apps/cumulative-selection-explorer/study-guide.html",
-      "title": "Cumulative Selection Explorer Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/cumulative-selection-explorer/teacher-guide.html",
-      "source_path": "apps/cumulative-selection-explorer/teacher-guide.html",
-      "title": "Cumulative Selection Explorer Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/about.html",
-      "source_path": "apps/digital-evolution-lab/about.html",
-      "title": "Digital Evolution Lab About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/app/",
-      "source_path": "apps/digital-evolution-lab/app/index.html",
-      "title": "Digital Evolution Lab Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/curriculum-alignment.html",
-      "source_path": "apps/digital-evolution-lab/curriculum-alignment.html",
-      "title": "Digital Evolution Lab Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/",
-      "source_path": "apps/digital-evolution-lab/index.html",
-      "title": "Digital Evolution Lab - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/standards.html",
-      "source_path": "apps/digital-evolution-lab/standards.html",
-      "title": "Digital Evolution Lab Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/study-guide.html",
-      "source_path": "apps/digital-evolution-lab/study-guide.html",
-      "title": "Digital Evolution Lab Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/digital-evolution-lab/teacher-guide.html",
-      "source_path": "apps/digital-evolution-lab/teacher-guide.html",
-      "title": "Digital Evolution Lab Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/about.html",
-      "source_path": "apps/ecobalance/about.html",
-      "title": "EcoBalance About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/app/",
-      "source_path": "apps/ecobalance/app/index.html",
-      "title": "EcoBalance Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/curriculum-alignment.html",
-      "source_path": "apps/ecobalance/curriculum-alignment.html",
-      "title": "EcoBalance Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/",
-      "source_path": "apps/ecobalance/index.html",
-      "title": "EcoBalance - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/standards.html",
-      "source_path": "apps/ecobalance/standards.html",
-      "title": "EcoBalance Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/study-guide.html",
-      "source_path": "apps/ecobalance/study-guide.html",
-      "title": "EcoBalance Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/ecobalance/teacher-guide.html",
-      "source_path": "apps/ecobalance/teacher-guide.html",
-      "title": "EcoBalance Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/about.html",
-      "source_path": "apps/evidence-cause-workbench/about.html",
-      "title": "About Evidence And Cause Workbench - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/app/",
-      "source_path": "apps/evidence-cause-workbench/app/index.html",
-      "title": "Evidence And Cause Workbench Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/curriculum-alignment.html",
-      "source_path": "apps/evidence-cause-workbench/curriculum-alignment.html",
-      "title": "Evidence And Cause Workbench Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/",
-      "source_path": "apps/evidence-cause-workbench/index.html",
-      "title": "Evidence And Cause Workbench - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/standards.html",
-      "source_path": "apps/evidence-cause-workbench/standards.html",
-      "title": "Evidence And Cause Workbench Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/study-guide.html",
-      "source_path": "apps/evidence-cause-workbench/study-guide.html",
-      "title": "Evidence And Cause Workbench Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/evidence-cause-workbench/teacher-guide.html",
-      "source_path": "apps/evidence-cause-workbench/teacher-guide.html",
-      "title": "Evidence And Cause Workbench Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/about.html",
-      "source_path": "apps/gene-flow-mapper/about.html",
-      "title": "Gene Flow Mapper About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/app/",
-      "source_path": "apps/gene-flow-mapper/app/index.html",
-      "title": "Gene Flow Mapper Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/curriculum-alignment.html",
-      "source_path": "apps/gene-flow-mapper/curriculum-alignment.html",
-      "title": "Gene Flow Mapper Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/",
-      "source_path": "apps/gene-flow-mapper/index.html",
-      "title": "Gene Flow Mapper - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/standards.html",
-      "source_path": "apps/gene-flow-mapper/standards.html",
-      "title": "Gene Flow Mapper Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/study-guide.html",
-      "source_path": "apps/gene-flow-mapper/study-guide.html",
-      "title": "Gene Flow Mapper Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/gene-flow-mapper/teacher-guide.html",
-      "source_path": "apps/gene-flow-mapper/teacher-guide.html",
-      "title": "Gene Flow Mapper Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/grid-world-survival/about.html",
-      "source_path": "apps/grid-world-survival/about.html",
-      "title": "Grid-World Survival About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/grid-world-survival/app/",
-      "source_path": "apps/grid-world-survival/app/index.html",
-      "title": "Grid-World Survival Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/grid-world-survival/curriculum-alignment.html",
-      "source_path": "apps/grid-world-survival/curriculum-alignment.html",
-      "title": "Grid-World Survival Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/grid-world-survival/",
-      "source_path": "apps/grid-world-survival/index.html",
-      "title": "Grid-World Survival - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/grid-world-survival/study-guide.html",
-      "source_path": "apps/grid-world-survival/study-guide.html",
-      "title": "Grid-World Survival Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/",
-      "source_path": "apps/index.html",
-      "title": "Platforms - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/about.html",
-      "source_path": "apps/life-cycle-modeler/about.html",
-      "title": "Life Cycle Modeler About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/app/",
-      "source_path": "apps/life-cycle-modeler/app/index.html",
-      "title": "Life Cycle Modeler Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/curriculum-alignment.html",
-      "source_path": "apps/life-cycle-modeler/curriculum-alignment.html",
-      "title": "Life Cycle Modeler Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/",
-      "source_path": "apps/life-cycle-modeler/index.html",
-      "title": "Life Cycle Modeler - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/standards.html",
-      "source_path": "apps/life-cycle-modeler/standards.html",
-      "title": "Life Cycle Modeler Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/study-guide.html",
-      "source_path": "apps/life-cycle-modeler/study-guide.html",
-      "title": "Life Cycle Modeler Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/life-cycle-modeler/teacher-guide.html",
-      "source_path": "apps/life-cycle-modeler/teacher-guide.html",
-      "title": "Life Cycle Modeler Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/literature-explorer/app/",
-      "source_path": "apps/literature-explorer/app/index.html",
-      "title": "Literature Explorer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/literature-explorer/curriculum-alignment.html",
-      "source_path": "apps/literature-explorer/curriculum-alignment.html",
-      "title": "Literature Explorer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/literature-explorer/",
-      "source_path": "apps/literature-explorer/index.html",
-      "title": "Literature Explorer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/literature-explorer/study-guide.html",
-      "source_path": "apps/literature-explorer/study-guide.html",
-      "title": "Literature Explorer Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/about.html",
-      "source_path": "apps/network-builder/about.html",
-      "title": "Network Builder About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/app/",
-      "source_path": "apps/network-builder/app/index.html",
-      "title": "Network Builder Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/curriculum-alignment.html",
-      "source_path": "apps/network-builder/curriculum-alignment.html",
-      "title": "Network Builder Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/",
-      "source_path": "apps/network-builder/index.html",
-      "title": "Network Builder - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/standards.html",
-      "source_path": "apps/network-builder/standards.html",
-      "title": "Network Builder Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/study-guide.html",
-      "source_path": "apps/network-builder/study-guide.html",
-      "title": "Network Builder Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/network-builder/teacher-guide.html",
-      "source_path": "apps/network-builder/teacher-guide.html",
-      "title": "Network Builder Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/about.html",
-      "source_path": "apps/route-optimizer/about.html",
-      "title": "Route Optimizer About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/app/",
-      "source_path": "apps/route-optimizer/app/index.html",
-      "title": "Route Optimizer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/curriculum-alignment.html",
-      "source_path": "apps/route-optimizer/curriculum-alignment.html",
-      "title": "Route Optimizer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/",
-      "source_path": "apps/route-optimizer/index.html",
-      "title": "Route Optimizer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/standards.html",
-      "source_path": "apps/route-optimizer/standards.html",
-      "title": "Route Optimizer Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/study-guide.html",
-      "source_path": "apps/route-optimizer/study-guide.html",
-      "title": "Route Optimizer Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/route-optimizer/teacher-guide.html",
-      "source_path": "apps/route-optimizer/teacher-guide.html",
-      "title": "Route Optimizer Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/about.html",
-      "source_path": "apps/shape-evolver/about.html",
-      "title": "Shape Evolver About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/app/",
-      "source_path": "apps/shape-evolver/app/index.html",
-      "title": "Shape Evolver Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/curriculum-alignment.html",
-      "source_path": "apps/shape-evolver/curriculum-alignment.html",
-      "title": "Shape Evolver Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/",
-      "source_path": "apps/shape-evolver/index.html",
-      "title": "Shape Evolver - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/standards.html",
-      "source_path": "apps/shape-evolver/standards.html",
-      "title": "Shape Evolver Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/study-guide.html",
-      "source_path": "apps/shape-evolver/study-guide.html",
-      "title": "Shape Evolver Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/apps/shape-evolver/teacher-guide.html",
-      "source_path": "apps/shape-evolver/teacher-guide.html",
-      "title": "Shape Evolver Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/avida-ed.html",
-      "source_path": "avida-ed.html",
-      "title": "Avida-ED at evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/about.html",
-      "title": "Allele Tracker About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/app/index.html",
-      "title": "Allele Tracker Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/curriculum-alignment.html",
-      "title": "Allele Tracker Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/index.html",
-      "title": "Allele Tracker - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/standards.html",
-      "title": "Allele Tracker Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/study-guide.html",
-      "title": "Allele Tracker Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/allele-tracker/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/allele-tracker/teacher-guide.html",
-      "title": "Allele Tracker Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/api/artificial-life/",
-      "source_path": "build/public-artifacts/evo-edu/apps/api/artificial-life/index.html",
-      "title": "Artificial Life API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/api/ecology/",
-      "source_path": "build/public-artifacts/evo-edu/apps/api/ecology/index.html",
-      "title": "Ecology API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/api/population-genetics/",
-      "source_path": "build/public-artifacts/evo-edu/apps/api/population-genetics/index.html",
-      "title": "Population Genetics API - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/about.html",
-      "title": "Climate Range Shifter About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/app/index.html",
-      "title": "Climate Range Shifter Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/curriculum-alignment.html",
-      "title": "Climate Range Shifter Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/index.html",
-      "title": "Climate Range Shifter - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/standards.html",
-      "title": "Climate Range Shifter Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/study-guide.html",
-      "title": "Climate Range Shifter Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/climate-range-shifter/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/climate-range-shifter/teacher-guide.html",
-      "title": "Climate Range Shifter Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/about.html",
-      "title": "Cumulative Selection Explorer About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/app/index.html",
-      "title": "Cumulative Selection Explorer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/curriculum-alignment.html",
-      "title": "Cumulative Selection Explorer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/index.html",
-      "title": "Cumulative Selection Explorer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/standards.html",
-      "title": "Cumulative Selection Explorer Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/study-guide.html",
-      "title": "Cumulative Selection Explorer Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/cumulative-selection-explorer/teacher-guide.html",
-      "title": "Cumulative Selection Explorer Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/about.html",
-      "title": "Digital Evolution Lab About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/app/index.html",
-      "title": "Digital Evolution Lab Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/curriculum-alignment.html",
-      "title": "Digital Evolution Lab Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/index.html",
-      "title": "Digital Evolution Lab - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/standards.html",
-      "title": "Digital Evolution Lab Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/study-guide.html",
-      "title": "Digital Evolution Lab Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/digital-evolution-lab/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/digital-evolution-lab/teacher-guide.html",
-      "title": "Digital Evolution Lab Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/about.html",
-      "title": "EcoBalance About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/app/index.html",
-      "title": "EcoBalance Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/curriculum-alignment.html",
-      "title": "EcoBalance Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/index.html",
-      "title": "EcoBalance - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/standards.html",
-      "title": "EcoBalance Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/study-guide.html",
-      "title": "EcoBalance Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/ecobalance/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/ecobalance/teacher-guide.html",
-      "title": "EcoBalance Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/about.html",
-      "title": "About Evidence And Cause Workbench - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/app/index.html",
-      "title": "Evidence And Cause Workbench Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/curriculum-alignment.html",
-      "title": "Evidence And Cause Workbench Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/index.html",
-      "title": "Evidence And Cause Workbench - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/standards.html",
-      "title": "Evidence And Cause Workbench Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/study-guide.html",
-      "title": "Evidence And Cause Workbench Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/evidence-cause-workbench/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/evidence-cause-workbench/teacher-guide.html",
-      "title": "Evidence And Cause Workbench Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/about.html",
-      "title": "Gene Flow Mapper About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/app/index.html",
-      "title": "Gene Flow Mapper Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/curriculum-alignment.html",
-      "title": "Gene Flow Mapper Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/index.html",
-      "title": "Gene Flow Mapper - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/standards.html",
-      "title": "Gene Flow Mapper Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/study-guide.html",
-      "title": "Gene Flow Mapper Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/gene-flow-mapper/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/gene-flow-mapper/teacher-guide.html",
-      "title": "Gene Flow Mapper Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/grid-world-survival/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/grid-world-survival/about.html",
-      "title": "Grid-World Survival About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/grid-world-survival/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/grid-world-survival/app/index.html",
-      "title": "Grid-World Survival Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/grid-world-survival/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/grid-world-survival/curriculum-alignment.html",
-      "title": "Grid-World Survival Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/grid-world-survival/",
-      "source_path": "build/public-artifacts/evo-edu/apps/grid-world-survival/index.html",
-      "title": "Grid-World Survival - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/grid-world-survival/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/grid-world-survival/study-guide.html",
-      "title": "Grid-World Survival Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/",
-      "source_path": "build/public-artifacts/evo-edu/apps/index.html",
-      "title": "Platforms - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/about.html",
-      "title": "Life Cycle Modeler About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/app/index.html",
-      "title": "Life Cycle Modeler Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/curriculum-alignment.html",
-      "title": "Life Cycle Modeler Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/index.html",
-      "title": "Life Cycle Modeler - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/standards.html",
-      "title": "Life Cycle Modeler Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/study-guide.html",
-      "title": "Life Cycle Modeler Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/life-cycle-modeler/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/life-cycle-modeler/teacher-guide.html",
-      "title": "Life Cycle Modeler Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/literature-explorer/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/literature-explorer/app/index.html",
-      "title": "Literature Explorer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/literature-explorer/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/literature-explorer/curriculum-alignment.html",
-      "title": "Literature Explorer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/literature-explorer/",
-      "source_path": "build/public-artifacts/evo-edu/apps/literature-explorer/index.html",
-      "title": "Literature Explorer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/literature-explorer/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/literature-explorer/study-guide.html",
-      "title": "Literature Explorer Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/about.html",
-      "title": "Network Builder About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/app/index.html",
-      "title": "Network Builder Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/curriculum-alignment.html",
-      "title": "Network Builder Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/index.html",
-      "title": "Network Builder - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/standards.html",
-      "title": "Network Builder Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/study-guide.html",
-      "title": "Network Builder Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/network-builder/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/network-builder/teacher-guide.html",
-      "title": "Network Builder Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/about.html",
-      "title": "Route Optimizer About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/app/index.html",
-      "title": "Route Optimizer Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/curriculum-alignment.html",
-      "title": "Route Optimizer Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/index.html",
-      "title": "Route Optimizer - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/standards.html",
-      "title": "Route Optimizer Standards and Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/study-guide.html",
-      "title": "Route Optimizer Learner Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/route-optimizer/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/route-optimizer/teacher-guide.html",
-      "title": "Route Optimizer Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/about.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/about.html",
-      "title": "Shape Evolver About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/app/",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/app/index.html",
-      "title": "Shape Evolver Application - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/curriculum-alignment.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/curriculum-alignment.html",
-      "title": "Shape Evolver Curriculum Alignment - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/index.html",
-      "title": "Shape Evolver - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/standards.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/standards.html",
-      "title": "Shape Evolver Standards - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/study-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/study-guide.html",
-      "title": "Shape Evolver Study Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/apps/shape-evolver/teacher-guide.html",
-      "source_path": "build/public-artifacts/evo-edu/apps/shape-evolver/teacher-guide.html",
-      "title": "Shape Evolver Teacher Guide - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/avida-ed.html",
-      "source_path": "build/public-artifacts/evo-edu/avida-ed.html",
-      "title": "Avida-ED at evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/about/",
-      "source_path": "build/public-artifacts/evo-edu/evo/about/index.html",
-      "title": "About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/curriculum/",
-      "source_path": "build/public-artifacts/evo-edu/evo/curriculum/index.html",
-      "title": "Curriculum - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/ngss/",
-      "source_path": "build/public-artifacts/evo-edu/evo/ngss/index.html",
-      "title": "NGSS Mapping - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/notebook/",
-      "source_path": "build/public-artifacts/evo-edu/evo/notebook/index.html",
-      "title": "Notebook On Evolution - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/ecology-response/handout.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/ecology-response/handout.html",
-      "title": "Ecology and Environmental Response Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/ecology-response/",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/ecology-response/index.html",
-      "title": "Ecology and Environmental Response Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/ecology-response/teacher-notes.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/ecology-response/teacher-notes.html",
-      "title": "Ecology and Environmental Response Teacher Notes - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/evidence-trail/",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/evidence-trail/index.html",
-      "title": "Evidence Trail Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/evidence-trail/study-log.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/evidence-trail/study-log.html",
-      "title": "Evidence Trail Study Log - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/population-change/handout.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/population-change/handout.html",
-      "title": "Population Change Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/population-change/",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/population-change/index.html",
-      "title": "Population Change Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/population-change/teacher-notes.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/population-change/teacher-notes.html",
-      "title": "Population Change Teacher Notes - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/visible-change/handout.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/visible-change/handout.html",
-      "title": "Visible Change Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/packs/visible-change/",
-      "source_path": "build/public-artifacts/evo-edu/evo/packs/visible-change/index.html",
-      "title": "Visible Change Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/pathways/high-school/",
-      "source_path": "build/public-artifacts/evo-edu/evo/pathways/high-school/index.html",
-      "title": "High School Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/pathways/",
-      "source_path": "build/public-artifacts/evo-edu/evo/pathways/index.html",
-      "title": "Pathways - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/pathways/middle-school/",
-      "source_path": "build/public-artifacts/evo-edu/evo/pathways/middle-school/index.html",
-      "title": "Middle School Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/pathways/self-learners/",
-      "source_path": "build/public-artifacts/evo-edu/evo/pathways/self-learners/index.html",
-      "title": "Self-Learner Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/roadmap.html",
-      "source_path": "build/public-artifacts/evo-edu/evo/roadmap.html",
-      "title": "evo-edu.org Roadmap",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/scholarly-fairness/",
-      "source_path": "build/public-artifacts/evo-edu/evo/scholarly-fairness/index.html",
-      "title": "Scholarly Fairness and Academic Integrity - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/evo/scientific-virtues/",
-      "source_path": "build/public-artifacts/evo-edu/evo/scientific-virtues/index.html",
-      "title": "Scientific Virtues - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/",
-      "source_path": "build/public-artifacts/evo-edu/index.html",
-      "title": "evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/beginner-route.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/beginner-route.html",
-      "title": "Notebook Beginner Route - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/adaptation.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/adaptation.html",
-      "title": "Adaptation - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/allele-frequency-change.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/allele-frequency-change.html",
-      "title": "Allele Frequency Change - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/common-descent.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/common-descent.html",
-      "title": "Common Descent - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/genetic-drift.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/genetic-drift.html",
-      "title": "Genetic Drift - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/hardy-weinberg-equilibrium.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/hardy-weinberg-equilibrium.html",
-      "title": "Hardy-Weinberg Equilibrium - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/index.html",
-      "title": "Notebook Concepts - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/mutation.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/mutation.html",
-      "title": "Mutation - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/natural-selection.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/natural-selection.html",
-      "title": "Natural Selection - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/population-thinking.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/population-thinking.html",
-      "title": "Population Thinking - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/concepts/speciation.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/concepts/speciation.html",
-      "title": "Speciation - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/",
-      "source_path": "build/public-artifacts/evo-edu/notebook/index.html",
-      "title": "Notebook On Evolution - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/learning-paths/",
-      "source_path": "build/public-artifacts/evo-edu/notebook/learning-paths/index.html",
-      "title": "Notebook Learning Paths - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/overview.html",
-      "source_path": "build/public-artifacts/evo-edu/notebook/overview.html",
-      "title": "Notebook Overview - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/notebook/source-trails/",
-      "source_path": "build/public-artifacts/evo-edu/notebook/source-trails/index.html",
-      "title": "Notebook Source Trails - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/roadmap.html",
-      "source_path": "build/public-artifacts/evo-edu/roadmap.html",
-      "title": "evo-edu.org Roadmap",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/build/public-artifacts/evo-edu/translation-status/",
-      "source_path": "build/public-artifacts/evo-edu/translation-status/index.html",
-      "title": "Translation Queue - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/about/",
-      "source_path": "evo/about/index.html",
-      "title": "About - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/curriculum/",
-      "source_path": "evo/curriculum/index.html",
-      "title": "Curriculum - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/ngss/",
-      "source_path": "evo/ngss/index.html",
-      "title": "NGSS Mapping - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/notebook/",
-      "source_path": "evo/notebook/index.html",
-      "title": "Notebook On Evolution - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/ecology-response/handout.html",
-      "source_path": "evo/packs/ecology-response/handout.html",
-      "title": "Ecology and Environmental Response Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/ecology-response/",
-      "source_path": "evo/packs/ecology-response/index.html",
-      "title": "Ecology and Environmental Response Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/ecology-response/teacher-notes.html",
-      "source_path": "evo/packs/ecology-response/teacher-notes.html",
-      "title": "Ecology and Environmental Response Teacher Notes - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/evidence-trail/",
-      "source_path": "evo/packs/evidence-trail/index.html",
-      "title": "Evidence Trail Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/evidence-trail/study-log.html",
-      "source_path": "evo/packs/evidence-trail/study-log.html",
-      "title": "Evidence Trail Study Log - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/population-change/handout.html",
-      "source_path": "evo/packs/population-change/handout.html",
-      "title": "Population Change Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/population-change/",
-      "source_path": "evo/packs/population-change/index.html",
-      "title": "Population Change Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/population-change/teacher-notes.html",
-      "source_path": "evo/packs/population-change/teacher-notes.html",
-      "title": "Population Change Teacher Notes - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/visible-change/handout.html",
-      "source_path": "evo/packs/visible-change/handout.html",
-      "title": "Visible Change Student Handout - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/packs/visible-change/",
-      "source_path": "evo/packs/visible-change/index.html",
-      "title": "Visible Change Pack - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/pathways/high-school/",
-      "source_path": "evo/pathways/high-school/index.html",
-      "title": "High School Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/pathways/",
-      "source_path": "evo/pathways/index.html",
-      "title": "Pathways - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/pathways/middle-school/",
-      "source_path": "evo/pathways/middle-school/index.html",
-      "title": "Middle School Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/pathways/self-learners/",
-      "source_path": "evo/pathways/self-learners/index.html",
-      "title": "Self-Learner Pathway - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/roadmap.html",
-      "source_path": "evo/roadmap.html",
-      "title": "evo-edu.org Roadmap",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/scholarly-fairness/",
-      "source_path": "evo/scholarly-fairness/index.html",
-      "title": "Scholarly Fairness and Academic Integrity - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/evo/scientific-virtues/",
-      "source_path": "evo/scientific-virtues/index.html",
-      "title": "Scientific Virtues - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/",
       "source_path": "index.html",
+      "route": "/",
+      "title": "Evolution and ecology learning | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "2017/03/30/announcing-2017-active-lens-workshops/index.html",
+      "route": "/2017/03/30/announcing-2017-active-lens-workshops/",
+      "title": "Announcing 2017 Active LENS Workshops",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "2017/03/avida-ed-application.html",
+      "route": "/2017/03/avida-ed-application.html",
+      "title": "Avida-ED Application",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "about-us/index.html",
+      "route": "/about-us/",
+      "title": "About Us",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "active-lens-train-the-trainers-workshop-2020-edition/index.html",
+      "route": "/active-lens-train-the-trainers-workshop-2020-edition/",
+      "title": "Active LENS Train-the-trainers Workshop, 2020 Edition",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/aed-exercises.html",
+      "route": "/apps/aed/aed-exercises.html",
+      "title": "Avida-ED Exercises | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/aed-experiments.html",
+      "route": "/apps/aed/aed-experiments.html",
+      "title": "Avida-ED: Inquiry & Experimental Design | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/aed-landing.html",
+      "route": "/apps/aed/aed-landing.html",
+      "title": "Avida-ED Applications | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/aed-research.html",
+      "route": "/apps/aed/aed-research.html",
+      "title": "Research with Avida & Avida-ED | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/aedss.html",
+      "route": "/apps/aed/aedss.html",
+      "title": "Avida-ED Standards Alignment | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/aed/index.html",
+      "route": "/apps/aed/",
+      "title": "Avida-ED Applications | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/about.html",
+      "route": "/apps/allele-tracker/about.html",
+      "title": "Allele Tracker About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/app/index.html",
+      "route": "/apps/allele-tracker/app/",
+      "title": "Allele Tracker Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/curriculum-alignment.html",
+      "route": "/apps/allele-tracker/curriculum-alignment.html",
+      "title": "Allele Tracker Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/index.html",
+      "route": "/apps/allele-tracker/",
+      "title": "Allele Tracker - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/pre-reading.html",
+      "route": "/apps/allele-tracker/pre-reading.html",
+      "title": "Pre-Reading: Core Mechanisms — evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/standards.html",
+      "route": "/apps/allele-tracker/standards.html",
+      "title": "Allele Tracker Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/study-guide.html",
+      "route": "/apps/allele-tracker/study-guide.html",
+      "title": "Allele Tracker Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/allele-tracker/teacher-guide.html",
+      "route": "/apps/allele-tracker/teacher-guide.html",
+      "title": "Allele Tracker Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/api/artificial-life/index.html",
+      "route": "/apps/api/artificial-life/",
+      "title": "Artificial Life API - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/api/ecology/index.html",
+      "route": "/apps/api/ecology/",
+      "title": "Ecology API - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/api/population-genetics/index.html",
+      "route": "/apps/api/population-genetics/",
+      "title": "Population Genetics API - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/apps-index-20251014.html",
+      "route": "/apps/apps-index-20251014.html",
+      "title": "Interactive Apps — evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/avida-ed/index.html",
+      "route": "/apps/avida-ed/",
+      "title": "Avida-ED — evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/biomorphs/app.html",
+      "route": "/apps/biomorphs/app.html",
+      "title": "Biomorphs | Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/biomorphs/guide.html",
+      "route": "/apps/biomorphs/guide.html",
+      "title": "Biomorphs Guide | Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/biomorphs/index.html",
+      "route": "/apps/biomorphs/",
+      "title": "Biomorphs Overview | Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/biomorphs/standards.html",
+      "route": "/apps/biomorphs/standards.html",
+      "title": "Biomorphs Standards | Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/about.html",
+      "route": "/apps/climate-range-shifter/about.html",
+      "title": "Climate Range Shifter About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/alignment.html",
+      "route": "/apps/climate-range-shifter/alignment.html",
+      "title": "Curriculum Alignment - Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/app/index.html",
+      "route": "/apps/climate-range-shifter/app/",
+      "title": "Climate Range Shifter Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/curriculum-alignment.html",
+      "route": "/apps/climate-range-shifter/curriculum-alignment.html",
+      "title": "Climate Range Shifter Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/index.html",
+      "route": "/apps/climate-range-shifter/",
+      "title": "Climate Range Shifter - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/instructions.html",
+      "route": "/apps/climate-range-shifter/instructions.html",
+      "title": "Instructions - Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/launch.html",
+      "route": "/apps/climate-range-shifter/launch.html",
+      "title": "Climate Range Shifter - Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/standards.html",
+      "route": "/apps/climate-range-shifter/standards.html",
+      "title": "Climate Range Shifter Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/study-guide.html",
+      "route": "/apps/climate-range-shifter/study-guide.html",
+      "title": "Climate Range Shifter Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/teacher-guide.html",
+      "route": "/apps/climate-range-shifter/teacher-guide.html",
+      "title": "Climate Range Shifter Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/climate-range-shifter/webapp.html",
+      "route": "/apps/climate-range-shifter/webapp.html",
+      "title": "Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cma/jsmendel.html",
+      "route": "/apps/cma/jsmendel.html",
+      "title": "Mendel.js with Navbar",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cma/mendel102.html",
+      "route": "/apps/cma/mendel102.html",
+      "title": "Mendel.js with Navbar (PopG-Style)",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cma/mendel103.html",
+      "route": "/apps/cma/mendel103.html",
+      "title": "Mendel.js with Navbar (Multi-Locus PopG)",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/crs/alignment.html",
+      "route": "/apps/crs/alignment.html",
+      "title": "Curriculum Alignment - Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/crs/instructions.html",
+      "route": "/apps/crs/instructions.html",
+      "title": "Instructions - Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/crs/launch.html",
+      "route": "/apps/crs/launch.html",
+      "title": "Climate Range Shifter - Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/crs/webapp.html",
+      "route": "/apps/crs/webapp.html",
+      "title": "Climate Range Shifter",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/about.html",
+      "route": "/apps/cumulative-selection-explorer/about.html",
+      "title": "Cumulative Selection Explorer About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/app/index.html",
+      "route": "/apps/cumulative-selection-explorer/app/",
+      "title": "Cumulative Selection Explorer Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/curriculum-alignment.html",
+      "route": "/apps/cumulative-selection-explorer/curriculum-alignment.html",
+      "title": "Cumulative Selection Explorer Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/index.html",
+      "route": "/apps/cumulative-selection-explorer/",
+      "title": "Cumulative Selection Explorer - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/standards.html",
+      "route": "/apps/cumulative-selection-explorer/standards.html",
+      "title": "Cumulative Selection Explorer Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/study-guide.html",
+      "route": "/apps/cumulative-selection-explorer/study-guide.html",
+      "title": "Cumulative Selection Explorer Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/cumulative-selection-explorer/teacher-guide.html",
+      "route": "/apps/cumulative-selection-explorer/teacher-guide.html",
+      "title": "Cumulative Selection Explorer Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/about.html",
+      "route": "/apps/digital-evolution-lab/about.html",
+      "title": "Digital Evolution Lab About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/app/index.html",
+      "route": "/apps/digital-evolution-lab/app/",
+      "title": "Digital Evolution Lab Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/curriculum-alignment.html",
+      "route": "/apps/digital-evolution-lab/curriculum-alignment.html",
+      "title": "Digital Evolution Lab Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/index.html",
+      "route": "/apps/digital-evolution-lab/",
+      "title": "Digital Evolution Lab - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/standards.html",
+      "route": "/apps/digital-evolution-lab/standards.html",
+      "title": "Digital Evolution Lab Standards and Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/study-guide.html",
+      "route": "/apps/digital-evolution-lab/study-guide.html",
+      "title": "Digital Evolution Lab Learner Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/digital-evolution-lab/teacher-guide.html",
+      "route": "/apps/digital-evolution-lab/teacher-guide.html",
+      "title": "Digital Evolution Lab Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/about.html",
+      "route": "/apps/ecobalance/about.html",
+      "title": "EcoBalance About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/app/index.html",
+      "route": "/apps/ecobalance/app/",
+      "title": "EcoBalance Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/curriculum-alignment.html",
+      "route": "/apps/ecobalance/curriculum-alignment.html",
+      "title": "EcoBalance Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/index.html",
+      "route": "/apps/ecobalance/",
+      "title": "EcoBalance - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/standards.html",
+      "route": "/apps/ecobalance/standards.html",
+      "title": "EcoBalance Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/study-guide.html",
+      "route": "/apps/ecobalance/study-guide.html",
+      "title": "EcoBalance Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecobalance/teacher-guide.html",
+      "route": "/apps/ecobalance/teacher-guide.html",
+      "title": "EcoBalance Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecospecies/bibliography.html",
+      "route": "/apps/ecospecies/bibliography.html",
+      "title": "EcoSpecies Bibliography",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/ecospecies/index.html",
+      "route": "/apps/ecospecies/",
+      "title": "EcoSpecies",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/about.html",
+      "route": "/apps/evidence-cause-workbench/about.html",
+      "title": "About Evidence And Cause Workbench - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/app/index.html",
+      "route": "/apps/evidence-cause-workbench/app/",
+      "title": "Evidence And Cause Workbench Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/curriculum-alignment.html",
+      "route": "/apps/evidence-cause-workbench/curriculum-alignment.html",
+      "title": "Evidence And Cause Workbench Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/index.html",
+      "route": "/apps/evidence-cause-workbench/",
+      "title": "Evidence And Cause Workbench - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/standards.html",
+      "route": "/apps/evidence-cause-workbench/standards.html",
+      "title": "Evidence And Cause Workbench Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/study-guide.html",
+      "route": "/apps/evidence-cause-workbench/study-guide.html",
+      "title": "Evidence And Cause Workbench Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/evidence-cause-workbench/teacher-guide.html",
+      "route": "/apps/evidence-cause-workbench/teacher-guide.html",
+      "title": "Evidence And Cause Workbench Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/about.html",
+      "route": "/apps/gene-flow-mapper/about.html",
+      "title": "Gene Flow Mapper About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/app/index.html",
+      "route": "/apps/gene-flow-mapper/app/",
+      "title": "Gene Flow Mapper Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/curriculum-alignment.html",
+      "route": "/apps/gene-flow-mapper/curriculum-alignment.html",
+      "title": "Gene Flow Mapper Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/index.html",
+      "route": "/apps/gene-flow-mapper/",
+      "title": "Gene Flow Mapper - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/standards.html",
+      "route": "/apps/gene-flow-mapper/standards.html",
+      "title": "Gene Flow Mapper Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/study-guide.html",
+      "route": "/apps/gene-flow-mapper/study-guide.html",
+      "title": "Gene Flow Mapper Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gene-flow-mapper/teacher-guide.html",
+      "route": "/apps/gene-flow-mapper/teacher-guide.html",
+      "title": "Gene Flow Mapper Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/grid-world-survival/about.html",
+      "route": "/apps/grid-world-survival/about.html",
+      "title": "Grid-World Survival About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/grid-world-survival/app/index.html",
+      "route": "/apps/grid-world-survival/app/",
+      "title": "Grid-World Survival Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/grid-world-survival/curriculum-alignment.html",
+      "route": "/apps/grid-world-survival/curriculum-alignment.html",
+      "title": "Grid-World Survival Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/grid-world-survival/index.html",
+      "route": "/apps/grid-world-survival/",
+      "title": "Grid-World Survival - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/grid-world-survival/study-guide.html",
+      "route": "/apps/grid-world-survival/study-guide.html",
+      "title": "Grid-World Survival Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/gw/index.html",
+      "route": "/apps/gw/",
+      "title": "Survival in Grid-World",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/index.html",
+      "route": "/apps/",
+      "title": "Platforms - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/index.html",
+      "route": "/apps/landgen/",
+      "title": "Landscape Genetics Simulator | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgen_sa.html",
+      "route": "/apps/landgen/landgen_sa.html",
+      "title": "landgen_sa",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgen_tg.html",
+      "route": "/apps/landgen/landgen_tg.html",
+      "title": "landgen_tg",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgenapp.html",
+      "route": "/apps/landgen/landgenapp.html",
+      "title": "Landscape Genetics Simulator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgenapp101.html",
+      "route": "/apps/landgen/landgenapp101.html",
+      "title": "Landscape Genetics Simulator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgenapp102.html",
+      "route": "/apps/landgen/landgenapp102.html",
+      "title": "Landscape Genetics Simulator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgenapp103.html",
+      "route": "/apps/landgen/landgenapp103.html",
+      "title": "Landscape Genetics Simulator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/landgen/landgenapp104.html",
+      "route": "/apps/landgen/landgenapp104.html",
+      "title": "Landscape Genetics Simulator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/about.html",
+      "route": "/apps/life-cycle-modeler/about.html",
+      "title": "Life Cycle Modeler About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/app/index.html",
+      "route": "/apps/life-cycle-modeler/app/",
+      "title": "Life Cycle Modeler Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/curriculum-alignment.html",
+      "route": "/apps/life-cycle-modeler/curriculum-alignment.html",
+      "title": "Life Cycle Modeler Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/index.html",
+      "route": "/apps/life-cycle-modeler/",
+      "title": "Life Cycle Modeler - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/standards.html",
+      "route": "/apps/life-cycle-modeler/standards.html",
+      "title": "Life Cycle Modeler Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/study-guide.html",
+      "route": "/apps/life-cycle-modeler/study-guide.html",
+      "title": "Life Cycle Modeler Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/life-cycle-modeler/teacher-guide.html",
+      "route": "/apps/life-cycle-modeler/teacher-guide.html",
+      "title": "Life Cycle Modeler Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/literature-explorer/app/index.html",
+      "route": "/apps/literature-explorer/app/",
+      "title": "Literature Explorer Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/literature-explorer/curriculum-alignment.html",
+      "route": "/apps/literature-explorer/curriculum-alignment.html",
+      "title": "Literature Explorer Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/literature-explorer/index.html",
+      "route": "/apps/literature-explorer/",
+      "title": "Literature Explorer - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/literature-explorer/study-guide.html",
+      "route": "/apps/literature-explorer/study-guide.html",
+      "title": "Literature Explorer Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/llm_learning/index.html",
+      "route": "/apps/llm_learning/",
+      "title": "index",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/about.html",
+      "route": "/apps/network-builder/about.html",
+      "title": "Network Builder About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/app/index.html",
+      "route": "/apps/network-builder/app/",
+      "title": "Network Builder Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/curriculum-alignment.html",
+      "route": "/apps/network-builder/curriculum-alignment.html",
+      "title": "Network Builder Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/index.html",
+      "route": "/apps/network-builder/",
+      "title": "Network Builder - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/standards.html",
+      "route": "/apps/network-builder/standards.html",
+      "title": "Network Builder Standards and Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/study-guide.html",
+      "route": "/apps/network-builder/study-guide.html",
+      "title": "Network Builder Learner Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/network-builder/teacher-guide.html",
+      "route": "/apps/network-builder/teacher-guide.html",
+      "title": "Network Builder Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/index.html",
+      "route": "/apps/popdyn-predator-prey/",
+      "title": "Predator–Prey Simulation | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/merged.html",
+      "route": "/apps/popdyn-predator-prey/merged.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app.html",
+      "route": "/apps/popdyn-predator-prey/pp-app.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app101.html",
+      "route": "/apps/popdyn-predator-prey/pp-app101.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app102.html",
+      "route": "/apps/popdyn-predator-prey/pp-app102.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app103.html",
+      "route": "/apps/popdyn-predator-prey/pp-app103.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app104.html",
+      "route": "/apps/popdyn-predator-prey/pp-app104.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app105.html",
+      "route": "/apps/popdyn-predator-prey/pp-app105.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app106.html",
+      "route": "/apps/popdyn-predator-prey/pp-app106.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-app107.html",
+      "route": "/apps/popdyn-predator-prey/pp-app107.html",
+      "title": "Predator–Prey Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-sa.html",
+      "route": "/apps/popdyn-predator-prey/pp-sa.html",
+      "title": "pp-sa",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn-predator-prey/pp-tg.html",
+      "route": "/apps/popdyn-predator-prey/pp-tg.html",
+      "title": "pp-tg",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn1.html",
+      "route": "/apps/popdyn/popdyn1.html",
+      "title": "Population Dynamics Web App",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn2-test.html",
+      "route": "/apps/popdyn/popdyn2-test.html",
+      "title": "Age/Stage Matrix Population Dynamics",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn2.html",
+      "route": "/apps/popdyn/popdyn2.html",
+      "title": "Population Dynamics | Evo-Edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn3.html",
+      "route": "/apps/popdyn/popdyn3.html",
+      "title": "Age/Stage Matrix Population Dynamics",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn_ia.html",
+      "route": "/apps/popdyn/popdyn_ia.html",
+      "title": "Population Dynamics: Age/Stage Class Setup",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn/popdyn_k12_alignment.html",
+      "route": "/apps/popdyn/popdyn_k12_alignment.html",
+      "title": "Population Dynamics Web App & K-12 Standards",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popdyn3.html",
+      "route": "/apps/popdyn3.html",
+      "title": "Age/Stage Matrix Population Dynamics",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popg/index.html",
+      "route": "/apps/popg/",
+      "title": "evo-edu.org – Legacy PopG Archive",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popg/jspopg.html",
+      "route": "/apps/popg/jspopg.html",
+      "title": "Allele Tracker",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popg/popg_exercises.html",
+      "route": "/apps/popg/popg_exercises.html",
+      "title": "PopG Help",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/popg/popgss.html",
+      "route": "/apps/popg/popgss.html",
+      "title": "PopG and K–12 Standards Alignment",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/redirect.html",
+      "route": "/apps/redirect.html",
+      "title": "Redirecting to evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/about.html",
+      "route": "/apps/route-optimizer/about.html",
+      "title": "Route Optimizer About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/app/index.html",
+      "route": "/apps/route-optimizer/app/",
+      "title": "Route Optimizer Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/curriculum-alignment.html",
+      "route": "/apps/route-optimizer/curriculum-alignment.html",
+      "title": "Route Optimizer Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/index.html",
+      "route": "/apps/route-optimizer/",
+      "title": "Route Optimizer - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/standards.html",
+      "route": "/apps/route-optimizer/standards.html",
+      "title": "Route Optimizer Standards and Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/study-guide.html",
+      "route": "/apps/route-optimizer/study-guide.html",
+      "title": "Route Optimizer Learner Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/route-optimizer/teacher-guide.html",
+      "route": "/apps/route-optimizer/teacher-guide.html",
+      "title": "Route Optimizer Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/screenshot.html",
+      "route": "/apps/screenshot.html",
+      "title": "Custom Right-Click Screenshot",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/screenshot_function.html",
+      "route": "/apps/screenshot_function.html",
+      "title": "Screenshot Example",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/about.html",
+      "route": "/apps/shape-evolver/about.html",
+      "title": "Shape Evolver About - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/app/index.html",
+      "route": "/apps/shape-evolver/app/",
+      "title": "Shape Evolver Application - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/curriculum-alignment.html",
+      "route": "/apps/shape-evolver/curriculum-alignment.html",
+      "title": "Shape Evolver Curriculum Alignment - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/index.html",
+      "route": "/apps/shape-evolver/",
+      "title": "Shape Evolver - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/standards.html",
+      "route": "/apps/shape-evolver/standards.html",
+      "title": "Shape Evolver Standards - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/study-guide.html",
+      "route": "/apps/shape-evolver/study-guide.html",
+      "title": "Shape Evolver Study Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/shape-evolver/teacher-guide.html",
+      "route": "/apps/shape-evolver/teacher-guide.html",
+      "title": "Shape Evolver Teacher Guide - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/steiner/jssteiner.html",
+      "route": "/apps/steiner/jssteiner.html",
+      "title": "Steiner Tree Evolutionary Demo",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/template/template.html",
+      "route": "/apps/template/template.html",
+      "title": "[App Name] — evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/tsp/jstsp.html",
+      "route": "/apps/tsp/jstsp.html",
+      "title": "TSP Solver with Navbar, Help, About",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel103.html",
+      "route": "/apps/weasel/weasel103.html",
+      "title": "Weasel Information",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel104.html",
+      "route": "/apps/weasel/weasel104.html",
+      "title": "Weasel Information",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel105.html",
+      "route": "/apps/weasel/weasel105.html",
+      "title": "Weasel Simulation",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel106.html",
+      "route": "/apps/weasel/weasel106.html",
+      "title": "Weasel Simulation with Boxplot",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel107.html",
+      "route": "/apps/weasel/weasel107.html",
+      "title": "Weasel Simulation with Boxplot",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel108.html",
+      "route": "/apps/weasel/weasel108.html",
+      "title": "Weasel Simulation with Boxplot",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel109.html",
+      "route": "/apps/weasel/weasel109.html",
+      "title": "Weasel Program - Functional Approach",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weasel2.html",
+      "route": "/apps/weasel/weasel2.html",
+      "title": "Weasel Information",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "apps/weasel/weaselui.html",
+      "route": "/apps/weasel/weaselui.html",
+      "title": "Weasel Program - Split JS",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "author/blackwood/index.html",
+      "route": "/author/blackwood/",
+      "title": "Diane Blackwood",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "author/tim/index.html",
+      "route": "/author/tim/",
+      "title": "tim",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "avida-ed-4-tutorial-videos/index.html",
+      "route": "/avida-ed-4-tutorial-videos/",
+      "title": "Avida-ED 4 Tutorial Videos",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "avida-ed-application.html",
+      "route": "/avida-ed-application.html",
+      "title": "Avida-ED Application",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "avida-ed.html",
+      "route": "/avida-ed.html",
+      "title": "Avida-ED at evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "curriculum/index.html",
+      "route": "/curriculum/",
+      "title": "Curriculum",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "digital-evolution/index.html",
+      "route": "/digital-evolution/",
+      "title": "Avida-ED Digital Evolution",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "download-avida-ed/index.html",
+      "route": "/download-avida-ed/",
+      "title": "Download Avida-ED",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo-edu.html",
+      "route": "/evo-edu.html",
       "title": "evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/beginner-route.html",
-      "source_path": "notebook/beginner-route.html",
-      "title": "Notebook Beginner Route - evo-edu.org",
+      "source_path": "evo/about/index.html",
+      "route": "/evo/about/",
+      "title": "About - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/concepts/adaptation.html",
-      "source_path": "notebook/concepts/adaptation.html",
-      "title": "Adaptation - evo-edu.org Notebook",
+      "source_path": "evo/curriculum/index.html",
+      "route": "/evo/curriculum/",
+      "title": "Curriculum - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/concepts/allele-frequency-change.html",
-      "source_path": "notebook/concepts/allele-frequency-change.html",
-      "title": "Allele Frequency Change - evo-edu.org Notebook",
+      "source_path": "evo/ngss/index.html",
+      "route": "/evo/ngss/",
+      "title": "NGSS Mapping - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/concepts/common-descent.html",
-      "source_path": "notebook/concepts/common-descent.html",
-      "title": "Common Descent - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/genetic-drift.html",
-      "source_path": "notebook/concepts/genetic-drift.html",
-      "title": "Genetic Drift - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/hardy-weinberg-equilibrium.html",
-      "source_path": "notebook/concepts/hardy-weinberg-equilibrium.html",
-      "title": "Hardy-Weinberg Equilibrium - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/",
-      "source_path": "notebook/concepts/index.html",
-      "title": "Notebook Concepts - evo-edu.org",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/mutation.html",
-      "source_path": "notebook/concepts/mutation.html",
-      "title": "Mutation - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/natural-selection.html",
-      "source_path": "notebook/concepts/natural-selection.html",
-      "title": "Natural Selection - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/population-thinking.html",
-      "source_path": "notebook/concepts/population-thinking.html",
-      "title": "Population Thinking - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/concepts/speciation.html",
-      "source_path": "notebook/concepts/speciation.html",
-      "title": "Speciation - evo-edu.org Notebook",
-      "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
-      }
-    },
-    {
-      "route": "/notebook/",
-      "source_path": "notebook/index.html",
+      "source_path": "evo/notebook/index.html",
+      "route": "/evo/notebook/",
       "title": "Notebook On Evolution - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/learning-paths/",
-      "source_path": "notebook/learning-paths/index.html",
-      "title": "Notebook Learning Paths - evo-edu.org",
+      "source_path": "evo/packs/ecology-response/handout.html",
+      "route": "/evo/packs/ecology-response/handout.html",
+      "title": "Ecology and Environmental Response Student Handout - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/overview.html",
-      "source_path": "notebook/overview.html",
-      "title": "Notebook Overview - evo-edu.org",
+      "source_path": "evo/packs/ecology-response/index.html",
+      "route": "/evo/packs/ecology-response/",
+      "title": "Ecology and Environmental Response Pack - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/notebook/source-trails/",
-      "source_path": "notebook/source-trails/index.html",
-      "title": "Notebook Source Trails - evo-edu.org",
+      "source_path": "evo/packs/ecology-response/teacher-notes.html",
+      "route": "/evo/packs/ecology-response/teacher-notes.html",
+      "title": "Ecology and Environmental Response Teacher Notes - evo-edu.org",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     },
     {
-      "route": "/roadmap.html",
-      "source_path": "roadmap.html",
+      "source_path": "evo/packs/evidence-trail/index.html",
+      "route": "/evo/packs/evidence-trail/",
+      "title": "Evidence Trail Pack - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/evidence-trail/study-log.html",
+      "route": "/evo/packs/evidence-trail/study-log.html",
+      "title": "Evidence Trail Study Log - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/population-change/handout.html",
+      "route": "/evo/packs/population-change/handout.html",
+      "title": "Population Change Student Handout - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/population-change/index.html",
+      "route": "/evo/packs/population-change/",
+      "title": "Population Change Pack - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/population-change/teacher-notes.html",
+      "route": "/evo/packs/population-change/teacher-notes.html",
+      "title": "Population Change Teacher Notes - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/visible-change/handout.html",
+      "route": "/evo/packs/visible-change/handout.html",
+      "title": "Visible Change Student Handout - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/packs/visible-change/index.html",
+      "route": "/evo/packs/visible-change/",
+      "title": "Visible Change Pack - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/pathways/high-school/index.html",
+      "route": "/evo/pathways/high-school/",
+      "title": "High School Pathway - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/pathways/index.html",
+      "route": "/evo/pathways/",
+      "title": "Pathways - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/pathways/middle-school/index.html",
+      "route": "/evo/pathways/middle-school/",
+      "title": "Middle School Pathway - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/pathways/self-learners/index.html",
+      "route": "/evo/pathways/self-learners/",
+      "title": "Self-Learner Pathway - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/roadmap.html",
+      "route": "/evo/roadmap.html",
       "title": "evo-edu.org Roadmap",
       "statuses": {
-        "es": "missing",
-        "fr": "missing",
-        "de": "missing",
-        "pt": "missing"
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/scholarly-fairness/index.html",
+      "route": "/evo/scholarly-fairness/",
+      "title": "Scholarly Fairness and Academic Integrity - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "evo/scientific-virtues/index.html",
+      "route": "/evo/scientific-virtues/",
+      "title": "Scientific Virtues - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "instructor-faqs/index.html",
+      "route": "/instructor-faqs/",
+      "title": "Instructor FAQs",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "itonacm/exercises/hebbian1.html",
+      "route": "/itonacm/exercises/hebbian1.html",
+      "title": "Hebbian Pattern Associator",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "mailing-list/index.html",
+      "route": "/mailing-list/",
+      "title": "Mailing List",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "news/index.html",
+      "route": "/news/",
+      "title": "News Archive",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/beginner-route.html",
+      "route": "/notebook/beginner-route.html",
+      "title": "Notebook Beginner Route - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/adaptation.html",
+      "route": "/notebook/concepts/adaptation.html",
+      "title": "Adaptation - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/allele-frequency-change.html",
+      "route": "/notebook/concepts/allele-frequency-change.html",
+      "title": "Allele Frequency Change - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/common-descent.html",
+      "route": "/notebook/concepts/common-descent.html",
+      "title": "Common Descent - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/genetic-drift.html",
+      "route": "/notebook/concepts/genetic-drift.html",
+      "title": "Genetic Drift - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/hardy-weinberg-equilibrium.html",
+      "route": "/notebook/concepts/hardy-weinberg-equilibrium.html",
+      "title": "Hardy-Weinberg Equilibrium - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/index.html",
+      "route": "/notebook/concepts/",
+      "title": "Notebook Concepts - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/mutation.html",
+      "route": "/notebook/concepts/mutation.html",
+      "title": "Mutation - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/natural-selection.html",
+      "route": "/notebook/concepts/natural-selection.html",
+      "title": "Natural Selection - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/population-thinking.html",
+      "route": "/notebook/concepts/population-thinking.html",
+      "title": "Population Thinking - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/concepts/speciation.html",
+      "route": "/notebook/concepts/speciation.html",
+      "title": "Speciation - evo-edu.org Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/historical-overview/punctuated-equilibria.html",
+      "route": "/notebook/historical-overview/punctuated-equilibria.html",
+      "title": "punctuated-equilibria",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/index.html",
+      "route": "/notebook/",
+      "title": "Notebook On Evolution - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/intro.html",
+      "route": "/notebook/intro.html",
+      "title": "intro",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/learning-paths/index.html",
+      "route": "/notebook/learning-paths/",
+      "title": "Notebook Learning Paths - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/overview.html",
+      "route": "/notebook/overview.html",
+      "title": "Notebook Overview - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/research/adaptive-capability/MODEL_NOTES.html",
+      "route": "/notebook/research/adaptive-capability/MODEL_NOTES.html",
+      "title": "Model notes and boundaries",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/research/adaptive-capability/index.html",
+      "route": "/notebook/research/adaptive-capability/",
+      "title": "From living systems to no free lunch · Evolution Notebook",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "notebook/source-trails/index.html",
+      "route": "/notebook/source-trails/",
+      "title": "Notebook Source Trails - evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "roadmap.html",
+      "route": "/roadmap.html",
+      "title": "evo-edu.org Roadmap",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "student-faqs/index.html",
+      "route": "/student-faqs/",
+      "title": "Student FAQs",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "support/index.html",
+      "route": "/support/",
+      "title": "Support",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "tag/active-lens/index.html",
+      "route": "/tag/active-lens/",
+      "title": "Active Lens",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "tag/bioquest/index.html",
+      "route": "/tag/bioquest/",
+      "title": "Bioquest",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "topics/scholarly-fairness.html",
+      "route": "/topics/scholarly-fairness.html",
+      "title": "Scholarly Fairness and Academic Integrity | evo-edu.org",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "topics/workshop/index.html",
+      "route": "/topics/workshop/",
+      "title": "Workshop",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "version-history/index.html",
+      "route": "/version-history/",
+      "title": "Avida-ED – Version History",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
+      }
+    },
+    {
+      "source_path": "vintage-archive/index.html",
+      "route": "/vintage-archive/",
+      "title": "Vintage Archive",
+      "statuses": {
+        "de": "draft",
+        "es": "draft",
+        "fr": "draft",
+        "pt": "draft"
       }
     }
-  ]
+  ],
+  "publication": {
+    "machine_drafts": 924,
+    "review_state": "automated-unreviewed",
+    "excluded_share_responses": 2
+  }
 }

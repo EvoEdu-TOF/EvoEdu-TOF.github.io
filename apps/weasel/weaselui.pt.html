@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<title>Programa Gato-Rato - JS Dividido</title>
+<!-- Load Plotly from a CDN -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    /* --- Basic Styling --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Navigation Bar --- */
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Main Container and Sections --- */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+    section {
+      margin-bottom: 2em;
+    }
+
+    /* --- Controls & Results --- */
+    .controls, .results {
+      margin: 1em 0;
+    }
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* --- Plot Container --- */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<!-- ================================== -->
+<!-- Navigation Bar                    -->
+<!-- ================================== -->
+<nav>
+<ul>
+<li><a href="#home">Início</a></li>
+<li><a href="#help">Ajuda</a></li>
+<li><a href="#about">Sobre</a></li>
+</ul>
+</nav>
+<!-- ================================== -->
+<!-- Main Container                    -->
+<!-- ================================== -->
+<div class="container">
+<!-- Home Section -->
+<section id="home">
+<h1>Programa Gato-Rato - JS Dividido</h1>
+<p>
+      Esta página demonstra a simulação do Gato-Rato usando um arquivo JavaScript externo (<code>weasel.js</code>) 
+      e o Plotly para o gráfico de caixa. Você pode alterar os parâmetros abaixo e observar como a população 
+      evolui em direção à frase alvo.
+    </p>
+<!-- Controls -->
+<div class="controls">
+<label class="label" for="targetInput">Frase Alvo:</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Tamanho da População:</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Taxa de Mutação (%):</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Iniciar Simulação</button>
+<button id="stopBtn">Parar Simulação</button>
+</div>
+<!-- Results -->
+<div class="results">
+<p id="currentGeneration">Geração Atual: 0</p>
+<p id="bestMatch">Melhor Correspondência até Agora: (nenhuma)</p>
+<p id="stepbacksCount">Passos Atrás: 0</p>
+</div>
+<!-- Plotly box plot container -->
+<div id="plotDiv"></div>
+</section>
+<!-- Help Section -->
+<section id="help">
+<h2>Ajuda</h2>
+<p>
+<strong>Frase Alvo:</strong> Digite qualquer frase. A simulação tenta evoluir uma população de 
+      strings aleatórias para esta frase alvo.
+    </p>
+<p>
+<strong>Tamanho da População:</strong> O número de strings candidatas por geração.
+    </p>
+<p>
+<strong>Taxa de Mutação (%):</strong> Chance de cada caractere sofrer mutação.
+    </p>
+<p>
+<strong>Passos Atrás:</strong> Cada vez que a melhor aptidão de uma geração é menor que a da geração 
+      anterior, o <em>passos atrás</em> contador incrementa.
+    </p>
+</section>
+<!-- About Section -->
+<section id="about">
+<h2>Sobre</h2>
+<p>
+      Esta ferramenta é projetada para autodidatas, estudantes e educadores explorando conceitos evolutivos. Ao executar a simulação e experimentar com parâmetros, você pode ver o 
+      poder da seleção incremental.
+    </p>
+</section>
+</div>
+<!-- ================================== -->
+<!-- Load External Weasel JS (Logic)   -->
+<!-- ================================== -->
+<script src="weasel.js"></script>
+<script>
+  // On load, immediately call the function that ties the UI to the weasel logic.
+  window.addEventListener("load", () => {
+    initializeWeaselUI();
+  });
+</script>
+</body>
+</html>

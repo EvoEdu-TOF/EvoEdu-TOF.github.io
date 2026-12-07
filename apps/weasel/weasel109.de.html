@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>Weasel-Programm - Funktioneller Ansatz</title>
+<!-- Load Plotly from CDN -->
+<script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+<style>
+    /* --- Basic Styling --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Navigation Bar --- */
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+      padding: 0.5em 1em;
+    }
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1em;
+    }
+    nav li {
+      display: inline;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Main Container and Sections --- */
+    .container {
+      padding: 1em;
+      max-width: 900px;
+      margin: auto;
+    }
+    section {
+      margin-bottom: 2em;
+    }
+
+    /* --- Controls & Results --- */
+    .controls, .results {
+      margin: 1em 0;
+    }
+    .label {
+      margin-right: 0.5em;
+    }
+
+    /* --- Plot Container --- */
+    #plotDiv {
+      margin-top: 2em;
+      margin-bottom: 2em;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<!-- ================================== -->
+<!-- Navigation Bar                    -->
+<!-- ================================== -->
+<nav>
+<ul>
+<li><a href="#home">Startseite</a></li>
+<li><a href="#help">Hilfe</a></li>
+<li><a href="#about">Über</a></li>
+</ul>
+</nav>
+<!-- ================================== -->
+<!-- Main Container                    -->
+<!-- ================================== -->
+<div class="container">
+<!-- =============================== -->
+<!-- Home Section: Main Explanation -->
+<!-- =============================== -->
+<section id="home">
+<h1>Weasel-Programm - Funktioneller Ansatz</h1>
+<p>
+      Diese Simulation demonstriert, wie zufällige Mutation plus nicht-zufällige Selektion sich schnell auf einen Zielsatz konvergieren kann. In jeder Generation mutieren wir eine Population von Kandidatenstrings und wählen denjenigen aus, der dem Ziel am besten entspricht. Darunter sehen Sie ein Boxplot, das zeigt, wie viele Zeichen jeder Kandidat in jeder Generation "korrekt" hat, sowie den insgesamt besten Treffer und alle Rückschritte in der lokalen besten Fitness.
+    </p>
+<!-- --- Controls for the Simulation --- -->
+<div class="controls">
+<label class="label" for="targetInput">Zielsatz:</label>
+<input id="targetInput" size="30" type="text" value="METHINKS IT IS LIKE A WEASEL"/>
+<br/><br/>
+<label class="label" for="popSizeInput">Populationsgröße:</label>
+<input id="popSizeInput" min="1" style="width: 80px;" type="number" value="100"/>
+<br/><br/>
+<label class="label" for="mutationRateInput">Mutationsrate (%):</label>
+<input id="mutationRateInput" max="100" min="0" style="width: 80px;" type="number" value="5"/>
+<br/><br/>
+<button id="startBtn">Simulation starten</button>
+<button id="stopBtn">Simulation stoppen</button>
+</div>
+<!-- --- Results of the Simulation --- -->
+<div class="results">
+<p id="currentGeneration">Aktuelle Generation: 0</p>
+<p id="bestMatch">Bester Treffer bisher: (keiner)</p>
+<p id="stepbacksCount">Rückschritte: 0</p>
+</div>
+<!-- --- Plotly Boxplot Container --- -->
+<div id="plotDiv"></div>
+</section>
+<!-- ======================== -->
+<!-- Help Section -->
+<!-- ======================== -->
+<section id="help">
+<h2>Hilfe</h2>
+<p>
+<strong>Zielsatz:</strong> Beliebiger Satz (A-Z, Leerzeichen oder Satzzeichen). 
+      Die Simulation versucht, eine Population von zufälligen Strings zu entwickeln, um diesen Satz zu erreichen.
+    </p>
+<p>
+<strong>Populationsgröße:</strong> Wie viele Kandidatenstrings es pro Generation gibt.
+      Größere Populationen können sich schneller konvergieren, erfordern aber mehr Berechnungen pro Schritt.
+    </p>
+<p>
+<strong>Mutationsrate (%):</strong> Der prozentuale Wahrscheinlichkeit, dass jedes Zeichen in einem Nachkommen 
+      zu einem zufälligen Zeichen mutiert. Höhere Raten können mehr Variation einführen, aber zu viel Mutation 
+      kann die Konvergenz verlangsamen.
+    </p>
+<p>
+<strong>Simulation starten:</strong> Startet den iterativen Prozess der Populationsentwicklung. 
+      Sie werden den "Bester Treffer bisher" und ein Boxplot für jede Generation sehen.
+    </p>
+<p>
+<strong>Simulation stoppen:</strong> Unterbricht den Evolutionszyklus. Sie können dann Parameter ändern 
+      und von vorne beginnen.
+    </p>
+</section>
+<!-- ======================== -->
+<!-- About Section -->
+<!-- ======================== -->
+<section id="about">
+<h2>Über</h2>
+<p>
+      Dieses Weasel-Programm ist von einem Gedankenexperiment von Richard Dawkins inspiriert. Es verdeutlicht, 
+      wie kumulative Selektion die reine Zufälligkeit bei der Entwicklung einer Zielsequenz deutlich übertrifft. 
+      Es ist besonders nützlich für Lehrkräfte und Selbstlerner, die grundlegende evolutionäre 
+      Konzepte erkunden.
+    </p>
+<p>
+      Für weitere Ressourcen siehe 
+      <a href="https://evo-edu.org/" target="_blank">Evo-Edu.org</a>.
+    </p>
+</section>
+</div>
+<!-- ================================== -->
+<!-- JavaScript Simulation Code (IIFE) -->
+<!-- ================================== -->
+<script>
+(function() {
+  /************************************************
+   * GLOBAL / MODULE-LEVEL VARIABLES & CONSTANTS *
+   ************************************************/
+
+  // Interval reference for stopping the simulation.
+  let simulationInterval = null;
+
+  // Generation counter.
+  let generationCount = 0;
+
+  // Best candidate string and its fitness seen so far (global best).
+  let bestCandidate = "";
+  let bestFitness = 0;
+
+  // Track the local best fitness from the *previous* generation
+  // to detect stepbacks.
+  let previousGenerationBest = 0;
+  let stepbacks = 0;
+
+  // Characters that can be used in mutations.
+  const possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+
+  // DOM element references
+  const targetInput         = document.getElementById("targetInput");
+  const popSizeInput        = document.getElementById("popSizeInput");
+  const mutationRateInput   = document.getElementById("mutationRateInput");
+  const startBtn            = document.getElementById("startBtn");
+  const stopBtn             = document.getElementById("stopBtn");
+  const currentGenerationEl = document.getElementById("currentGeneration");
+  const bestMatchEl         = document.getElementById("bestMatch");
+  const stepbacksCountEl    = document.getElementById("stepbacksCount");
+  const plotDiv             = document.getElementById("plotDiv");
+
+  /***************************************
+   * 1. FUNCTION: Initialize the Plot   *
+   ***************************************/
+  function initializePlot() {
+    // Creates an empty Plotly figure for the box plots
+    // Each generation's distribution gets added as a new "trace"
+    Plotly.newPlot(plotDiv, [], {
+      title: "Distribution of Correct Characters"
+    });
+  }
+
+  /**************************************************
+   * 2. FUNCTION: Generate a Random String         *
+   *    of the same length as the target.          *
+   **************************************************/
+  function generateRandomString(length) {
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      // Pick a random character from our possible set
+      let index = Math.floor(Math.random() * possibleChars.length);
+      result += possibleChars.charAt(index);
+    }
+    return result;
+  }
+
+  /********************************************************
+   * 3. FUNCTION: Calculate how many characters match     *
+   *    exactly between a candidate and the target.       *
+   ********************************************************/
+  function calculateFitness(candidate, target) {
+    let score = 0;
+    for (let i = 0; i < target.length; i++) {
+      if (candidate[i] === target[i]) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  /************************************************************
+   * 4. FUNCTION: Produce a mutated copy of a parent string.  *
+   *    Each character has a 'mutationRate' percent chance    *
+   *    of becoming a random character.                       *
+   ************************************************************/
+  function mutate(parent, mutationRate) {
+    let child = "";
+    for (let i = 0; i < parent.length; i++) {
+      // If random < mutationRate, mutate this character.
+      if (Math.random() * 100 < mutationRate) {
+        let index = Math.floor(Math.random() * possibleChars.length);
+        child += possibleChars.charAt(index);
+      } else {
+        child += parent[i];
+      }
+    }
+    return child;
+  }
+
+  /********************************************************
+   * 5. FUNCTION: Initialize a population of random       *
+   *    strings all the same length as the target phrase.  *
+   ********************************************************/
+  function initializePopulation(popSize, targetLength) {
+    const population = [];
+    for (let i = 0; i < popSize; i++) {
+      population.push(generateRandomString(targetLength));
+    }
+    return population;
+  }
+
+  /*************************************************************************
+   * 6. FUNCTION: Evolve a population one generation forward.              *
+   *    This function:                                                     *
+   *      - Mutates best individual to form newPopulation                  *
+   *      - Identifies the best individual in the newPopulation            *
+   *      - Swaps it into index 0                                          *
+   *      - Returns { newPopulation, generationBestFitness }               *
+   *************************************************************************/
+  function evolvePopulation(population, target, mutationRate) {
+    const newPopulation = [];
+
+    // Mutate best individual
+    for (let i = 0; i < population.length; i++) {
+      newPopulation.push(mutate(population[0], mutationRate));
+    }
+
+    // Find the best individual
+    let bestIndex = 0;
+    let generationBestFitness = calculateFitness(newPopulation[0], target);
+
+    for (let i = 1; i < newPopulation.length; i++) {
+      const fitness = calculateFitness(newPopulation[i], target);
+      if (fitness > generationBestFitness) {
+        generationBestFitness = fitness;
+        bestIndex = i;
+      }
+    }
+
+    // Swap best individual into 0th position
+    [newPopulation[0], newPopulation[bestIndex]] = [
+      newPopulation[bestIndex],
+      newPopulation[0]
+    ];
+
+    return {
+      newPopulation,
+      generationBestFitness
+    };
+  }
+
+  /********************************************************
+   * 7. FUNCTION: Plot the distribution of fitness scores *
+   *    (correct characters) for the current generation.  *
+   ********************************************************/
+  function plotGenerationData(generationNumber, population, target) {
+    // Compute all individuals' fitness
+    const fitnessArray = population.map(ind => calculateFitness(ind, target));
+
+    // Create a "box" trace for Plotly
+    const newTrace = {
+      y: fitnessArray,
+      type: "box",
+      name: "Gen " + generationNumber
+    };
+
+    // Add the trace to our existing figure
+    Plotly.addTraces(plotDiv, [newTrace]);
+  }
+
+  /*************************************************
+   * 8. FUNCTION: Update DOM with new information. *
+   *************************************************/
+  function updateDisplay() {
+    currentGenerationEl.innerText = "Current Generation: " + generationCount;
+    bestMatchEl.innerText         = "Best Match So Far: " + bestCandidate;
+    stepbacksCountEl.innerText    = "Stepbacks: " + stepbacks;
+  }
+
+  /*************************************************
+   * 9. FUNCTION: Start the simulation.            *
+   *    - Gathers user inputs                      *
+   *    - Sets up the population                   *
+   *    - Resets counters, bestFitness, etc.       *
+   *    - Creates a timed interval to evolve each  *
+   *      generation.                              *
+   *************************************************/
+  function startSimulation() {
+    // Prevent starting multiple intervals
+    if (simulationInterval !== null) return;
+
+    // Clear any old data from the plot
+    initializePlot();
+
+    // Read user inputs
+    const target        = targetInput.value.toUpperCase();
+    const popSize       = parseInt(popSizeInput.value, 10) || 100;
+    const mutationRate  = parseFloat(mutationRateInput.value) || 5;
+
+    // Reset tracking variables
+    generationCount     = 0;
+    bestCandidate       = "";
+    bestFitness         = 0;
+    stepbacks           = 0;
+    previousGenerationBest = 0; // local best from previous generation
+
+    // Create initial population
+    let population = initializePopulation(popSize, target.length);
+
+    // Evolve in an interval
+    simulationInterval = setInterval(() => {
+      generationCount++;
+
+      // Evolve the population by one generation
+      const { newPopulation, generationBestFitness } = 
+            evolvePopulation(population, target, mutationRate);
+
+      // Check for stepback (did this generation's best < last gen's best?)
+      // Note: generationCount>1 ensures we skip the first generation
+      if (generationCount > 1 && generationBestFitness < previousGenerationBest) {
+        stepbacks++;
+      }
+
+      // Update previousGenerationBest for next iteration
+      previousGenerationBest = generationBestFitness;
+
+      // Update our global best if needed
+      if (generationBestFitness > bestFitness) {
+        bestFitness = generationBestFitness;
+        bestCandidate = newPopulation[0]; // best is always at index 0
+      }
+
+      // Update the plot for this generation
+      plotGenerationData(generationCount, newPopulation, target);
+
+      // Update the DOM
+      updateDisplay();
+
+      // Replace old population with new
+      population = newPopulation;
+
+      // Check for completion (if bestCandidate fully matches target)
+      if (bestCandidate === target) {
+        stopSimulation(); // Stop the interval
+      }
+    }, 100); // Adjust interval speed (ms) as desired
+  }
+
+  /*************************************************
+   * 10. FUNCTION: Stop the simulation.            *
+   *     Clears the interval, sets ref to null.    *
+   *************************************************/
+  function stopSimulation() {
+    if (simulationInterval !== null) {
+      clearInterval(simulationInterval);
+      simulationInterval = null;
+    }
+  }
+
+  /*************************************************
+   * 11. EVENT LISTENERS: Start / Stop Buttons     *
+   *************************************************/
+  startBtn.addEventListener("click", startSimulation);
+  stopBtn.addEventListener("click", stopSimulation);
+
+  /*************************************************
+   * ON LOAD: Initialize an empty plot.            *
+   *************************************************/
+  initializePlot();
+})();
+</script>
+</body>
+</html>

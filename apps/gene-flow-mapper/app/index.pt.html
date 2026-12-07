@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Aplicação de Mapeamento de Fluxo Gênico - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script src="/apps/api/population-genetics/population-genetics.js"></script>
+<style>
+    .geneflow-app {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: start;
+    }
+    .geneflow-panel {
+      background: #fff;
+      border: 1px solid #d6deea;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .geneflow-panel h2,
+    .geneflow-panel h3,
+    .geneflow-panel p {
+      margin: 0;
+    }
+    .geneflow-panel p,
+    .geneflow-panel li {
+      line-height: 1.55;
+    }
+    .action-grid,
+    .status-grid,
+    .starter-grid,
+    .notes-grid,
+    .param-grid,
+    .table-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .app-button,
+    .app-upload-label,
+    .message-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #205a9e;
+      border-radius: 12px;
+      background: #205a9e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .app-button.secondary,
+    .app-upload-label.secondary,
+    .message-toggle {
+      background: #f6f9fc;
+      color: #1f2937;
+      border-color: #c5d1e0;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .status-card,
+    .starter-card,
+    .note-card,
+    .table-card {
+      background: #f6f9fc;
+      border: 1px solid #d6deea;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+    .status-card strong,
+    .starter-card strong,
+    .note-card strong,
+    .table-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .settings-form,
+    .message-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .param-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .param-row label {
+      font-weight: 700;
+      color: #243447;
+    }
+    .param-row input,
+    .param-row select {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #c7d3e1;
+      border-radius: 10px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+    .plot-box {
+      min-height: 420px;
+      border: 1px solid #d6deea;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      padding: 1rem;
+    }
+    .plot-box svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .legend-left {
+      background: #1f78b4;
+    }
+    .legend-right {
+      background: #e31a1c;
+    }
+    .landscape-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .landscape-side {
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      color: #0f172a;
+      border: 1px solid #d6deea;
+    }
+    .landscape-left {
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+    }
+    .landscape-right {
+      background: linear-gradient(180deg, #fee2e2 0%, #fff1f2 100%);
+    }
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .inline-links a {
+      color: #205a9e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .message-item {
+      background: #fff;
+      border-left: 4px solid #205a9e;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+    @media (max-width: 1024px) {
+      .geneflow-app {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .action-grid,
+      .status-grid,
+      .starter-grid,
+      .notes-grid,
+      .param-grid,
+      .table-grid,
+      .landscape-strip {
+        grid-template-columns: 1fr;
+      }
+      .plot-box {
+        min-height: 320px;
+      }
+      .plot-box svg {
+        height: 280px;
+      }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Genética de Populações</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Materiais de genética da paisagem e mudança espacial populacional para movimento, barreiras e estrutura populacional.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<section class="hero-card">
+<p class="eyebrow">Aplicação</p>
+<div class="hero-grid">
+<div>
+<h1>Mapeamento de Fluxo Gênico</h1>
+<p class="lede lede-strong">Utilize um ambiente de trabalho responsivo direto para comparar padrões alélicos do lado esquerdo e direito sob restrições de distância, dispersão, mutação e barreiras, mantendo o mapa legado detalhado disponível para comparação.</p>
+<div class="hero-actions">
+<a class="button-link" href="/apps/gene-flow-mapper/study-guide.html">Guia do Aluno</a>
+<a class="button-link-secondary" href="/apps/gene-flow-mapper/teacher-guide.html">Guia do Professor</a>
+<a class="button-link-secondary" href="/apps/gene-flow-mapper/about.html">Sobre e proveniência</a>
+<a class="button-link-secondary" href="/apps/landgen/landgenapp104.html" rel="noopener" target="_blank">Abrir mapa legado</a>
+</div>
+</div>
+<div class="stat-grid">
+<div class="stat-card">
+<strong>Primeiro desafio</strong>
+<span>Execute um caso sem barreira, depois ative a barreira e compare o quão rapidamente os resumos alélicos esquerdo e direito se afastam.</span>
+</div>
+<div class="stat-card">
+<strong>Hábito chave</strong>
+<span>Separe o isolamento por distância da separação impulsionada por barreiras. Divergências com aparência semelhante podem ter causas espaciais diferentes.</span>
+</div>
+<div class="stat-card">
+<strong>Legado memorializado</strong>
+<span>O mapa espacial detalhado mais antigo permanece disponível como uma rota de legado, enquanto este ambiente de trabalho direto substitui o fluxo de trabalho do iframe.</span>
+</div>
+</div>
+</div>
+</section>
+<div class="geneflow-app" id="geneflow-app">
+<section class="geneflow-panel">
+<div>
+<p class="section-kicker">Executar Ações</p>
+<h2>Controles que você usará primeiro</h2>
+<p class="settings-note">Mantenha as ações de execução, salvamento, exportação e importação separadas dos parâmetros espaciais para que a primeira comparação útil seja óbvia.</p>
+</div>
+<div class="action-grid">
+<button class="app-button" id="runButton" type="button">Executar Simulação</button>
+<button class="app-button secondary" id="resetButton" type="button">Restaurar Padrões</button>
+<button class="app-button secondary" id="saveButton" type="button">Salvar Resumo JSON</button>
+<button class="app-button secondary" id="exportButton" type="button">Exportar Configurações</button>
+<label class="app-upload-label secondary" for="settingsImport">Importar Configurações</label>
+<input accept="application/json" class="visually-hidden" id="settingsImport" type="file"/>
+</div>
+<div>
+<p class="section-kicker">Status da Execução Atual</p>
+<div class="status-grid">
+<div class="status-card">
+<strong>Alelo 0 final esquerdo</strong>
+<span id="statusLeft">0.00</span>
+</div>
+<div class="status-card">
+<strong>Alelo 0 final direito</strong>
+<span id="statusRight">0.00</span>
+</div>
+<div class="status-card">
+<strong>Divergência final</strong>
+<span id="statusDifference">0.00</span>
+</div>
+<div class="status-card">
+<strong>Coluna de barreira</strong>
+<span id="statusBarrier">0</span>
+</div>
+</div>
+</div>
+<div>
+<p class="section-kicker">Tente Isso Primeiro</p>
+<div class="starter-grid">
+<div class="starter-card">
+<strong>Passo 1</strong>
+<span>Execute os padrões com a barreira ativada e note a diferença esquerda/direita no final.</span>
+</div>
+<div class="starter-card">
+<strong>Passo 2</strong>
+<span>Desative a barreira e compare se os dois lados permanecem mais semelhantes.</span>
+</div>
+<div class="starter-card">
+<strong>Passo 3</strong>
+<span>Mude a distância de dispersão e decida se os efeitos de distância ou os efeitos de barreira predominam.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="geneflow-panel">
+<div>
+<p class="section-kicker">Exibição Principal</p>
+<h2>Resumos alélicos do lado esquerdo versus direito</h2>
+<p class="settings-note">Este ambiente de trabalho direto mostra a visão de resumo da API compartilhada. Use o mapa legado quando quiser a imagem espacial completa célula por célula.</p>
+</div>
+<div class="plot-box">
+<svg aria-label="Gráfico Gene Flow Mapper" id="geneFlowChart" role="img" viewbox="0 0 760 360"></svg>
+</div>
+<div class="legend">
+<span class="legend-item"><span class="legend-swatch legend-left"></span> Alelo 0 do lado esquerdo</span>
+<span class="legend-item"><span class="legend-swatch legend-right"></span> Alelo 0 do lado direito</span>
+</div>
+<div class="landscape-strip">
+<div class="landscape-side landscape-left">
+<strong>Resumo do lado esquerdo</strong>
+<p id="leftSummaryText">Execute a simulação para comparar a frequência alélica do lado esquerdo.</p>
+</div>
+<div class="landscape-side landscape-right">
+<strong>Resumo do lado direito</strong>
+<p id="rightSummaryText">Execute a simulação para comparar a frequência alélica do lado direito.</p>
+</div>
+</div>
+<div class="notes-grid">
+<div class="note-card">
+<strong>O que observar</strong>
+<span>O aumento da divergência entre as duas linhas pode refletir efeitos de barreira, redução da dispersão, ou ambos.</span>
+</div>
+<div class="note-card">
+<strong>Compare mecanismos</strong>
+<span>Mude um fator de cada vez para poder determinar se a separação é impulsionada pela distância, mutação ou permeabilidade da barreira.</span>
+</div>
+<div class="note-card">
+<strong>Links do caderno</strong>
+<span class="inline-links">
+<a href="/notebook/concepts/population-thinking.html">Pensamento Populacional</a>
+<a href="/notebook/concepts/speciation.html">Especiação</a>
+</span>
+</div>
+</div>
+<div class="table-grid">
+<div class="table-card">
+<strong>Instantâneos de gerações</strong>
+<div id="snapshotTable"></div>
+</div>
+<div class="table-card">
+<strong>Prompt de interpretação</strong>
+<p id="interpretationText">Execute primeiro o caso de base e, em seguida, compare um parâmetro alterado.</p>
+</div>
+</div>
+</section>
+<section class="geneflow-panel">
+<div>
+<p class="section-kicker">Configurações</p>
+<h2>Parâmetros populacionais espaciais</h2>
+<p class="settings-note">Esses valores controlam o tamanho da grade, mutação, distância de dispersão, posicionamento da barreira e a taxa de fluxo gênico através da barreira.</p>
+</div>
+<form class="settings-form" id="settingsForm">
+<div class="param-grid">
+<div class="param-row">
+<label for="seed">Semente aleatória</label>
+<input id="seed" max="9999" min="1" name="seed" step="1" type="number" value="7"/>
+</div>
+<div class="param-row">
+<label for="gridSize">Tamanho da grade</label>
+<input id="gridSize" max="40" min="4" name="gridSize" step="1" type="number" value="20"/>
+</div>
+<div class="param-row">
+<label for="generations">Gerações</label>
+<input id="generations" max="80" min="1" name="generations" step="1" type="number" value="25"/>
+</div>
+<div class="param-row">
+<label for="mutationRate">Taxa de mutação</label>
+<input id="mutationRate" max="0.1" min="0" name="mutationRate" step="0.001" type="number" value="0.001"/>
+</div>
+<div class="param-row">
+<label for="dispersalDistance">Distância de dispersão</label>
+<input id="dispersalDistance" max="5" min="1" name="dispersalDistance" step="1" type="number" value="1"/>
+</div>
+<div class="param-row">
+<label for="barrierEnabled">Barreira ativada</label>
+<select id="barrierEnabled" name="barrierEnabled">
+<option selected="" value="true">Ativado</option>
+<option value="false">Desativado</option>
+</select>
+</div>
+<div class="param-row">
+<label for="barrierPosition">Posição da barreira</label>
+<input id="barrierPosition" max="0.95" min="0.05" name="barrierPosition" step="0.05" type="number" value="0.5"/>
+</div>
+<div class="param-row">
+<label for="barrierGeneFlowRate">Fluxo gênico através da barreira</label>
+<input id="barrierGeneFlowRate" max="1" min="0" name="barrierGeneFlowRate" step="0.01" type="number" value="0.05"/>
+</div>
+</div>
+</form>
+<div>
+<button class="message-toggle" id="messageToggle" type="button">Mostrar mensagens</button>
+<div class="message-list" hidden="" id="messageList"></div>
+</div>
+</section>
+</div>
+<footer class="footer-card">
+<div>
+<h3>Aplicação Gene Flow Mapper</h3>
+<p>Este ambiente de trabalho direto agora utiliza a visão de resumo da API de genética populacional compartilhada em vez de um wrapper de iframe, enquanto o mapa espacial legado permanece disponível para comparação detalhada.</p>
+</div>
+<small>Atualizado em 16 de maio de 2026</small>
+</footer>
+</div>
+<script>
+    (function () {
+      const defaults = {
+        seed: 7,
+        gridSize: 20,
+        generations: 25,
+        mutationRate: 0.001,
+        dispersalDistance: 1,
+        barrierEnabled: 'true',
+        barrierPosition: 0.5,
+        barrierGeneFlowRate: 0.05,
+      };
+      const chart = document.getElementById('geneFlowChart');
+      const form = document.getElementById('settingsForm');
+      const messageList = document.getElementById('messageList');
+      const messageToggle = document.getElementById('messageToggle');
+      let messagesOpen = false;
+      let currentResult = null;
+
+      function getParams() {
+        return {
+          seed: Number(form.seed.value),
+          gridSize: Number(form.gridSize.value),
+          generations: Number(form.generations.value),
+          mutationRate: Number(form.mutationRate.value),
+          dispersalDistance: Number(form.dispersalDistance.value),
+          barrierEnabled: form.barrierEnabled.value === 'true',
+          barrierPosition: Number(form.barrierPosition.value),
+          barrierGeneFlowRate: Number(form.barrierGeneFlowRate.value),
+        };
+      }
+
+      function setDefaults() {
+        Object.entries(defaults).forEach(([key, value]) => {
+          form[key].value = value;
+        });
+      }
+
+      function addMessage(text) {
+        const item = document.createElement('div');
+        item.className = 'message-item';
+        item.textContent = text;
+        messageList.prepend(item);
+      }
+
+      function setMessagesOpen(open) {
+        messagesOpen = open;
+        messageList.hidden = !open;
+        messageToggle.textContent = open ? 'Hide messages' : 'Show messages';
+      }
+
+      function pointsFor(summaries, field, width, height, xPad, yPad) {
+        const maxGen = Math.max(1, summaries.length - 1);
+        return summaries.map((entry, index) => {
+          const x = xPad + (index / maxGen) * (width - xPad * 2);
+          const y = height - yPad - (entry[field] * (height - yPad * 2));
+          return `${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join(' ');
+      }
+
+      function drawChart(result) {
+        const summaries = result.summaries;
+        const width = 760;
+        const height = 360;
+        const xPad = 56;
+        const yPad = 32;
+        const leftPoints = pointsFor(summaries, 'leftAllele0', width, height, xPad, yPad);
+        const rightPoints = pointsFor(summaries, 'rightAllele0', width, height, xPad, yPad);
+        chart.innerHTML = `
+          <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>
+          <line x1="${xPad}" y1="${height - yPad}" x2="${width - xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <line x1="${xPad}" y1="${yPad}" x2="${xPad}" y2="${height - yPad}" stroke="#9aa9bc" stroke-width="2"></line>
+          <polyline fill="none" stroke="#1f78b4" stroke-width="4" points="${leftPoints}"></polyline>
+          <polyline fill="none" stroke="#e31a1c" stroke-width="4" points="${rightPoints}"></polyline>
+          <text x="${xPad}" y="${yPad - 8}" fill="#475569" font-size="14">allele 0 frequency</text>
+          <text x="${width - xPad - 55}" y="${height - 8}" fill="#475569" font-size="14">generation</text>
+        `;
+      }
+
+      function updateStatus(result) {
+        const finalSummary = result.finalSummary;
+        const difference = Math.abs(finalSummary.leftAllele0 - finalSummary.rightAllele0);
+        document.getElementById('statusLeft').textContent = finalSummary.leftAllele0.toFixed(2);
+        document.getElementById('statusRight').textContent = finalSummary.rightAllele0.toFixed(2);
+        document.getElementById('statusDifference').textContent = difference.toFixed(2);
+        document.getElementById('statusBarrier').textContent = String(result.barrierCol);
+        document.getElementById('leftSummaryText').textContent = `Final left-side allele 0 frequency: ${finalSummary.leftAllele0.toFixed(2)}.`;
+        document.getElementById('rightSummaryText').textContent = `Final right-side allele 0 frequency: ${finalSummary.rightAllele0.toFixed(2)}.`;
+
+        const checkpoints = [0, Math.floor(result.summaries.length / 2), result.summaries.length - 1]
+          .map((index) => ({ index, summary: result.summaries[index] }))
+          .filter((entry) => entry.summary);
+        document.getElementById('snapshotTable').innerHTML = checkpoints.map((entry) => `
+          <p><strong>Gen ${entry.index}</strong>: left ${entry.summary.leftAllele0.toFixed(2)}, right ${entry.summary.rightAllele0.toFixed(2)}</p>
+        `).join('');
+
+        const message = difference > 0.3
+          ? 'The two sides have diverged strongly. Test whether the barrier or dispersal settings are doing most of that work.'
+          : difference > 0.12
+            ? 'There is noticeable separation, but not a complete split. Compare another run to test whether distance alone could explain it.'
+            : 'The two sides remain fairly similar in this run. Compare a stronger barrier or lower dispersal distance.';
+        document.getElementById('interpretationText').textContent = message;
+      }
+
+      function runSimulation() {
+        const api = window.evoEduApis && window.evoEduApis.populationGenetics && window.evoEduApis.populationGenetics.geneFlowMapper;
+        if (!api) {
+          addMessage('Shared population-genetics API is not available on this page.');
+          setMessagesOpen(true);
+          return;
+        }
+        currentResult = api.runSimulation(getParams());
+        drawChart(currentResult);
+        updateStatus(currentResult);
+        addMessage(`Ran ${currentResult.params.generations} generations with dispersal distance ${currentResult.params.dispersalDistance} and barrier ${currentResult.params.barrierEnabled ? 'enabled' : 'disabled'}.`);
+      }
+
+      function resetDefaults() {
+        setDefaults();
+        runSimulation();
+        addMessage('Restored default settings.');
+      }
+
+      function downloadBlob(filename, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('runButton').addEventListener('click', runSimulation);
+      document.getElementById('resetButton').addEventListener('click', resetDefaults);
+      document.getElementById('saveButton').addEventListener('click', function () {
+        if (!currentResult) {
+          runSimulation();
+        }
+        downloadBlob('gene-flow-mapper-summary.json', JSON.stringify(currentResult, null, 2), 'application/json');
+        addMessage('Saved current run summary as JSON.');
+      });
+      document.getElementById('exportButton').addEventListener('click', function () {
+        downloadBlob('gene-flow-mapper-settings.json', JSON.stringify(getParams(), null, 2), 'application/json');
+        addMessage('Exported current settings.');
+      });
+      document.getElementById('settingsImport').addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const imported = JSON.parse(reader.result);
+            Object.keys(defaults).forEach((key) => {
+              if (imported[key] !== undefined) {
+                form[key].value = imported[key];
+              }
+            });
+            runSimulation();
+            addMessage('Imported settings from JSON.');
+          } catch (error) {
+            addMessage('Could not import settings file.');
+            setMessagesOpen(true);
+          }
+        };
+        reader.readAsText(file);
+      });
+      messageToggle.addEventListener('click', function () {
+        setMessagesOpen(!messagesOpen);
+      });
+
+      setDefaults();
+      setMessagesOpen(false);
+      runSimulation();
+    })();
+  </script>
+</body>
+</html>

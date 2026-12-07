@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Biomorfos | Evo-Edu.org</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="site-title-row">
+<div class="site-brand"><a href="/">Evo-Edu.org</a></div>
+<nav class="top-nav">
+<a href="/">Inicio</a>
+<a href="index.html">Resumen</a>
+<a aria-current="page" href="app.html">Aplicación Web</a>
+<a href="guide.html">Guía</a>
+<a href="standards.html">Estándares</a>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<div class="layout">
+<aside class="sidebar">
+<div class="sidebar-card">
+<h3>Genes</h3>
+<p class="lede">Edite los valores heredados directamente o elija una cría en la camada de 3x3 para continuar la selección artificial.</p>
+<div id="gene-controls"></div>
+<div class="control-group">
+<label for="stroke-width">Grosor de línea</label>
+<div class="control-line">
+<input id="stroke-width" max="5" min="1" step="0.5" type="range" value="2"/>
+<output id="stroke-width-value">2</output>
+</div>
+</div>
+<div class="control-group">
+<label><input id="show-axes" type="checkbox"/> Mostrar eje de simetría</label>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Preajustes</h3>
+<div class="button-row">
+<button class="secondary" data-preset="dawkinsTree">Árbol básico</button>
+<button class="secondary" data-preset="primevalDot">Punto</button>
+<button class="secondary" data-preset="insect">Similar a insecto</button>
+<button class="secondary" data-preset="willow">Sauce</button>
+<button class="secondary" data-preset="temple">Templo</button>
+<button class="ghost" id="randomize">Aleatorio</button>
+</div>
+</div>
+<div class="sidebar-card">
+<h3>Guardar e Importar</h3>
+<p>La importación de configuración reemplaza al organismo padre actual y genera inmediatamente una nueva camada.</p>
+<textarea id="config-text" spellcheck="false"></textarea>
+<input accept="application/json,.json" class="hidden-file" id="config-file" type="file"/>
+<div class="button-row">
+<button id="save-config">Guardar configuración</button>
+<button class="secondary" id="import-config">Importar texto</button>
+<button class="secondary" id="load-file">Importar archivo</button>
+<button class="ghost" id="copy-config">Copiar</button>
+</div>
+</div>
+<div class="sidebar-card">
+<details open="">
+<summary>Cómo los Genes Afectan la Forma</summary>
+<div class="gene-list" id="gene-explanations"></div>
+</details>
+<details>
+<summary>Notas de Enseñanza</summary>
+<p>El modelo utiliza selección artificial. El estudiante elige qué fenotipo continúa; no se simula un entorno de supervivencia a menos que la clase asigne uno como objetivo de selección.</p>
+</details>
+</div>
+</aside>
+<main class="content app-shell">
+<section class="hero">
+<h1>Biomorfos</h1>
+<p>Cruce formas recursivas y simétricas a partir de genes numéricos heredados. El padre produce una camada de 3x3: una cría por cada gen, con una mutación realizada de +1 o -1.</p>
+</section>
+<section aria-label="Resumen del biomorfo actual" class="summary-grid">
+<div class="summary-card"><strong id="generationMetric">0</strong><span>generación</span></div>
+<div class="summary-card"><strong id="segmentMetric">0</strong><span>segmentos dibujados</span></div>
+<div class="summary-card"><strong id="depthMetric">0</strong><span>Profundidad de rama (Gen 9)</span></div>
+<div class="summary-card"><strong id="spanMetric">0 x 0</strong><span>amplitud de fenotipo</span></div>
+<div class="summary-card"><strong id="compactMetric">0</strong><span>ancho / alto</span></div>
+</section>
+<section class="workspace">
+<div class="panel stage">
+<div class="stage-header">
+<div class="stage-title">
+<h2>Fenotipo del Padre</h2>
+<p id="last-change">Aún no hay mutación seleccionada. Elija una de las nueve crías para hacerla el próximo padre.</p>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-development">Mostrar Desarrollo</button>
+<button id="save-png">Guardar PNG</button>
+<button class="secondary" id="save-svg">Guardar SVG</button>
+</div>
+</div>
+<div class="canvas-wrap">
+<canvas aria-label="Fenotipo del biomorfo actual" id="parent-canvas"></canvas>
+<div class="canvas-overlay">
+<span class="pill" id="scale-pill">escala de ajuste</span>
+<span class="pill">fenotipo completo visible</span>
+</div>
+</div>
+<div class="notice" id="phenotype-note"></div>
+<details class="evaluator-panel">
+<summary>Selector Automatizado</summary>
+<div class="panel-header">
+<div>
+<p id="evaluator-description">Elija un evaluador para ver qué seleccionará.</p>
+</div>
+</div>
+<div class="evaluator-controls">
+<div class="control-group">
+<label for="fitness-evaluator">Evaluador</label>
+<select id="fitness-evaluator"></select>
+</div>
+<div class="control-group">
+<label for="fitness-steps">Pasos</label>
+<input id="fitness-steps" max="100" min="1" step="1" type="number" value="10"/>
+</div>
+</div>
+<div class="button-row">
+<button class="secondary" id="show-evaluator">Mostrar Evaluador</button>
+<button id="run-evaluator">Ejecutar Evaluador</button>
+<button class="ghost" id="stop-evaluator">Detener</button>
+</div>
+<p class="status-line" id="evaluator-status">No se está ejecutando selección automatizada.</p>
+<table class="score-table">
+<thead><tr><th>Cría</th><th>Mutación</th><th>Puntuación</th></tr></thead>
+<tbody id="score-table-body"></tbody>
+</table>
+</details>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h2>Elegir al Siguiente Padre</h2>
+<p>El ojo humano es el agente selector aquí. Elija la cría que mejor se ajuste a su objetivo de selección, o vuelva a generar las nueve direcciones de mutación.</p>
+</div>
+<button class="secondary" id="reroll-litter">Volver a generar camada</button>
+</div>
+<div class="grid-variants" id="variant-grid"></div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Leyenda de Mutaciones</h2>
+<p>Cada posición de la cuadrícula identifica el gen mutado y la dirección realizada.</p>
+</div>
+</div>
+<table class="legend-table" id="mutation-legend">
+<thead><tr><th>Posición</th><th>Gen cambiado</th><th>Anterior</th><th>Actual</th><th>Delta</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2>Historial de Selección</h2>
+<p>Las mutaciones seleccionadas recientes muestran el cambio acumulativo desde pequeños pasos heredados.</p>
+</div>
+</div>
+<table class="history-table" id="history-table">
+<thead><tr><th>Generación</th><th>Cambio seleccionado</th><th>Segmentos</th><th>Amplitud</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<p>Evo-Edu.org: herramientas interactivas para aprender sobre evolución, ecología y razonamiento científico.</p>
+</footer>
+</body>
+</html>

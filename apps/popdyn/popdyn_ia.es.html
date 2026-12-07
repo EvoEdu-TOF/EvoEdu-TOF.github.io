@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Dinámica de poblaciones: Configuración de clases por edad/etapa</title>
+<!-- Plotly from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist@2.25.2"></script>
+<!-- matpopdyn.js: contains the LMatrix class -->
+<script src="./matpopdyn.js"></script>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 1em;
+    }
+    h1 {
+      margin-bottom: 0.5em;
+    }
+    .input-section {
+      margin-bottom: 1em;
+    }
+    label {
+      display: inline-block;
+      width: 250px;
+      font-weight: bold;
+    }
+    input, select, button {
+      margin-left: 0.5em;
+      padding: 0.25em;
+    }
+    table {
+      border-collapse: collapse;
+      margin-bottom: 1em;
+    }
+    table td {
+      padding: 4px;
+    }
+    table input {
+      width: 70px;
+      text-align: right;
+    }
+    #chart {
+      width: 80%;
+      height: 500px;
+      margin-top: 2em;
+    }
+    .note {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 1em;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<h1>Configuración de dinámica de poblaciones matricial</h1>
+<p>
+    Esta aplicación demuestra cómo:
+    <ul>
+<li>Configurar clases por edad o etapa para una población.</li>
+<li>Introducir probabilidades de transición y tasas de fecundidad.</li>
+<li>Analizar cómo las poblaciones crecen, se estabilizan o declinan con el tiempo.</li>
+<li>Crear escenarios «¿qué pasaría si?» para especies bajo diversas condiciones o amenazas.</li>
+</ul>
+</p>
+<div class="input-section">
+<label for="numStages">Número de etapas:</label>
+<input id="numStages" min="1" type="number" value="3"/>
+<button id="buildMatrixBtn">Construir campos de entrada</button>
+</div>
+<!-- Container for dynamic table(s) of transitions/fecundities -->
+<div id="matrixInputs"></div>
+<div class="input-section">
+<label for="initialDist">Población inicial (separada por comas):</label>
+<input id="initialDist" type="text" value="10, 5, 2"/>
+</div>
+<div class="input-section">
+<label for="numSteps">Número de pasos:</label>
+<input id="numSteps" type="number" value="10"/>
+<button id="simulateBtn">Simular</button>
+</div>
+<div id="chart"></div>
+<p class="note">
+<strong>Consejos:</strong>
+<br/>- «Supervivencia a la siguiente etapa» significa que si estás en la etapa i, la probabilidad de pasar a la etapa i+1.
+    <br/>- «Recurrencia» a menudo significa permanecer en la misma etapa durante un paso de tiempo adicional.
+    <br/>- «Fecundidad» se refiere a cuántos nuevos individuos produce una etapa (generalmente ingresan a la primera etapa).
+    <br/>- Puedes experimentar con cualquier estructura de transición que desees. 
+  </p>
+<script>
+    // Grab references to elements
+    const numStagesInput  = document.getElementById('numStages');
+    const buildMatrixBtn  = document.getElementById('buildMatrixBtn');
+    const matrixInputsDiv = document.getElementById('matrixInputs');
+    const initialDistInput= document.getElementById('initialDist');
+    const numStepsInput   = document.getElementById('numSteps');
+    const simulateBtn     = document.getElementById('simulateBtn');
+    const chartDiv        = document.getElementById('chart');
+
+    // We'll store references to the input elements we generate
+    let fecundityInputs   = [];
+    let survivalInputs    = [];
+    let recurrenceInputs  = [];
+
+    // 1. BUILD THE INPUT TABLES DYNAMICALLY
+    buildMatrixBtn.addEventListener('click', buildInputFields);
+
+    function buildInputFields() {
+      // Clear existing
+      matrixInputsDiv.innerHTML = '';
+
+      // Read number of stages
+      const n = parseInt(numStagesInput.value, 10);
+      if (isNaN(n) || n < 1) {
+        alert('Please enter a valid number of stages.');
+        return;
+      }
+
+      // We'll create three sections:
+      // A) Fecundity row (how many new individuals each stage produces)
+      // B) Survival to next stage (size n-1), 
+      // C) Recurrence (prob staying in same stage) for n-1 stages 
+      //    (or you can adapt as needed).
+
+      fecundityInputs = [];
+      survivalInputs  = [];
+      recurrenceInputs= [];
+
+      // A) Fecundity row
+      let fecTable = document.createElement('table');
+      let fecCaption = document.createElement('caption');
+      fecCaption.textContent = 'Fecundity (offspring from each stage into Stage 1)';
+      fecTable.appendChild(fecCaption);
+      let fecTr = document.createElement('tr');
+      for(let i=0; i<n; i++){
+        let td = document.createElement('td');
+        let inp = document.createElement('input');
+        inp.type = 'number'; 
+        inp.step = 'any';
+        inp.value = '0'; 
+        td.innerHTML = `Stage ${i+1}<br/>`;
+        td.appendChild(inp);
+        fecTr.appendChild(td);
+        fecundityInputs.push(inp);
+      }
+      fecTable.appendChild(fecTr);
+      matrixInputsDiv.appendChild(fecTable);
+
+      // B) Survival to next stage
+      // For n stages, we typically have n-1 survival transitions (Stage i -> i+1)
+      if(n > 1){
+        let surTable = document.createElement('table');
+        let surCaption = document.createElement('caption');
+        surCaption.textContent = 'Survival to Next Stage (Stage i -> Stage i+1)';
+        surTable.appendChild(surCaption);
+        let surTr = document.createElement('tr');
+
+        for(let i=0; i<n-1; i++){
+          let td = document.createElement('td');
+          let inp = document.createElement('input');
+          inp.type = 'number';
+          inp.step = 'any';
+          inp.value = '0.5'; 
+          td.innerHTML = `S(${i+1}->${i+2})<br/>`;
+          td.appendChild(inp);
+          surTr.appendChild(td);
+          survivalInputs.push(inp);
+        }
+        surTable.appendChild(surTr);
+        matrixInputsDiv.appendChild(surTable);
+      }
+
+      // C) Recurrence (prob of staying in same stage)
+      // This is also typically n-1, except in some matrix designs you might allow Stage n to remain Stage n.
+      let recTable = document.createElement('table');
+      let recCaption = document.createElement('caption');
+      recCaption.textContent = 'Recurrence (Stage i -> i)';
+      recTable.appendChild(recCaption);
+      let recTr = document.createElement('tr');
+      for(let i=1; i<n; i++){
+        let td = document.createElement('td');
+        let inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = 'any';
+        inp.value = '0.0';
+        td.innerHTML = `R(${i+1}->${i+1})<br/>`;
+        td.appendChild(inp);
+        recTr.appendChild(td);
+        recurrenceInputs.push(inp);
+      }
+      recTable.appendChild(recTr);
+      matrixInputsDiv.appendChild(recTable);
+    }
+
+    // 2. CREATE AN LMATRIX FROM THE INPUT
+    function createLMatrixFromInputs() {
+      // Read number of stages
+      const n = parseInt(numStagesInput.value, 10);
+      let lm = new LMatrix(n);
+
+      // A) Fecundities go in row 0 => LMatrix sets these in m[0][*] 
+      // We can do: "LM_AddFecundity" or do it manually with LM_SetOneRelation
+      // By definition in this LMatrix class, "fromState=j, toState=0" => fecundity
+      for(let j=0; j<n; j++){
+        let fVal = parseFloat(fecundityInputs[j].value) || 0;
+        // LM_SetOneRelation(fromState=j, toState=0, value)
+        lm.LM_SetOneRelation(j, 0, fVal);
+      }
+
+      // B) Survival => stage i -> i+1
+      // i in [0..n-2], so fromState=i => toState=i+1
+      for(let i=0; i<survivalInputs.length; i++){
+        let sVal = parseFloat(survivalInputs[i].value) || 0;
+        lm.LM_SetOneRelation(i, i+1, sVal);
+      }
+
+      // C) Recurrence => stage i -> i
+      // for i in [1..n-1], index in recurrenceInputs => recurrenceInputs[i-1]
+      // Because the first stage typically doesn't "stay" if we are using that structure 
+      // (though it could be adapted).
+      for(let i=1; i<n; i++){
+        let rVal = parseFloat(recurrenceInputs[i-1].value) || 0;
+        lm.LM_SetOneRelation(i, i, rVal);
+      }
+
+      return lm;
+    }
+
+    // 3. SIMULATE ON CLICK
+    simulateBtn.addEventListener('click', () => {
+      const n = parseInt(numStagesInput.value, 10);
+      if(isNaN(n) || n < 1){
+        alert('Number of stages invalid. Click "Build Input Fields" first.');
+        return;
+      }
+
+      // Create the LMatrix from user inputs
+      let lmat = createLMatrixFromInputs();
+
+      // Set initial population
+      let pop0 = initialDistInput.value.split(',').map(x => parseFloat(x.trim()));
+      if(pop0.length !== n){
+        alert(`The initial population vector must have ${n} entries.`);
+        return;
+      }
+      lmat.LM_SetPopulation(pop0);
+
+      // Time steps
+      const steps = parseInt(numStepsInput.value, 10);
+
+      // Step forward & record
+      let populations = [];
+      populations.push([...lmat.popvec]); // initial
+      for(let t = 1; t <= steps; t++){
+        lmat.LM_StepForward();
+        populations.push([...lmat.popvec]);
+      }
+
+      // Plot with Plotly
+      const timeArray = Array.from({length: steps + 1}, (_, i)=>i);
+      let traces = [];
+      for(let stageIdx=0; stageIdx<n; stageIdx++){
+        let yVals = populations.map(vec => vec[stageIdx]);
+        traces.push({
+          x: timeArray,
+          y: yVals,
+          mode: 'lines+markers',
+          name: `Stage ${stageIdx+1}`
+        });
+      }
+
+      let layout = {
+        title: 'Population Over Time',
+        xaxis: { title: 'Time Step' },
+        yaxis: { title: 'Population Size' }
+      };
+
+      Plotly.newPlot(chartDiv, traces, layout);
+    });
+
+    // 4. Initialize default
+    buildInputFields(); // Build with default "3" stages on load
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>API de Genética de Poblaciones - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script defer="" src="/apps/api/population-genetics/population-genetics.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">API de la aplicación</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Interfaces programables compartidas para la primera familia de aplicaciones remediadas.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traducción automática sin revisión. Consulte la versión inglesa para verificar el contenido.</p>
+<section class="hero-card">
+<p class="eyebrow">API de Genética de Poblaciones</p>
+<h1>Interfaces de simulación programables para el seguimiento de alelos, el flujo génico y la modelización del ciclo vital.</h1>
+<p class="lede lede-strong">
+        Esta superficie de API es la primera capa técnica de remediación detrás de las páginas de aplicaciones estandarizadas.
+        Expone funciones de simulación reutilizables para uso en el navegador y pruebas basadas en nodos.
+      </p>
+</section>
+<section class="content-card">
+<p class="section-kicker">Interfaces disponibles</p>
+<div class="api-reference">
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Seguimiento de alelos</h3>
+<span class="api-badge">Prototipo</span>
+</div>
+<p>Ejecutar simulaciones de frecuencia alélica a través de configuraciones de deriva, selección, mutación y migración.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.alleleTracker.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familia</strong><span>Genética de poblaciones</span></div>
+<div><strong>Utilizado por</strong><span><a href="/apps/allele-tracker/">Seguimiento de alelos</a></span></div>
+<div><strong>Forma de entrada</strong><span>Objeto de parámetros de simulación</span></div>
+<div><strong>Estado</strong><span>Módulo de API familiar consumible en navegador y nodos compartido.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Mapa de flujo génico</h3>
+<span class="api-badge">Prototipo</span>
+</div>
+<p>Ejecutar simulaciones de cambio poblacional espacial para movimiento, barreras y estructura de dispersión.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.geneFlowMapper.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familia</strong><span>Genética de poblaciones</span></div>
+<div><strong>Utilizado por</strong><span><a href="/apps/gene-flow-mapper/">Mapa de flujo génico</a></span></div>
+<div><strong>Forma de entrada</strong><span>Objeto de parámetros de simulación</span></div>
+<div><strong>Estado</strong><span>Módulo de API familiar consumible en navegador y nodos compartido.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Modelador de ciclo vital</h3>
+<span class="api-badge">Prototipo</span>
+</div>
+<p>Proyectar poblaciones estructuradas por etapas o edad a lo largo de intervalos repetidos.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.lifeCycleModeler.projectPopulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familia</strong><span>Genética de poblaciones y cambio poblacional</span></div>
+<div><strong>Utilizado por</strong><span><a href="/apps/life-cycle-modeler/">Modelador de ciclo vital</a></span></div>
+<div><strong>Forma de entrada</strong><span>Objeto de parámetros de proyección</span></div>
+<div><strong>Estado</strong><span>Módulo de API familiar consumible en navegador y nodos compartido.</span></div>
+</div>
+</article>
+</div>
+</section>
+<section class="content-card">
+<p class="section-kicker">Notas</p>
+<div class="info-grid">
+<article class="info-card">
+<h3>Propósito</h3>
+<p>Proporcionar una superficie de motor estable que pueda ser ejercitada por pruebas y reutilizada por las aplicaciones orientadas al navegador a medida que continúe la remediación.</p>
+</article>
+<article class="info-card">
+<h3>Estado actual</h3>
+<p>Esta es la primera API familiar compartida, no un servicio de producción final respaldado por servidor. Está destinada a reemplazar la lógica heredada opaca con módulos inspeccionables y probables.</p>
+</article>
+</div>
+</section>
+<footer class="footer-card">
+<div>
+<h3>API de Genética de Poblaciones</h3>
+<p>El siguiente paso técnico es conectar las interfaces de usuario heredadas a esta capa compartida de motor y ampliar la cobertura de pruebas más allá de las comprobaciones de contrato.</p>
+</div>
+<small>Actualizado el 28 de marzo de 2026</small>
+</footer>
+</div>
+</body>
+</html>

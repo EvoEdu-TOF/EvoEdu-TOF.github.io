@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pré-leitura: Mecanismos Centrais — evo-edu.org</title>
+<style>
+    /* Same CSS as above */
+    :root {
+      --primary: #2c6fbb;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --border: #dee2e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #fff;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 0;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a { color: white; text-decoration: none; font-weight: bold; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    nav a { color: white; text-decoration: none; }
+    main { padding: 2rem 0; }
+    footer {
+      background-color: var(--light);
+      color: var(--gray);
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 { margin: 1.5rem 0 1rem; }
+    p, ul { margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    .btn:hover { background-color: #1e5aa8; }
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; gap: 0.75rem; }
+      header .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="/">evo-edu.org</a>
+<nav>
+<ul>
+<li><a href="/">Início</a></li>
+<li><a href="/apps">Aplicativos</a></li>
+<li><a href="/notebook">Caderno</a></li>
+<li><a href="/resources">Recursos</a></li>
+</ul>
+</nav>
+</div>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<main class="container">
+<h1>Pré-leitura: Mecanismos Centrais da Evolução</h1>
+<p><em>Excerto do <a href="/notebook">Caderno Sobre a Evolução</a>, Seção III</em></p>
+<h2>Mudança Adaptativa vs. Não Adaptativa</h2>
+<p>Nem toda mudança evolutiva é impulsionada pela seleção natural:</p>
+<ul>
+<li><strong>Mudança adaptativa</strong> é moldada pela seleção natural ou sexual para aumentar a aptidão.</li>
+<li><strong>Mudança não adaptativa</strong> surge da deriva genética, viés de mutação, restrições desenvolvimentais ou contingência histórica.</li>
+</ul>
+<h2>Mecanismos Centrais</h2>
+<h3>Deriva Genética</h3>
+<p>Mudança aleatória nas frequências alélicas devido ao erro de amostragem, especialmente em populações pequenas. A deriva pode causar a fixação ou perda de alelos mesmo que sejam neutros (nem benéficos nem prejudiciais). Esta é a força dominante na <strong>Rastreador de Alelos</strong> quando a seleção é definida como zero.</p>
+<h3>Seleção Natural</h3>
+<p>Sobrevivência e reprodução diferencial de indivíduos com certas características hereditárias. Nos modelos de genética de populações, a seleção é quantificada por um <em>coeficiente de seleção (s)</em>. Mesmo uma seleção fraca pode superar a deriva em populações grandes.</p>
+<h3>Fluxo Gênico (Migração)</h3>
+<p>O movimento de alelos entre populações via migração. O fluxo gênico homogeneiza populações e pode introduzir nova variação ou contrapor a seleção local.</p>
+<h3>Mutação</h3>
+<p>A fonte última de variação genética. As taxas de mutação são tipicamente baixas, mas determinam a entrada de novos alelos em uma população.</p>
+<h2>Teoria Neutra</h2>
+<p>Motoo Kimura propôs que a maioria da mudança evolutiva no nível molecular deve-se à deriva atuando sobre mutações neutras — não à seleção. O <strong>Rastreador de Alelos</strong> pode modelar isso definindo a seleção como zero e observando a fixação devido apenas à deriva.</p>
+<a class="btn" href="/apps/allele-tracker">Proceder para o Rastreador de Alelos</a>
+<a class="btn" href="/notebook#core-mechanisms">Ler Seção Completa do Caderno</a>
+</main>
+<footer>
+<div class="container">
+<p>© <span id="year">2024</span> evo-edu.org. Plataforma educacional de acesso aberto.</p>
+<p>
+<a href="https://github.com/evo-edu">GitHub</a> • 
+      <a href="mailto:admin@evo-edu.org">Contato</a> • 
+      <a href="/disclaimer">Aviso Legal</a>
+</p>
+</div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

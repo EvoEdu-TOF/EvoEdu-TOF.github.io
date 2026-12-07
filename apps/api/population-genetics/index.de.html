@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Population Genetics API - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<script defer="" src="/apps/api/population-genetics/population-genetics.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">App API</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Geteilte programmierbare Schnittstellen für die erste remediierte App-Familie.</p>
+</div>
+<nav class="site-nav" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<section class="hero-card">
+<p class="eyebrow">Population Genetics API</p>
+<h1>Programmierschnittstellen zur Simulation für das Tracking von Allelen, Genfluss und Lebenszyklusmodellierung.</h1>
+<p class="lede lede-strong">
+        Diese API-Oberfläche ist die erste technische Remediationsschicht hinter den standardisierten App-Seiten.
+        Sie stellt wiederverwendbare Simulationsfunktionen für den Browser und node-basierte Tests bereit.
+      </p>
+</section>
+<section class="content-card">
+<p class="section-kicker">Verfügbare Schnittstellen</p>
+<div class="api-reference">
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Allele-Tracker</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Führen Sie Simulationen der Allelfrequenz über Drift, Selektion, Mutation und Migrationseinstellungen durch.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.alleleTracker.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Populationsgenetik</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/allele-tracker/">Allele-Tracker</a></span></div>
+<div><strong>Eingabegestalt</strong><span>Objekt der Simulationsparameter</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul, das vom Browser und von Node konsumiert werden kann.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Genfluss-Kartierer</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Führen Sie räumliche Simulationsmodelle der Populationsveränderung für Bewegung, Barrieren und Dispersionsstruktur durch.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.geneFlowMapper.runSimulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Populationsgenetik</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/gene-flow-mapper/">Genfluss-Kartierer</a></span></div>
+<div><strong>Eingabegestalt</strong><span>Objekt der Simulationsparameter</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul, das vom Browser und von Node konsumiert werden kann.</span></div>
+</div>
+</article>
+<article class="api-endpoint">
+<div class="api-endpoint-header">
+<h3>Lebenszyklus-Modellierer</h3>
+<span class="api-badge">Prototyp</span>
+</div>
+<p>Projizieren Sie populationsstadien- oder altersstrukturierte Populationen über wiederholte Intervalle hinweg.</p>
+<div class="api-signature"><code>window.evoEduApis.populationGenetics.lifeCycleModeler.projectPopulation(params)</code></div>
+<div class="api-meta">
+<div><strong>Familie</strong><span>Populationsgenetik und Populationsveränderung</span></div>
+<div><strong>Verwendet von</strong><span><a href="/apps/life-cycle-modeler/">Lebenszyklus-Modellierer</a></span></div>
+<div><strong>Eingabegestalt</strong><span>Objekt der Projektionsparameter</span></div>
+<div><strong>Status</strong><span>Geteiltes Familien-API-Modul, das vom Browser und von Node konsumiert werden kann.</span></div>
+</div>
+</article>
+</div>
+</section>
+<section class="content-card">
+<p class="section-kicker">Hinweise</p>
+<div class="info-grid">
+<article class="info-card">
+<h3>Zweck</h3>
+<p>Bereitstellen einer stabilen Engine-Oberfläche, die von Tests ausgeübt und von den browserseitigen Apps als Remediation wiederverwendet werden kann.</p>
+</article>
+<article class="info-card">
+<h3>Aktueller Status</h3>
+<p>Dies ist eine erste gemeinsame Familien-API und kein endgültiger, servergestützter Produktionsservice. Sie soll undurchsichtige Legacy-Logik durch überprüfbare, testbare Module ersetzen.</p>
+</article>
+</div>
+</section>
+<footer class="footer-card">
+<div>
+<h3>Population Genetics API</h3>
+<p>Der nächste technische Schritt besteht darin, die Legacy-Benutzeroberflächen mit dieser gemeinsamen Engine-Schicht zu verbinden und den Testumfang über Vertragsprüfungen hinaus zu erweitern.</p>
+</div>
+<small>Aktualisiert am 28. März 2026</small>
+</footer>
+</div>
+</body>
+</html>

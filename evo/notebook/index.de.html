@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Notebook zur Evolution - evo-edu.org</title>
+<link href="/shared/evo-edu.css" rel="stylesheet"/>
+<script defer="" src="/shared/evo-shell.js"></script>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<div class="site-shell notebook-shell">
+<header class="site-topbar">
+<div class="brand-block">
+<span class="brand-mark">Konzeptionelle Grundlage</span>
+<a href="/">evo-edu.org</a>
+<p class="brand-summary">Das Notebook benötigt umfangreiche inhaltliche Arbeit, sollte aber bereits in die Struktur von evo-edu.org integriert sein.</p>
+</div>
+<nav class="site-nav" data-current="notebook" data-evo-nav=""></nav>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Automatisch übersetzter, ungeprüfter Entwurf. Prüfen Sie den Inhalt anhand der englischen Version.</p>
+<section class="hero-card">
+<p class="eyebrow">Notebook zur Evolution</p>
+<h1>Konzeptionelle Verankerung für Lernende, die mehr als nur eine App-Startseite benötigen.</h1>
+<p class="lede lede-strong">
+        Das Notebook ist noch nicht fertiggestellt, sollte aber als erklärendes Rückgrat von evo-edu.org dienen:
+        ein Ort für die strukturierte Behandlung von Konzepten, Evidenz, Geschichte und häufigen Missverständnissen.
+      </p>
+</section>
+<main>
+<div class="section-card" data-load="eager" data-src="/notebook/intro.html">
+<h3>I. Einleitung</h3>
+<p class="meta">Kernkonzepte und Umfang</p>
+<p class="excerpt">Was Evolution ist, was sie nicht ist, und wie sich adaptive von nicht-adaptiven Veränderungen unterscheiden.</p>
+<button class="button-link expand-btn" type="button">Zeigen</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card" data-load="lazy" data-src="/notebook/concepts/allele-frequency-change.html">
+<h3>Änderung der Allelfrequenz</h3>
+<p class="meta">Pilot für den Denkstufen-Rahmen</p>
+<p class="excerpt">Eine kompakte Konzeptseite, die Drift, Selektion, Mutation, Migration, Modell-Evidenz und Quellenspur-Arbeit verbindet.</p>
+<button class="button-link expand-btn" type="button">Zeigen</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card" data-load="lazy" data-src="/notebook/historical-overview/punctuated-equilibria.html">
+<h3>Punktuelle Gleichgewichte</h3>
+<p class="meta">Historischer Überblick und konzeptionelle Interpretation</p>
+<p class="excerpt">Eine historisch nuancierte Darstellung von Stase, Artbildung und der Interpretation des Fossilienaufzeichnungs.</p>
+<button class="button-link expand-btn" type="button">Zeigen</button>
+<div class="content" hidden=""></div>
+</div>
+<div class="section-card">
+<h3>Wissenschaftliche Tugenden</h3>
+<p class="meta">Denk- und Verhaltensgewohnheiten für die Forschung</p>
+<p class="excerpt">Nutzen Sie Neugier, Ehrlichkeit, Skepsis, Aufmerksamkeit, Demut gegenüber der Evidenz und die Bereitschaft zur Revision als explizite Lernziele statt als Hintergrundannahmen.</p>
+<a class="button-link" href="/evo/scientific-virtues/">Seite öffnen</a>
+</div>
+</main>
+<footer class="footer-card">
+<div>
+<h3>Status des Notebooks</h3>
+<p>Diese Oberfläche ist nun visuell mit evo-edu.org abgestimmt, das Notebook benötigt jedoch weiterhin umfangreiche redaktionelle und strukturelle Arbeit.</p>
+</div>
+<small>Aktualisiert am 28. März 2026</small>
+</footer>
+</div>
+<script>
+    document.querySelectorAll('.section-card[data-load="eager"]').forEach((card) => {
+      loadSection(card, true);
+    });
+
+    document.querySelectorAll('.expand-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.section-card');
+        const contentDiv = card.querySelector('.content');
+        const isHidden = contentDiv.hasAttribute('hidden');
+        if (isHidden && !contentDiv.dataset.loaded) {
+          loadSection(card, false);
+        }
+        if (isHidden) {
+          contentDiv.removeAttribute('hidden');
+          btn.textContent = 'Hide';
+        } else {
+          contentDiv.setAttribute('hidden', '');
+          btn.textContent = 'Show';
+        }
+      });
+    });
+
+    async function loadSection(card, showImmediately) {
+      const src = card.dataset.src;
+      const contentDiv = card.querySelector('.content');
+      const button = card.querySelector('.expand-btn');
+      try {
+        const response = await fetch(src);
+        contentDiv.innerHTML = await response.text();
+        contentDiv.dataset.loaded = 'true';
+        if (showImmediately) {
+          contentDiv.removeAttribute('hidden');
+          button.textContent = 'Hide';
+        }
+      } catch (err) {
+        contentDiv.innerHTML = '<p>Error loading content.</p>';
+        contentDiv.dataset.loaded = 'true';
+        contentDiv.removeAttribute('hidden');
+        button.textContent = 'Hide';
+      }
+    }
+
+    document.addEventListener('click', async (event) => {
+      if (!event.target.classList.contains('biblio-toggle')) {
+        return;
+      }
+      const button = event.target;
+      const bibKey = button.dataset.bibKey;
+      const bibDiv = document.getElementById(`biblio-${bibKey}`);
+      if (!bibDiv) {
+        return;
+      }
+      if (!bibDiv.dataset.loaded) {
+        try {
+          const response = await fetch(`/notebook/bibliography/${bibKey}-bib.json`);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const items = await response.json();
+          const html = items.map((item) =>
+            `${item.authors} (${item.year}). ${item.title}. <em>${item.journal}</em> ${item.volume ? item.volume + ':' : ''} ${item.pages}.`
+          ).join('<br><br>');
+          bibDiv.innerHTML = `<h3>References</h3><div>${html}</div>`;
+          bibDiv.dataset.loaded = 'true';
+        } catch (err) {
+          bibDiv.innerHTML = `<p><em>Failed to load references: ${err.message}</em></p>`;
+        }
+      }
+      if (bibDiv.hasAttribute('hidden')) {
+        bibDiv.removeAttribute('hidden');
+      } else {
+        bibDiv.setAttribute('hidden', '');
+      }
+    });
+  </script>
+</body>
+</html>

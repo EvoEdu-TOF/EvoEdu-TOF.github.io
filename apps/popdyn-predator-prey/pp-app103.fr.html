@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulation Prédateur–Proie</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    h1 { color: #2e6e4c; }
+    .controls, .export, .batch {
+      margin: 1em 0;
+    }
+    label {
+      display: inline-block;
+      width: 150px;
+    }
+    input {
+      width: 100px;
+    }
+    #chart {
+      background: white;
+      border: 1px solid #ccc;
+      width: 800px;
+      height: 400px;
+    }
+    #statistics {
+      margin-top: 1em;
+      font-size: 1.1em;
+    }
+  </style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Traduction automatique non révisée. Consultez la version anglaise pour vérifier le contenu.</p>
+<h1>Simulation Prédateur–Proie</h1>
+<div class="controls">
+<label>Taux de Naissance des Proies :</label><input id="preyBirth" step="0.01" type="number" value="0.1"/><br/>
+<label>Taux de Mortalité des Prédateurs :</label><input id="predDeath" step="0.01" type="number" value="0.1"/><br/>
+<label>Taux de Prédation :</label><input id="predation" step="0.001" type="number" value="0.01"/><br/>
+<label>Taux de Conversion :</label><input id="conversion" step="0.001" type="number" value="0.01"/><br/>
+<label>Proies Initiales :</label><input id="initialPrey" type="number" value="40"/><br/>
+<label>Prédateurs Initiaux :</label><input id="initialPred" type="number" value="9"/><br/>
+<label>Capacité de Charge :</label><input id="carryingCapacity" type="number" value="100"/><br/>
+<label>Seuil d'Extinction :</label><input id="extinctionThreshold" type="number" value="1"/><br/>
+<label>Graine du GPRN :</label><input id="seed" type="text" value="seed123"/><br/>
+<button onclick="startSimulation()">Démarrer</button>
+<button id="pauseResumeBtn" onclick="togglePauseResume()">Pause</button>
+<button onclick="resetSimulation()">Réinitialiser</button>
+</div>
+<div class="export">
+<button onclick="exportParameters()">Exporter les Paramètres (JSON)</button>
+<button onclick="importParameters()">Importer les Paramètres (JSON)</button>
+<button onclick="exportResults()">Exporter les Résultats (JSON)</button>
+<button onclick="exportCSV()">Exporter les Résultats (CSV)</button>
+<button onclick="downloadPlotlyChart('png')">Télécharger le Graphique (PNG)</button>
+<button onclick="downloadPlotlyChart('svg')">Télécharger le Graphique (SVG)</button>
+<input id="paramFile" style="display:none" type="file">
+</div>
+<div class="batch">
+<h3>Exécuteur par Lots</h3>
+<label>Taille du Lot :</label><input id="batchSize" min="1" type="number" value="5"/><br/>
+<button onclick="runBatchSimulations()">Exécuter le Lot</button>
+<button onclick="exportBatchResults()">Télécharger les Résultats du Lot (JSON)</button>
+</div>
+<div id="chart"></div>
+<div id="statistics"></div>
+<div id="summary"></div>
+<script>
+    let timer = null, time = 0, data = [], prey, predator, params = {}, batchResults = [], paused = false;
+
+    function updateStatistics() {
+      document.getElementById("statistics").innerHTML =
+        `<strong>Step:</strong> ${time} &nbsp; | &nbsp; <strong>Prey:</strong> ${prey.toFixed(2)} &nbsp; | &nbsp; <strong>Predator:</strong> ${predator.toFixed(2)}`;
+    }
+
+    function togglePauseResume() {
+      if (paused) {
+        timer = setInterval(stepSimulation, 100);
+        document.getElementById("pauseResumeBtn").textContent = "Pause";
+      } else {
+        clearInterval(timer);
+        document.getElementById("pauseResumeBtn").textContent = "Resume";
+      }
+      paused = !paused;
+    }
+
+    function stepSimulation() {
+      if (time >= 100 || (prey < params.extinctionThreshold && predator < params.extinctionThreshold)) {
+        clearInterval(timer);
+        return;
+      }
+      const dPrey = params.preyBirth * prey * (1 - prey / params.carryingCapacity) - params.predation * prey * predator;
+      const dPred = params.conversion * prey * predator - params.predDeath * predator;
+      prey += dPrey;
+      predator += dPred;
+      if (prey < 0) prey = 0;
+      if (predator < 0) predator = 0;
+      data.push({ time, prey, predator });
+      time++;
+      updateChart();
+      updateStatistics();
+    }
+
+    function startSimulation() {
+      params = getParameters();
+      data = [];
+      prey = params.initialPrey;
+      predator = params.initialPred;
+      time = 0;
+      paused = false;
+      document.getElementById("pauseResumeBtn").textContent = "Pause";
+
+      if (timer) clearInterval(timer);
+      timer = setInterval(stepSimulation, 100);
+      updateStatistics();
+    }
+
+    function resetSimulation() {
+      if (timer) clearInterval(timer);
+      data = [];
+      prey = predator = time = 0;
+      updateChart();
+      document.getElementById("pauseResumeBtn").textContent = "Pause";
+      paused = false;
+      updateStatistics();
+    }
+
+    function getParameters() {
+      return {
+        preyBirth: parseFloat(document.getElementById("preyBirth").value),
+        predDeath: parseFloat(document.getElementById("predDeath").value),
+        predation: parseFloat(document.getElementById("predation").value),
+        conversion: parseFloat(document.getElementById("conversion").value),
+        initialPrey: parseFloat(document.getElementById("initialPrey").value),
+        initialPred: parseFloat(document.getElementById("initialPred").value),
+        carryingCapacity: parseFloat(document.getElementById("carryingCapacity").value),
+        extinctionThreshold: parseFloat(document.getElementById("extinctionThreshold").value),
+        seed: document.getElementById("seed").value
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="pt" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Notas e limites do modelo</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+<style type="text/css">body{max-width:860px;margin:3rem auto;padding:0 24px;color:#203730;background:#f5f3eb;font:17px/1.75 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:2.6rem}h2{margin-top:2.5rem}a{color:#236b55}math[display=block]{overflow-x:auto;max-width:100%;margin:1.5em 0}code{overflow-wrap:anywhere}</style>
+<meta content="automated-unreviewed" name="scisiteforge:translation-review"/><meta content="78bb257217a9250cfbc6d6e2c7d51b5f189e987114cfc2396881d4d51be67815" name="evo-edu:glossary-sha256"/><script src="/shared/evo-localization.js" defer></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Notas e limites do modelo</h1>
+</header><p class="translation-quality-disclaimer" style="padding:1em; background:#fff3cd; color:#332b00; border:1px solid #a77b00;">Tradução automática não revisada. Consulte a versão em inglês para verificar o conteúdo.</p>
+<h1 id="model-notes-and-boundaries">Notas e limites do modelo</h1>
+<p><a href="index.html">Retornar à explicação ilustrada</a>.</p>
+<p>20 de setembro de 2026. Estes são cálculos do projeto e auditorias de fontes, não estimativas empíricas de parâmetros ou achados revisados externamente por pares. A seleção de constituintes e as identidades de busca são matemáticas estabelecidas; não se faz alegação de primeira descoberta.</p>
+<h2 id="foraging">Um modelo de forrageamento físico</h2>
+<p>Suponha que uma viagem colete energia utilizável G e incorra custo metabólico C. Em geral, C depende de uma integral de potência metabólica ao longo da viagem, incluindo velocidade, carga e estado. Sob a suposição especial de um custo efetivo constante c por unidade de distância, custos de manuseio iguais, recompensas iguais e riscos comparáveis, a energia líquida é U = G − cL.</p>
+<p>A cena usa o lar H=(0,0) e pontos de recurso A=(3,0), B=(3,4), C=(0,4), D=(6,4). Cada recurso fornece 10 unidades arbitrárias de energia. O candidato A segue H→A→D→B→C→H, com comprimento 18; o candidato B segue H→B→A→D→C→H, com comprimento 24. Estes são dois candidatos especificados, não ótimos assertivos do conjunto completo de rotas.</p>
+<p>Suponha pesos reprodutivos wA = 1 + βUA e wB = 1 + βUB. Ambos permanecem positivos ao longo do intervalo de controle exibido. Para a frequência inicial de A, p, a amostragem proporcional de pais fornece a frequência selecionada</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>S</mi></msub><mo>=</mo><mfrac><mrow><mi>p</mi><msub><mi>w</mi><mi>A</mi></msub></mrow><mrow><mi>p</mi><msub><mi>w</mi><mi>A</mi></msub><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>w</mi><mi>B</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_S=\frac{pw_A}{pw_A+(1-p)w_B}.
+</annotation></semantics></math></p>
+<p>Com mutação simétrica de inversão de tipo μ, as probabilidades de descendentes selecionados e neutros são μ+(1−2μ)pS e μ+(1−2μ)p. Uma contagem finita N tem contagens binomiais com essas probabilidades, portanto estes são <strong>expectativas</strong>, não necessariamente frações realizadas atingíveis em uma população. Sua diferença esperada de energia líquida de descendentes é</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>μ</mi><mo form="postfix" stretchy="false">)</mo><mfrac><mrow><mi>β</mi><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>U</mi><mi>A</mi></msub><mo>−</mo><msub><mi>U</mi><mi>B</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>p</mi><msub><mi>w</mi><mi>A</mi></msub><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>w</mi><mi>B</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1-2\mu)\frac{\beta p(1-p)(U_A-U_B)^2}{pw_A+(1-p)w_B}.
+</annotation></semantics></math></p>
+<p>Este é não negativo para o intervalo de parâmetros declarado. A positividade estrita requer ambas as variantes, retornos desiguais, sensibilidade reprodutiva positiva e transmissão retida. Definir μ=1/2 apaga a transmissão. Custo zero de viagem ou sensibilidade reprodutiva zero também remove a vantagem neste cenário de recompensa igual.</p>
+<p>Em c=1, β=1/4, p=1/2, μ=0, as energias são 22 e 16; os pesos são 6,5 e 5; a frequência esperada de A é 13/23; o ganho líquido de energia esperado é 9/23. A verificação da biblioteca padrão abrange 459 comparações de censo finito, três regimes adversos e 24 verificações de ponto de controle. Um caminho mais longo pode vencer com mais recompensa, menor risco ou um ambiente de avaliação alterado.</p>
+<p>O tipo herdado pode representar uma política ou uma regra de aprendizagem. Uma rota aprendida individualmente não é, portanto, geneticamente herdada. As observações de abelhas citadas na história concernem pontos finais comportamentais; um modelo reprodutivo de abelha social também precisaria de transmissão ao nível da colônia e de produção reprodutiva.</p>
+<h2 id="formal-counters">O que os contadores formais anteriores estabelecem</h2>
+<p><strong>Família ambiental local.</strong> Os bits ambientais E são amostrados antes da execução. Um candidato x recebe recompensas locais positivas ao corresponder a E. Interações de vizinho mais próximo fixas podem ser incluídas quando uma mudança de interação de um bit for menor que a recompensa de correspondência. Retener estritamente mutações de um bit melhoradoras então fornece</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo form="postfix" stretchy="false">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><mi>n</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(X_t=E)\ge 1-\frac n2 e^{-t/n}.
+</annotation></semantics></math></p>
+<p>A mutação neutra inicializada uniformemente tem probabilidade de ter sido atingida no máximo (t+1)2^(−n). Em n=64 e t=414, o processo selecionado tem sucesso com probabilidade aproximada de 0,953808 após 415 avaliações; o limite de 'ever-hit' neutro é aproximadamente 2,25×10⁻¹⁷. Esta é uma idealização de busca local/seleção forte com feedback exato, não um teorema de censo finito sobre complexidade organismal.</p>
+<p><strong>Exemplo de permutação.</strong> Nos quatro paisagens de correspondência de dois bits, consulte 00 e, em seguida, 11 se sua pontuação for zero; caso contrário, 01. Esta política adaptativa tem sucesso com probabilidade 3/4; consultar 00 e, em seguida, 01 tem sucesso com probabilidade 1/2. Em todas as doze permutações igualmente ponderadas do histograma (0,1,1,2), ambas têm sucesso com probabilidade 1/2. Ambas as políticas realizam consultas distintas.</p>
+<p><strong>Medidas induzidas.</strong> Seja Q uma distribuição de saída aleatória e T um alvo fixo. A desigualdade de Markov fornece Pr(Q(T)≥a)≤E(Q(T))/a. Substituir o numerador por |T|/N exige essa média para T; um baricentro uniforme fornece-o para todo alvo. O volume do simplex uniforme fornece adicionalmente uma cauda simpleston (1−a)^(N−1). O modelo ambiental local induz uma lei de suporte finito com um baricentro uniforme, mas com caudas diferentes. Para n=8, após 36 tentativas, sua cauda de alvo fixo em a=.95 é 1/256, enquanto a cauda do simplex é .05²⁵⁵. O evento concerne à probabilidade de alvo da distribuição de saída desenhada. Não é a probabilidade incondicional de sucesso de um alvo fixo separadamente.</p>
+<p><strong>Rastreamento biológico finito.</strong> Um processo Wright–Fisher finito separado, com dois tipos, fundadores equilibrados, feedback reprodutivo informativo, transmissão hereditária e persistência ambiental superior a um meio, possui uma vantagem de seleção esperada sobre a neutralidade correspondente em cada geração subsequente finita. A mutação positiva fornece um limite inferior estacionário. Para N=4, s=1, μ=1/16 e persistência 3/4, o ganho de pagamento estacionário é 496015/10375232, aproximadamente 0.047807606. Ele modela as taxas reprodutivas esperadas, não o custo elementar de realizá-las por meio de encontros.</p>
+<p><strong>Recursos elementares.</strong> Para k testes IID por candidato, cada um com probabilidade de aprovação r, a descoberta confirmada com custos de rejeição antecipada é (1−r^k)/[(1−r)r^k] em expectativa. O custo de testes completos indivisíveis é k/r^k. Sua razão é k(1−r)/(1−r^k). Ambos os custos permanecem exponenciais para r fixo, e candidatos frescos ilimitados são assumidos para a expectativa. Isso altera a métrica de recursos, preservando o resultado de simulação de chamadas iguais de Ewert–Marks.</p>
+<h2 id="theobald">Por que a nota favorável de Theobald é qualificada</h2>
+<p>Para q=(.9,.1) e q′=(.8,.2), a expressão Σq(q′−q) é igual a −.08. Isso contradiz diretamente a afirmação da nota de que é não negativo. A entropia marginal aumenta neste exemplo apesar de uma divergência KL positiva. Sob q′=qv e E_q(v)=1, a identidade válida é</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mi>′</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mo>Cov</mo><mi>q</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>v</mi><mo>,</mo><mo>ln</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mi>′</mi><mo form="postfix" stretchy="false">‖</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(q)-H(q')=\operatorname{Cov}_q(v,\ln q)+D_{KL}(q'\Vert q).
+</annotation></semantics></math></p>
+<p>O termo não negativo de KL não corrige o sinal da covariância nem a soma. Isso nem refuta a definição de informação ativa nem descarta a aquisição de informação ambiental. Requer que distingamos entropia marginal, uma informação mútua de distribuição conjunta, e sucesso relativo a uma linha de base especificada.</p>
+<h2 id="remaining-boundaries">Fronteiras remanescentes</h2>
+<p>Nenhuma dessas cálculos estabelece a prevalência dos mecanismos favoráveis na natureza, a origem das leis físicas ou o aumento da complexidade coordenada dentro de um organismo. Essas questões exigem modelos adicionais, definições operacionais e evidências. A igualdade das leis observáveis de duas contas causais tornaria suas estatísticas observacionais idênticas; essa declaração condicional não é uma descoberta de que todas as contas de origem são empiricamente equivalentes.</p>
+<p>Veja o <a href="graph.json">gráfico de reivindicações</a>, <a href="ANALYSIS.md">análise de dependência</a>, e <a href="index.html#sources">registro de fontes</a> para atribuição, passagens inspecionadas exatas e qualificações.</p>
+</body>
+</html>
