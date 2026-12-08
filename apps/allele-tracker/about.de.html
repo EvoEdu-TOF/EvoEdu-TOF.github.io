@@ -22,7 +22,7 @@
 <section class="hero-card">
 <p class="eyebrow">Über</p>
 <h1>Allele Tracker: Überblick und Herkunft</h1>
-<p class="lede lede-strong">Allele Tracker ist der öffentliche evo-edu-Pfad, der um die ältere PopG-Simulation herum aufgebaut ist. Die Sanierungsarbeit fügt standardisierte Einstiegspunkte, Studienbereiche, Lehrpläne und API-Oberflächen hinzu, während die Legacy-Implementierung weiterhin die interaktive Laufzeit bereitstellt.</p>
+<p class="lede lede-strong">Allele Tracker ist eine veränderte Arbeitsumgebung auf Grundlage von PopG. Sie verwendet eine gemeinsame Populationsgenetik-Implementierung; die frühere JSPopG-Oberfläche bleibt im Archiv verfügbar.</p>
 <div class="hero-actions">
 <a class="button-link" href="/apps/allele-tracker/app/">Anwendung öffnen</a>
 <a class="button-link-secondary" href="/apps/allele-tracker/">Zur Startseite zurückkehren</a>
@@ -34,16 +34,16 @@
 <ul class="plain-list">
 <li>Öffentlicher evo-edu-Pfad: Allele Tracker</li>
 <li>Ursprüngliche Modell-Abstammung: PopG, ursprünglich entwickelt in FORTRAN von Prof. Joe Felsenstein und Kollegen</li>
-<li>Späterer JavaScript-Port unter dem Namen der Legacy-Route: Wesley R. Elsberry und OpenAI ChatGPT o1</li>
-<li>Verzeichnis der Legacy-Implementierung, das weiterhin vom aktuellen öffentlichen Pfad verwendet wird: /apps/popg/</li>
-<li>Aktuelles Startziel: /apps/popg/jspopg.html</li>
+<li>JSPopG-JavaScript-Port: Wesley R. Elsberry mit KI-Unterstützung</li>
+<li><a href="/apps/api/population-genetics/population-genetics.js">Quellcode der gemeinsamen Simulation</a></li>
+<li><a href="/apps/allele-tracker/app/">Aktuelle Arbeitsumgebung</a> · <a href="/apps/popg/jspopg.html">Frühere JSPopG-Oberfläche</a></li>
 </ul>
 </div>
 </section>
 <section class="content-card">
 <p class="section-kicker">Fairness und Attribution</p>
 <div class="info-card">
-<p>Allele Tracker darf nicht so dargestellt werden, als hätte evo-edu das zugrundeliegende historische Modell entwickelt. Der aktuelle Beitrag von evo-edu besteht aus der öffentlichen Rahmung, der Integration von Pfaden, der Unterstützung von Studien und Lehrplänen sowie der laufenden Sanierung um die Legacy-Laufzeit herum. Fairness bedeutet hier, die Quell-Abstammung klar zu bewahren, während gleichzeitig benannt wird, was geändert, verpackt oder neu hinzugefügt wurde.</p>
+<p>Allele Tracker darf nicht so dargestellt werden, als hätte evo-edu das zugrundeliegende historische Modell entwickelt. Die evo-edu-Version umfasst eine überarbeitete Oberfläche und eine gemeinsame Simulationsimplementierung sowie Lern- und Lehrmaterialien. Fairness bedeutet hier, die Quell-Abstammung klar zu bewahren, während gleichzeitig benannt wird, was geändert, verpackt oder neu hinzugefügt wurde.</p>
 </div>
 </section>
 <section class="content-card">
@@ -51,6 +51,19 @@
 <div class="info-card">
 <p>Dieser Pfad basiert auf PopG und sollte als Weiterführung des ursprünglichen PopG-Hinweises und der Einschränkungen behandelt werden, nicht als ein völlig neu lizenziertes, unabhängiges Werk.</p>
 <p>Copyright 1993-2016. University of Washington und Joseph Felsenstein. Alle Rechte vorbehalten. Die Vervielfältigung, Aufführung und Modifikation dieses Programms ist gestattet. Die Verteilung oder Bereitstellung dieses Programms ist gestattet, sofern diese Urheberrechtskennzeichnung nicht entfernt wird, dieses Programm nicht in ein Produkt oder einen Dienst integriert oder von einem Produkt oder Dienst aufgerufen wird, der Einnahmen generiert, und sofern Ihre Verteilung dieses Programms kostenlos ist. Alle modifizierten Versionen dieses Programms, die verteilt oder zugänglich sind, müssen darauf hinweisen, dass sie auf diesem Programm basieren. Bildungseinrichtungen sind die Erlaubnis erteilt, dieses Programm gegen eine Gebühr zur Deckung der Verteilungskosten an ihre Studierenden und Mitarbeiter zu verteilen. Anfragen zur Verteilung dieses Programms unter anderen Bedingungen sollten an die Lizenzadresse felsenst(at) uw.edu gerichtet werden.</p>
+<details><summary>Ursprüngliche PopG-Hinweise auf Englisch</summary><div lang="en">
+<p><strong>PopG documentation notice (2016)</strong></p><p lang="en" translate="no">Copyright 1993-2016. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that this copyright notice is not removed, this program is not integrated with or called by any product or service that generates revenue, and that your distribution of this program is free. Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program. Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to license felsenst(at) uw.edu.</p>
+<p><strong>Original Java program notice (2013)</strong></p><p lang="en" translate="no">Copyright 1993-2013. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that: 1) this copyright notice is not removed 2) this program is not integrated with or called by any product or service that generates revenue 3) your distribution of this program is free Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program.  Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to: license (at) u.washington.edu.</p>
+<p><strong>JSPopG port copyright and MIT notice</strong></p>
+<p>The <a href="https://opensource.org/license/mit">MIT notice</a> for the JSPopG port does not override the PopG conditions above for PopG-derived material.</p>
+<p lang="en" translate="no" class="jspopg-mit-notice">Copyright 2025 by Wesley R. Elsberry.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</div></details>
 <p>Joe Felsenstein<br/>Institut für Genomwissenschaften<br/>University of Washington<br/>Box 355065<br/>Seattle, WA 98195-5065, USA</p>
 </div>
 </section>

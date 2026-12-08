@@ -35,6 +35,8 @@
       margin-right: 1em;
       cursor: pointer;
     }
+    .navbar button.nav-item { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; }
+    .navbar button.nav-item:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .nav-item:hover {
       text-decoration: underline;
     }
@@ -176,7 +178,7 @@
 <div class="navbar">
 <span @click="toggleHelp" class="nav-item">Ayuda</span>
 <!-- Add more nav items if desired, e.g. 'File', 'About', etc. -->
-<span @click="toggleAbout" class="nav-item">Acerca de</span>
+<button type="button" @click="toggleAbout" class="nav-item">Acerca de</button>
 <span style="margin-left:auto;"></span> <!-- pushes items to the right if needed -->
 <span class="nav-item">Usuario</span>
 </div>
@@ -295,7 +297,7 @@
 <p>
           Versión 1.0<br/>
           Derechos de autor 2025 por Wesley R. Elsberry<br>
-	  Publicado bajo la Licencia MIT.
+	  Publicado bajo la Licencia MIT. El material derivado de PopG sigue sujeto a las condiciones de PopG indicadas a continuación.
 
 <p>	  JSPopG es una portación a Javascript del programa 'PopG' del Prof. Joe
 	  Felsenstein. La mayor parte del código se debe a una combinación de los LLMs de GPT o1 de OpenAI
@@ -307,8 +309,22 @@ Departamento de Ciencias del Genoma<br>
 Universidad de Washington<br>
 Caja 355065<br/>
 Seattle, WA 98195-5065, EE. UU.<br/></p>
-<a href="https://felsenst.github.io/popg/popg.html">El PopG original en línea</a>
+<p><a href="https://felsenst.github.io/popg/popg.html">El PopG original en línea</a>
 </p>
+<details class="popg-original-notices"><summary>Avisos originales de PopG</summary>
+<div lang="en"><p><strong>PopG documentation notice (2016)</strong></p>
+<p lang="en" translate="no">Copyright 1993-2016. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that this copyright notice is not removed, this program is not integrated with or called by any product or service that generates revenue, and that your distribution of this program is free. Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program. Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to license felsenst(at) uw.edu.</p>
+<p><strong>Original Java program notice (2013)</strong></p>
+<p lang="en" translate="no">Copyright 1993-2013. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that: 1) this copyright notice is not removed 2) this program is not integrated with or called by any product or service that generates revenue 3) your distribution of this program is free Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program.  Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to: license (at) u.washington.edu.</p>
+<p><strong>JSPopG port copyright and MIT notice</strong></p>
+<p>The <a href="https://opensource.org/license/mit">MIT notice</a> for the JSPopG port does not override the PopG conditions above for PopG-derived material.</p>
+<p lang="en" translate="no" class="jspopg-mit-notice">Copyright 2025 by Wesley R. Elsberry.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></div></details>
 <button @click="toggleAbout">Cerrar</button>
 </div>
 </div>

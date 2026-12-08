@@ -21,7 +21,7 @@
     <section class="hero-card">
       <p class="eyebrow">About</p>
       <h1>Allele Tracker about and provenance</h1>
-      <p class="lede lede-strong">Allele Tracker is the evo-edu public route built around the older PopG simulation. The remediation work adds standardized landing, study, curriculum, and API surfaces while the legacy implementation still supplies the interactive runtime.</p>
+      <p class="lede lede-strong">Allele Tracker is a modified evo-edu workbench based on the PopG simulation lineage. It uses a shared population-genetics implementation; the earlier JSPopG interface remains available in the legacy archive.</p>
       <div class="hero-actions">
         <a class="button-link" href="/apps/allele-tracker/app/">Open application</a>
         <a class="button-link-secondary" href="/apps/allele-tracker/">Return to landing page</a>
@@ -34,9 +34,10 @@
         <ul class="plain-list">
           <li>Public evo-edu route: Allele Tracker</li>
           <li>Original model lineage: PopG, originally developed in FORTRAN by Prof. Joe Felsenstein and colleagues</li>
-          <li>Later JavaScript port named in the legacy route: Wesley R. Elsberry and OpenAI ChatGPT o1</li>
-          <li>Legacy implementation directory still used by the current public route: /apps/popg/</li>
-          <li>Current launch target: /apps/popg/jspopg.html</li>
+          <li>PopG 4.0 Java implementation: Ben Zawadzki, with advice from Jim McGill</li>
+          <li>JSPopG JavaScript port: copyright 2025 Wesley R. Elsberry, with AI assistance; the port carries an MIT notice alongside the original PopG terms</li>
+          <li>Shared simulation implementation: <a href="/apps/api/population-genetics/population-genetics.js">population-genetics source code</a></li>
+          <li>Current workbench: <a href="/apps/allele-tracker/app/">Allele Tracker application</a>; earlier interface: <a href="/apps/popg/jspopg.html">JSPopG archive</a></li>
         </ul>
       </div>
     </section>
@@ -44,15 +45,15 @@
     <section class="content-card">
       <p class="section-kicker">Fairness and attribution</p>
       <div class="info-card">
-        <p>Allele Tracker should not be presented as if evo-edu originated the underlying historical model. The current evo-edu contribution is the public framing, pathway integration, study support, curriculum support, and ongoing remediation around the legacy runtime. Fairness here means preserving source lineage clearly while also naming what has been changed, wrapped, or newly added.</p>
+        <p>Allele Tracker should not be presented as if evo-edu originated the underlying historical model. The current evo-edu contribution includes a revised interface and shared simulation implementation, public framing, pathway integration, and study and curriculum support. Fairness here means preserving source lineage clearly while also naming what has been changed, wrapped, or newly added.</p>
       </div>
     </section>
 
     <section class="content-card">
       <p class="section-kicker">PopG Notice</p>
       <div class="info-card">
-        <p>This route is based on PopG and should be treated as carrying forward the original PopG notice and restrictions, not as a wholly independent relicensed work.</p>
-        <p>Copyright 1993-2016. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that this copyright notice is not removed, this program is not integrated with or called by any product or service that generates revenue, and that your distribution of this program is free. Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program. Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to license felsenst(at) uw.edu.</p>
+        <p>This route is based on PopG and carries forward the original PopG notice and restrictions. The application displays the original documentation and Java program notices in its <a href="/apps/allele-tracker/app/#popg-terms">credits and terms</a>. See also <a href="https://felsenst.github.io/popg/popg.html">PopG’s original documentation and source archive</a>.</p>
+        <p lang="en" translate="no">Copyright 1993-2016. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that this copyright notice is not removed, this program is not integrated with or called by any product or service that generates revenue, and that your distribution of this program is free. Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program. Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to license felsenst(at) uw.edu.</p>
         <p>Joe Felsenstein<br>Department of Genome Sciences<br>University of Washington<br>Box 355065<br>Seattle, WA 98195-5065, USA</p>
       </div>
     </section>

@@ -1,3 +1,35 @@
+/*
+ * Allele Tracker population-genetics implementation is based on PopG.
+ * PopG was originally developed by Joseph Felsenstein and colleagues at the
+ * University of Washington. The JSPopG JavaScript port was created by Wesley
+ * R. Elsberry with AI assistance; this shared API is a later adaptation.
+ * Original PopG: https://felsenst.github.io/popg/popg.html
+ *
+ * PopG documentation notice (2016):
+ * Copyright 1993-2016. University of Washington and Joseph Felsenstein. All rights reserved. Permission is granted to reproduce, perform, and modify this program. Permission is granted to distribute or provide access to this program provided that this copyright notice is not removed, this program is not integrated with or called by any product or service that generates revenue, and that your distribution of this program is free. Any modified versions of this program that are distributed or accessible shall indicate that they are based on this program. Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs. Permission requests for any other distribution of this program should be directed to license felsenst(at) uw.edu.
+ *
+ * Notice shown in the original Java program (2013):
+ * Copyright 1993-2013. University of Washington and Joseph Felsenstein. All rights reserved.
+ * Permission is granted to reproduce, perform, and modify this program.
+ * Permission is granted to distribute or provide access to this program provided that:
+ * 1) this copyright notice is not removed
+ * 2) this program is not integrated with or called by any product or service that generates revenue
+ * 3) your distribution of this program is free
+ * Any modified versions of this program that are distributed or accessible shall indicate
+ * that they are based on this program.  Educational institutions are granted permission to distribute this program to their students and staff for a fee to recover distribution costs.
+ * Permission requests for any other distribution of this program should be directed to:
+ * license (at) u.washington.edu.
+ *
+ * JSPopG port copyright and MIT notice; PopG-derived material remains subject
+ * to the PopG notices above:
+ * Copyright 2025 by Wesley R. Elsberry.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
 (function (global, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
